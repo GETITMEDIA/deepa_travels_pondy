@@ -13193,3 +13193,54 @@ header-style-seven .nav-toggler:hover{
 	margin-left: 35px;
 	display: none;
 }
+
+/* Single-row navigation fit for 6 main menu links */
+@media only screen and (min-width: 768px) {
+	.header-style-three .main-menu .navigation > li {
+		margin-left: 22px;
+	}
+	.header-style-three .outer-box {
+		margin-left: 24px;
+	}
+	.sticky-header .main-menu .navigation > li {
+		margin-left: 20px !important;
+	}
+	.sticky-header .outer-box {
+		margin-left: 24px;
+	}
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+	.header-style-three .logo-box .logo img,
+	.sticky-header .logo img {
+		max-width: 185px;
+		height: auto;
+	}
+	.header-style-three .main-menu .navigation > li {
+		margin-left: 14px;
+	}
+	.header-style-three .main-menu .navigation > li > a {
+		font-size: 13.5px;
+	}
+	.header-style-three .outer-box {
+		margin-left: 14px;
+		gap: 10px !important;
+	}
+	.header-style-three .outer-box .btn-style-one,
+	.sticky-header .outer-box .btn-style-one {
+		padding: 8px 18px;
+		font-size: 13.5px;
+	}
+	.sticky-header .main-menu .navigation > li {
+		margin-left: 14px !important;
+	}
+	.sticky-header .main-menu .navigation > li > a {
+		font-size: 14px;
+	}
+}
+
+@media only screen and (max-width: 1023px) {
+	.main-header .outer-box {
+		display: none !important;
+	}
+}

@@ -1,0 +1,971 @@
+/* =====================================================================
+   Deepa Travels Pondicherry - Tariff Page Stylesheet
+   Exact pondicherry.taxi/pricing section layout styled in Deepa Travels'
+   brand colors (#ffffff, #f7f8fa, #222222, #333333, #ff8a00, #ffae00).
+   ===================================================================== */
+
+.pt-main {
+    background-color: #ffffff;
+    color: #555555;
+    font-family: 'Rubik', 'Arimo', sans-serif;
+}
+
+.pt-band-alt {
+    background-color: #f7f8fa;
+}
+
+.pt-section {
+    padding: 64px 0;
+}
+
+.pt-hl {
+    color: #ff8a00;
+}
+
+.pt-orange {
+    color: #ff8a00;
+}
+
+/* --- Hero Block (Clean Light Canvas with Warm Deepa Travels Accent) --- */
+.pt-hero {
+    position: relative;
+    padding: 74px 0 56px;
+    background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 138, 0, 0.12) 0%, rgba(255, 255, 255, 0) 72%), #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    text-align: center;
+}
+
+.pt-breadcrumb-nav {
+    display: inline-flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.pt-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 16px;
+    background: #fff6eb;
+    border: 1px solid #ffe0b5;
+    border-radius: 50px;
+}
+
+.pt-breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #ff8a00;
+}
+
+.pt-breadcrumb li + li::before {
+    content: ">";
+    color: #9ca3af;
+    font-size: 12.5px;
+}
+
+.pt-breadcrumb li a {
+    color: #2f2f2f;
+    transition: color 0.2s ease;
+}
+
+.pt-breadcrumb li a:hover {
+    color: #ff8a00;
+}
+
+.pt-hero h1 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.16;
+    color: #222222;
+    max-width: 820px;
+    margin: 0 auto 18px;
+    letter-spacing: -0.4px;
+}
+
+.pt-hero-sub {
+    font-family: 'Arimo', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #555555;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* --- Section Headings --- */
+.pt-sec-head {
+    margin-bottom: 36px;
+}
+
+.pt-sec-head.is-right {
+    text-align: right;
+}
+
+.pt-sec-head.is-center {
+    text-align: center;
+}
+
+.pt-pill-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #d97200;
+    background: #fff5e6;
+    border: 1px solid #ffd8a8;
+    border-radius: 50px;
+    padding: 5px 14px;
+    margin-bottom: 14px;
+}
+
+.pt-sec-head h2 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #222222;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.pt-sec-head p {
+    font-family: 'Arimo', sans-serif;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #666666;
+    max-width: 680px;
+}
+
+.pt-sec-head.is-right p {
+    margin-left: auto;
+}
+
+.pt-sec-head.is-center p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- 5-Column Compact Tariff Cards (Airport, Local, Outstation) --- */
+.pt-5col-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pt-mini-card {
+    background: #ffffff;
+    border: 1px solid #e6e8ec;
+    border-radius: 16px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pt-mini-card:hover {
+    transform: translateY(-4px);
+    border-color: #ff8a00;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+.pt-mini-card.has-top-accent {
+    border-top: 3px solid #ff8a00;
+}
+
+.pt-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #fff5e6;
+    border: 1px solid #ffd8a8;
+    color: #ff8a00;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.pt-icon-box.is-blue {
+    background: #f3f4f6;
+    border-color: #e5e7eb;
+    color: #222222;
+}
+
+.pt-icon-box.is-orange {
+    background: #fff5e6;
+    border-color: #ffd8a8;
+    color: #ff8a00;
+}
+
+.pt-mini-card h3 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 6px;
+}
+
+.pt-mini-price {
+    font-family: 'Rubik', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    color: #ff8a00;
+    line-height: 1.15;
+    margin-bottom: 6px;
+}
+
+.pt-mini-price.is-blue {
+    color: #222222;
+}
+
+.pt-mini-price.is-orange {
+    color: #ff8a00;
+}
+
+.pt-mini-tag {
+    font-family: 'Rubik', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2f2f2f;
+    margin-bottom: 6px;
+}
+
+.pt-mini-sub {
+    font-family: 'Arimo', sans-serif;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #666666;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.pt-mini-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 50px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    margin-top: auto;
+}
+
+.pt-mini-btn.btn-dark {
+    background: #222222;
+    color: #ffffff;
+    border: 1px solid #222222;
+}
+
+.pt-mini-btn.btn-dark:hover {
+    background: #ff8a00;
+    color: #ffffff;
+    border-color: #ff8a00;
+}
+
+.pt-mini-btn.btn-gold {
+    background: linear-gradient(to bottom, #ffae00 0%, #ff8a00 100%);
+    color: #ffffff;
+    border: 1px solid #ff8a00;
+}
+
+.pt-mini-btn.btn-gold:hover {
+    background: #222222;
+    border-color: #222222;
+    color: #ffffff;
+}
+
+.pt-mini-btn.btn-orange {
+    background: linear-gradient(to bottom, #ffae00 0%, #ff8a00 100%);
+    color: #ffffff;
+    border: 1px solid #ff8a00;
+}
+
+.pt-mini-btn.btn-orange:hover {
+    background: #222222;
+    border-color: #222222;
+    color: #ffffff;
+}
+
+.pt-note-strip {
+    margin-top: 26px;
+    background: #fff9f0;
+    border: 1px solid #ffe0b5;
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+    font-family: 'Arimo', sans-serif;
+    font-size: 13.5px;
+    color: #555555;
+}
+
+/* --- Tempo Traveller & Group Travel Rounded Showcase Panel (Deepa Travels Dark Charcoal #222222) --- */
+.pt-group-panel {
+    background: linear-gradient(155deg, #222222 0%, #2f2f2f 100%);
+    border: 1px solid #333333;
+    border-radius: 40px;
+    padding: 52px 40px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.14);
+}
+
+.pt-group-panel .pt-sec-head h2 {
+    color: #ffffff;
+}
+
+.pt-group-panel .pt-sec-head p {
+    color: #d1d5db;
+}
+
+.pt-group-panel .pt-hl {
+    color: #ffae00;
+}
+
+.pt-2col-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.pt-group-card {
+    background: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pt-group-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.pt-group-card-head .pt-icon-box {
+    margin-bottom: 0;
+    background: rgba(255, 138, 0, 0.18);
+    border-color: rgba(255, 174, 0, 0.35);
+    color: #ffae00;
+}
+
+.pt-group-card-head h3 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.pt-tier-row {
+    background: #1f1f1f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.pt-tier-title {
+    font-family: 'Rubik', sans-serif;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.pt-tier-sub {
+    font-family: 'Arimo', sans-serif;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-top: 3px;
+}
+
+.pt-tier-price {
+    font-family: 'Rubik', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffae00;
+    white-space: nowrap;
+}
+
+.pt-feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pt-feature-pills span {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f3f4f6;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+.pt-btn-green {
+    background: linear-gradient(to bottom, #ffae00 0%, #ff8a00 100%);
+    color: #ffffff !important;
+    border: 1px solid #ff8a00;
+}
+
+.pt-btn-green:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #222222 !important;
+}
+
+/* --- Special Tour Packages (3-Column Left-Bordered White Cards) --- */
+.pt-3col-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.pt-pkg-card {
+    background: #ffffff;
+    border: 1px solid #e6e8ec;
+    border-left: 4px solid #ff8a00;
+    border-radius: 16px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pt-pkg-card:hover {
+    transform: translateY(-4px);
+    border-color: #ff8a00;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+.pt-pkg-card h3 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 4px;
+}
+
+.pt-pkg-sub {
+    font-family: 'Arimo', sans-serif;
+    font-size: 13px;
+    color: #777777;
+    margin-bottom: 18px;
+}
+
+.pt-pkg-row {
+    background: #f8f9fb;
+    border: 1px solid #eceef2;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #2f2f2f;
+}
+
+.pt-pkg-row strong {
+    font-family: 'Rubik', sans-serif;
+    font-size: 17px;
+    color: #ff8a00;
+}
+
+.pt-pkg-note {
+    text-align: center;
+    font-family: 'Arimo', sans-serif;
+    font-size: 12px;
+    color: #777777;
+    margin: 8px 0 16px;
+}
+
+.pt-pkg-btn {
+    margin-top: auto;
+    background: #fff5e6;
+    border: 1.5px solid #ff8a00;
+    color: #d97200 !important;
+    border-radius: 50px;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pt-pkg-btn:hover {
+    background: #ff8a00;
+    color: #ffffff !important;
+}
+
+/* --- Custom Quote Banner (Deepa Travels Dark Charcoal CTA Box) --- */
+.pt-quote-banner {
+    max-width: 820px;
+    margin: 0 auto;
+    background: linear-gradient(155deg, #222222 0%, #333333 100%);
+    border: 1px solid #333333;
+    border-top: 4px solid #ff8a00;
+    border-radius: 28px;
+    padding: 46px 32px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.pt-quote-banner h2 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.pt-quote-banner .pt-hl {
+    color: #ffae00;
+}
+
+.pt-quote-banner p {
+    font-family: 'Arimo', sans-serif;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #d1d5db;
+    max-width: 600px;
+    margin: 0 auto 26px;
+}
+
+.pt-quote-btns {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.pt-btn-call-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(to bottom, #ffae00 0%, #ff8a00 100%);
+    color: #ffffff !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pt-btn-call-green:hover {
+    background: #ffffff;
+    color: #222222 !important;
+    transform: translateY(-2px);
+}
+
+.pt-btn-wa-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1ea851;
+    border: 1.5px solid #1ea851;
+    color: #ffffff !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pt-btn-wa-outline:hover {
+    background: #16863f;
+    border-color: #16863f;
+    transform: translateY(-2px);
+}
+
+.pt-btn-quote-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pt-btn-quote-gold:hover {
+    background: #ffffff;
+    color: #222222 !important;
+    transform: translateY(-2px);
+}
+
+/* --- Fleet Detail Cards (Clean White Cards Matching Existing Website) --- */
+.pt-fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.pt-fleet-card {
+    background: #ffffff;
+    border: 1px solid #e6e8ec;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+}
+
+.pt-fleet-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff8a00;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.11);
+}
+
+.pt-fleet-card.is-popular {
+    border-color: #ff8a00;
+}
+
+.pt-fleet-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    background: #ff8a00;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.pt-fleet-img {
+    position: relative;
+    height: 195px;
+    background: #f3f4f6;
+    overflow: hidden;
+    border-bottom: 1px solid #eceef2;
+}
+
+.pt-fleet-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pt-fleet-seat {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    background: rgba(34, 34, 34, 0.9);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 50px;
+}
+
+.pt-fleet-seat i {
+    color: #ffae00;
+    margin-right: 4px;
+}
+
+.pt-fleet-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.pt-fleet-body h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 6px;
+}
+
+.pt-fleet-rate-bar {
+    background: #fff6eb;
+    border-left: 3px solid #ff8a00;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 10px 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pt-fleet-rate-bar strong {
+    font-size: 22px;
+    color: #222222;
+}
+
+.pt-fleet-rate-bar strong small {
+    color: #666666 !important;
+}
+
+.pt-fleet-rate-bar span {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #c25e00;
+}
+
+.pt-spec-rows {
+    margin: 0 0 16px;
+    padding: 0;
+    flex: 1;
+}
+
+.pt-spec-rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #e5e7eb;
+    font-family: 'Arimo', sans-serif;
+    font-size: 13.5px;
+}
+
+.pt-spec-rows li:last-child {
+    border-bottom: none;
+}
+
+.pt-spec-rows li span:first-child {
+    color: #777777;
+}
+
+.pt-spec-rows li span:last-child {
+    color: #222222;
+    font-weight: 600;
+    text-align: right;
+}
+
+.pt-fleet-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.pt-fleet-btns .dt-btn-ghost-light {
+    background: #ffffff;
+    color: #222222 !important;
+    border-color: #ff8a00;
+}
+
+.pt-fleet-btns .dt-btn-ghost-light:hover {
+    background: #ff8a00;
+    color: #ffffff !important;
+}
+
+.pt-fleet-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #eceef2;
+    font-size: 13px;
+}
+
+.pt-fleet-links a {
+    color: #2f2f2f;
+    font-weight: 600;
+}
+
+.pt-fleet-links a:hover {
+    color: #ff8a00;
+}
+
+/* Mandatory Disclaimer */
+.pt-disclaimer {
+    background: #fff8eb;
+    border: 1px solid #ffd599;
+    border-left: 5px solid #ff8a00;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 34px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    color: #3f2d14;
+    font-family: 'Arimo', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.pt-disclaimer i {
+    color: #ff8a00;
+    font-size: 20px;
+    margin-top: 3px;
+}
+
+/* Booking Enquiry Form */
+.pt-booking-card {
+    background: #ffffff;
+    border: 1px solid #e6e8ec;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+}
+
+.pt-booking-side {
+    background: linear-gradient(155deg, #222222 0%, #333333 100%);
+    padding: 36px 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pt-booking-side h3 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.pt-booking-side p {
+    font-family: 'Arimo', sans-serif;
+    color: #d1d5db;
+    font-size: 14.5px;
+    margin-bottom: 22px;
+}
+
+.pt-booking-form-wrap {
+    padding: 36px 34px;
+    background: #ffffff;
+}
+
+.pt-booking-form-wrap label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #222222;
+    margin-bottom: 6px;
+}
+
+.pt-booking-form-wrap label .req {
+    color: #f4685c;
+}
+
+.pt-input {
+    width: 100%;
+    height: 46px;
+    padding: 10px 14px;
+    font-family: 'Arimo', sans-serif;
+    font-size: 14.5px;
+    color: #222222;
+    background: #f8f9fb;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+textarea.pt-input {
+    height: 92px;
+    resize: vertical;
+}
+
+.pt-input::placeholder {
+    color: #888888;
+}
+
+.pt-input:focus {
+    background: #ffffff;
+    border-color: #ff8a00;
+    box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.15);
+}
+
+.pt-booking-form-wrap .dt-btn-ghost-light {
+    background: #ffffff;
+    color: #222222 !important;
+    border-color: #ff8a00;
+}
+
+.pt-booking-form-wrap .dt-btn-ghost-light:hover {
+    background: #222222;
+    color: #ffffff !important;
+    border-color: #222222;
+}
+
+/* Responsive */
+@media (max-width: 1199px) {
+    .pt-5col-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .pt-fleet-grid,
+    .pt-3col-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991px) {
+    .pt-2col-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .pt-hero {
+        padding: 120px 0 46px;
+    }
+    .pt-hero h1 {
+        font-size: 32px;
+    }
+    .pt-sec-head h2 {
+        font-size: 27px;
+    }
+    .pt-sec-head.is-right {
+        text-align: left;
+    }
+    .pt-sec-head.is-right p {
+        margin-left: 0;
+    }
+    .pt-5col-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pt-3col-grid,
+    .pt-fleet-grid {
+        grid-template-columns: 1fr;
+    }
+    .pt-group-panel {
+        padding: 32px 18px;
+        border-radius: 22px;
+    }
+    .pt-booking-form-wrap,
+    .pt-booking-side {
+        padding: 24px 18px;
+    }
+}
+
+@media (max-width: 479px) {
+    .pt-5col-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,7 +1,79 @@
 [
   {
-    "id": "img-1",
-    "image": "images/updates/sample-poster.jpg",
-    "created_at": "2026-11-13 18:20:00"
+    "id": 7,
+    "image": "/images/updates/post07.jpeg",
+    "title": "Airport Transfer & Sightseeing Tariff Offer",
+    "description": "Book transparent Sedan and SUV local sightseeing packages (4 Hrs / 40 Km & 8 Hrs / 80 Km) plus Pondicherry to Chennai Airport & City drop fares with tollgate fees included.",
+    "category": "Airport Transfers",
+    "date": "2026-11-19",
+    "status": "published",
+    "shareUrl": "/updates",
+    "expiryDate": ""
+  },
+  {
+    "id": 6,
+    "image": "/images/updates/post06.jpeg",
+    "title": "Pondicherry White Town Sightseeing Tour Package",
+    "description": "Explore 10 iconic Pondicherry attractions including Rock Beach, Gandhi Statue, French War Memorial, Old Lighthouse, and Sri Aurobindo Ashram in an 8 Hrs / 80 Km AC Sedan cab at ₹3,200.",
+    "category": "Tour Packages",
+    "date": "2026-11-17",
+    "status": "published",
+    "shareUrl": "/updates",
+    "expiryDate": ""
+  },
+  {
+    "id": 5,
+    "image": "/images/updates/post05.jpeg",
+    "title": "Pondicherry Taxi Booking — 24/7 Car & Cab Service",
+    "description": "24/7 taxi booking in Pondicherry for local trips, outstation tours, airport pickup & drop, and one-way drops with Tempo Traveller, Innova Crysta, Ertiga, and Swift.",
+    "category": "Taxi Services",
+    "date": "2026-11-15",
+    "status": "published",
+    "shareUrl": "/updates",
+    "expiryDate": ""
+  },
+  {
+    "id": 4,
+    "image": "/images/updates/post04.jpeg",
+    "title": "Special Travel Offer — Pondicherry Car Rentals",
+    "description": "Discover White Town, Promenade Beach, Auroville Matrimandir, and Pondicherry Lighthouse with our special car rental rates across Sedan, SUV, Innova Crysta, and Tempo Traveller.",
+    "category": "Offers",
+    "date": "2026-11-12",
+    "status": "published",
+    "shareUrl": "/updates",
+    "expiryDate": ""
+  },
+  {
+    "id": 3,
+    "image": "/images/updates/post03.jpeg",
+    "title": "Customer Travel Update — Comfortable & Reliable Rides",
+    "description": "Enjoy clean and comfortable cabs, safe journeys, 24/7 customer support, and instant booking across Pondicherry, Chennai, Bangalore, Trichy, Coimbatore, and Madurai.",
+    "category": "Announcements",
+    "date": "2026-11-08",
+    "status": "published",
+    "shareUrl": "/updates",
+    "expiryDate": ""
+  },
+  {
+    "id": 2,
+    "image": "/images/updates/post02.jpeg",
+    "title": "Seasonal Travel Update — Happy Diwali from Deepa Travels",
+    "description": "Warm festive greetings from Deepa Travels Pondicherry. Travel safely with your family in our well-maintained sedans, Innova SUVs, and tourist buses.",
+    "category": "Announcements",
+    "date": "2026-11-01",
+    "status": "published",
+    "shareUrl": "/updates",
+    "expiryDate": ""
+  },
+  {
+    "id": 1,
+    "image": "/images/updates/post01.jpeg",
+    "title": "Outstation Taxi Service — Travel Anytime Without Ticket Worry",
+    "description": "No bus or train tickets? Book affordable outstation cabs from Pondicherry anytime with Tempo Traveller, Innova Crysta, Ertiga, and Swift Dzire.",
+    "category": "Outstation Trips",
+    "date": "2026-10-28",
+    "status": "published",
+    "shareUrl": "/updates",
+    "expiryDate": ""
   }
 ]
