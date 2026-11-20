@@ -1382,6 +1382,19 @@
 
 	});	
 
-
+	// Auto-update footer copyright year dynamically
+	$(function() {
+		var currentYear = new Date().getFullYear();
+		$('.copyright-text p, footer p').each(function() {
+			var html = $(this).html();
+			if (html && /Copyright\s*(?:&copy;|©)\s*\d{4}/i.test(html)) {
+				$(this).html(
+					html
+						.replace(/(Copyright\s*(?:&copy;|©)\s*)\d{4}/i, '$1' + currentYear)
+						.replace(/\bAll right reserved\b/gi, 'All rights reserved')
+				);
+			}
+		});
+	});
 
 })(window.jQuery);
