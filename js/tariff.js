@@ -222,69 +222,329 @@
 
     function initBookingForm() {
         var form = document.getElementById("tariffBookingForm");
+        var nameInput = document.getElementById("bookName");
+        var phoneInput = document.getElementById("bookPhone");
+        var phoneWrap = document.getElementById("bookPhoneWrap");
+        var pickupInput = document.getElementById("bookPickup");
+        var dropInput = document.getElementById("bookDrop");
         var dateInput = document.getElementById("bookDate");
+        var timeInput = document.getElementById("bookTime");
+        var passengersInput = document.getElementById("bookPassengers");
+        var vehicleSelect = document.getElementById("bookVehicle");
+        var messageInput = document.getElementById("bookMessage");
         var feedback = document.getElementById("bookingFormFeedback");
 
+        if (!form) return;
+
+        // Ensure date cannot be set before today
+        var today = new Date().toISOString().split("T")[0];
         if (dateInput) {
-            var today = new Date().toISOString().split("T")[0];
             dateInput.setAttribute("min", today);
             if (!dateInput.value) dateInput.value = today;
         }
 
-        if (!form || !feedback) return;
+        function showFieldError(fieldId, errorMsg) {
+            var input = document.getElementById(fieldId);
+            var err = document.getElementById("err-" + fieldId);
+            var wrap = fieldId === "bookPhone" ? phoneWrap : null;
+
+            if (input) {
+                input.classList.add("is-invalid");
+                input.classList.remove("is-valid");
+            }
+            if (wrap) {
+                wrap.classList.add("is-invalid");
+                wrap.classList.remove("is-valid");
+            }
+            if (err) {
+                err.textContent = errorMsg;
+                err.classList.add("show");
+            }
+        }
+
+        function clearFieldError(fieldId) {
+            var input = document.getElementById(fieldId);
+            var err = document.getElementById("err-" + fieldId);
+            var wrap = fieldId === "bookPhone" ? phoneWrap : null;
+
+            if (input) {
+                input.classList.remove("is-invalid");
+                input.classList.add("is-valid");
+            }
+            if (wrap) {
+                wrap.classList.remove("is-invalid");
+                wrap.classList.add("is-valid");
+            }
+            if (err) {
+                err.textContent = "";
+                err.classList.remove("show");
+            }
+        }
+
+        function validateName() {
+            if (!nameInput) return true;
+            var val = nameInput.value.trim();
+            if (!val) {
+                showFieldError("bookName", "Please enter your full name.");
+                return false;
+            }
+            if (val.length < 3) {
+                showFieldError("bookName", "Name must be at least 3 letters.");
+                return false;
+            }
+            if (!/^[a-zA-Z\s\.\'-]{3,60}$/.test(val)) {
+                showFieldError("bookName", "Please enter letters only (no numbers or symbols).");
+                return false;
+            }
+            clearFieldError("bookName");
+            return true;
+        }
+
+        function validatePhone() {
+            if (!phoneInput) return true;
+            var val = phoneInput.value.replace(/\D/g, "");
+            if (!val) {
+                showFieldError("bookPhone", "Mobile number is required.");
+                return false;
+            }
+            if (val.length < 10) {
+                showFieldError("bookPhone", "Please enter a 10-digit mobile number (" + val.length + "/10 entered).");
+                return false;
+            }
+            if (!/^[6-9]\d{9}$/.test(val)) {
+                showFieldError("bookPhone", "Please enter a valid Indian mobile number starting with 6, 7, 8, or 9.");
+                return false;
+            }
+            clearFieldError("bookPhone");
+            return true;
+        }
+
+        function validatePickup() {
+            if (!pickupInput) return true;
+            var val = pickupInput.value.trim();
+            if (!val) {
+                showFieldError("bookPickup", "Please enter pickup location.");
+                return false;
+            }
+            if (val.length < 3) {
+                showFieldError("bookPickup", "Pickup location must be at least 3 characters.");
+                return false;
+            }
+            clearFieldError("bookPickup");
+            return true;
+        }
+
+        function validateDrop() {
+            if (!dropInput) return true;
+            var val = dropInput.value.trim();
+            if (!val) {
+                showFieldError("bookDrop", "Please enter drop location.");
+                return false;
+            }
+            if (val.length < 3) {
+                showFieldError("bookDrop", "Drop location must be at least 3 characters.");
+                return false;
+            }
+            clearFieldError("bookDrop");
+            return true;
+        }
+
+        function validateDate() {
+            if (!dateInput) return true;
+            var val = dateInput.value;
+            if (!val) {
+                showFieldError("bookDate", "Travel date is required.");
+                return false;
+            }
+            if (val < today) {
+                showFieldError("bookDate", "Travel date cannot be in the past.");
+                return false;
+            }
+            clearFieldError("bookDate");
+            return true;
+        }
+
+        function validateTime() {
+            if (!timeInput) return true;
+            var val = timeInput.value;
+            if (!val) {
+                showFieldError("bookTime", "Pickup time is required.");
+                return false;
+            }
+            clearFieldError("bookTime");
+            return true;
+        }
+
+        function validatePassengers() {
+            if (!passengersInput) return true;
+            var val = parseInt(passengersInput.value, 10);
+            if (isNaN(val) || val < 1 || val > 25) {
+                showFieldError("bookPassengers", "Please enter passengers count between 1 and 25.");
+                return false;
+            }
+            clearFieldError("bookPassengers");
+            return true;
+        }
+
+        function validateVehicle() {
+            if (!vehicleSelect) return true;
+            if (!vehicleSelect.value) {
+                showFieldError("bookVehicle", "Please select a vehicle type.");
+                return false;
+            }
+            clearFieldError("bookVehicle");
+            return true;
+        }
+
+        // Live input handling for clean text and 10-digit mobile number
+        if (nameInput) {
+            nameInput.addEventListener("input", function () {
+                // Allow only letters, spaces, dots, hyphens
+                this.value = this.value.replace(/[^a-zA-Z\s\.\'-]/g, "");
+                if (this.classList.contains("is-invalid") || this.value.trim().length >= 3) {
+                    validateName();
+                }
+            });
+            nameInput.addEventListener("blur", validateName);
+        }
+
+        if (phoneInput) {
+            phoneInput.addEventListener("input", function () {
+                var raw = this.value.replace(/\D/g, "");
+                // If user pasted with 91 prefix (12 digits) or leading 0 (11 digits)
+                if (raw.length === 12 && raw.indexOf("91") === 0) {
+                    raw = raw.substring(2);
+                } else if (raw.length === 11 && raw.indexOf("0") === 0) {
+                    raw = raw.substring(1);
+                }
+                this.value = raw.slice(0, 10);
+
+                if (this.classList.contains("is-invalid") || this.value.length === 10) {
+                    validatePhone();
+                }
+            });
+
+            phoneInput.addEventListener("keydown", function (e) {
+                var allowedKeys = [8, 9, 13, 27, 46, 37, 38, 39, 40];
+                if (allowedKeys.indexOf(e.keyCode) !== -1 || (e.ctrlKey === true || e.metaKey === true)) {
+                    return;
+                }
+                // Allow only numbers 0-9
+                if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                    e.preventDefault();
+                }
+            });
+
+            phoneInput.addEventListener("blur", validatePhone);
+        }
+
+        if (pickupInput) {
+            pickupInput.addEventListener("input", function () {
+                if (this.classList.contains("is-invalid")) validatePickup();
+            });
+            pickupInput.addEventListener("blur", validatePickup);
+        }
+
+        if (dropInput) {
+            dropInput.addEventListener("input", function () {
+                if (this.classList.contains("is-invalid")) validateDrop();
+            });
+            dropInput.addEventListener("blur", validateDrop);
+        }
+
+        if (dateInput) {
+            dateInput.addEventListener("change", validateDate);
+            dateInput.addEventListener("blur", validateDate);
+        }
+
+        if (timeInput) {
+            timeInput.addEventListener("change", validateTime);
+            timeInput.addEventListener("blur", validateTime);
+        }
+
+        if (passengersInput) {
+            passengersInput.addEventListener("input", function () {
+                if (this.classList.contains("is-invalid")) validatePassengers();
+            });
+            passengersInput.addEventListener("blur", validatePassengers);
+        }
+
+        if (vehicleSelect) {
+            vehicleSelect.addEventListener("change", validateVehicle);
+        }
 
         form.addEventListener("submit", function (e) {
             e.preventDefault();
 
-            var name = document.getElementById("bookName").value.trim();
-            var phone = document.getElementById("bookPhone").value.trim();
-            var pickup = document.getElementById("bookPickup").value.trim();
-            var drop = document.getElementById("bookDrop").value.trim();
-            var date = document.getElementById("bookDate").value;
-            var time = document.getElementById("bookTime").value;
-            var vehicle = document.getElementById("bookVehicle").value;
-            var passengers = document.getElementById("bookPassengers").value;
-            var message = document.getElementById("bookMessage").value.trim();
+            var isNameValid = validateName();
+            var isPhoneValid = validatePhone();
+            var isPickupValid = validatePickup();
+            var isDropValid = validateDrop();
+            var isDateValid = validateDate();
+            var isTimeValid = validateTime();
+            var isPassValid = validatePassengers();
+            var isVehicleValid = validateVehicle();
 
-            var cleanPhone = phone.replace(/\D/g, "");
-            if (!name || cleanPhone.length < 10 || !pickup || !drop || !date || !time || !vehicle || !passengers) {
-                feedback.className = "dt-form-feedback is-error";
-                feedback.style.display = "block";
-                feedback.innerHTML = "<strong>Please check your details:</strong> Enter your full name, a valid 10-digit mobile number, pickup/drop locations, travel date, time, vehicle type, and passenger count.";
+            var isAllValid = isNameValid && isPhoneValid && isPickupValid && isDropValid && isDateValid && isTimeValid && isPassValid && isVehicleValid;
+
+            if (!isAllValid) {
+                if (feedback) {
+                    feedback.className = "dt-form-feedback is-error";
+                    feedback.style.display = "block";
+                    feedback.innerHTML = '<strong><i class="fa fa-exclamation-circle"></i> Please check your details:</strong> Please fill in all required fields properly. Mobile number must be exactly 10 digits.';
+                }
+
+                // Focus first invalid element
+                var firstInvalid = form.querySelector(".is-invalid");
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                    firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
                 return;
             }
 
+            var name = nameInput.value.trim();
+            var cleanPhone = phoneInput.value.replace(/\D/g, "");
+            var pickup = pickupInput.value.trim();
+            var drop = dropInput.value.trim();
+            var date = dateInput.value;
+            var time = timeInput.value;
+            var vehicle = vehicleSelect.value;
+            var passengers = passengersInput.value;
+            var message = messageInput ? messageInput.value.trim() : "";
+
+            var formattedPhone = "+91 " + cleanPhone;
+
             var waText = [
-                "Hello Deepa Travels Pondicherry, I would like to book / get a quote:",
-                "Name: " + name,
-                "Mobile: " + phone,
-                "Pickup: " + pickup,
-                "Drop: " + drop,
-                "Travel Date: " + date,
-                "Pickup Time: " + time,
-                "Vehicle: " + vehicle,
-                "Passengers: " + passengers,
-                message ? "Message: " + message : ""
+                "Hello Deepa Travels Pondicherry, I would like to book / get a taxi quote:",
+                "• Customer Name: " + name,
+                "• Mobile Number: " + formattedPhone,
+                "• Pickup Location: " + pickup,
+                "• Drop Location: " + drop,
+                "• Travel Date: " + date,
+                "• Pickup Time: " + time,
+                "• Passengers: " + passengers,
+                "• Vehicle Type: " + vehicle,
+                message ? "• Message: " + message : ""
             ].filter(Boolean).join("\n");
 
             var waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
 
-            feedback.className = "dt-form-feedback";
-            feedback.style.display = "block";
-            feedback.innerHTML =
-                '<div style="margin-bottom:10px;"><strong><i class="fa fa-check-circle"></i> Enquiry Ready!</strong> Thank you, ' +
-                escapeHtml(name) +
-                '. Your trip details (' +
-                escapeHtml(pickup) +
-                ' to ' +
-                escapeHtml(drop) +
-                ' in ' +
-                escapeHtml(vehicle) +
-                ') are prepared for instant confirmation.</div>' +
-                '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
-                '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" class="dt-btn dt-btn-whatsapp dt-btn-sm"><i class="fa fa-whatsapp"></i> Send Booking on WhatsApp</a>' +
-                '<a href="tel:+917358665487" class="dt-btn dt-btn-dark dt-btn-sm"><i class="fa fa-phone"></i> Call 73586 65487</a>' +
-                '</div>';
+            if (feedback) {
+                feedback.className = "dt-form-feedback";
+                feedback.style.display = "block";
+                feedback.innerHTML =
+                    '<div style="margin-bottom:12px;">' +
+                    '<strong style="font-size:16px; color:#065f46;"><i class="fa fa-check-circle"></i> Booking Details Ready!</strong><br>' +
+                    'Thank you <strong>' + escapeHtml(name) + '</strong>. Your ride request from <strong>' + escapeHtml(pickup) + '</strong> to <strong>' + escapeHtml(drop) + '</strong> (' + escapeHtml(vehicle) + ') is confirmed and ready to send via WhatsApp or phone call.' +
+                    '</div>' +
+                    '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;">' +
+                    '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" class="dt-btn dt-btn-whatsapp"><i class="fa fa-whatsapp"></i> Send Booking via WhatsApp</a>' +
+                    '<a href="tel:+917358665487" class="dt-btn dt-btn-dark"><i class="fa fa-phone"></i> Call 73586 65487 Directly</a>' +
+                    '</div>';
+
+                feedback.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
         });
     }
 

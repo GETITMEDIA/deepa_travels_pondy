@@ -902,6 +902,98 @@ textarea.pt-input {
     box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.15);
 }
 
+/* Phone prefix wrap (+91) */
+.dt-phone-wrap {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    width: 100%;
+}
+
+.dt-phone-prefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 14px;
+    font-family: 'Arimo', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1f2937;
+    background: #e9edf2;
+    border: 1px solid #d1d5db;
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    user-select: none;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+}
+
+.dt-phone-wrap .dt-phone-input {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    flex: 1;
+}
+
+.dt-phone-wrap:focus-within .dt-phone-prefix {
+    border-color: #ff8a00;
+    background: #fff7ed;
+    color: #ff8a00;
+}
+
+/* Validation styles */
+.dt-form-group {
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.pt-opt {
+    font-weight: 400;
+    color: #888888;
+    font-size: 12px;
+}
+
+.pt-input.is-invalid,
+.dt-phone-wrap.is-invalid .pt-input {
+    border-color: #ef4444 !important;
+    background-color: #fffaf9 !important;
+}
+
+.dt-phone-wrap.is-invalid .dt-phone-prefix {
+    border-color: #ef4444 !important;
+    background-color: #fee2e2 !important;
+    color: #dc2626 !important;
+}
+
+.pt-input.is-invalid:focus,
+.dt-phone-wrap.is-invalid .pt-input:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18) !important;
+}
+
+.pt-input.is-valid,
+.dt-phone-wrap.is-valid .pt-input {
+    border-color: #10b981;
+}
+
+.dt-field-error {
+    display: none;
+    margin-top: 5px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #dc2626;
+    font-weight: 500;
+}
+
+.dt-field-error.show {
+    display: block;
+    animation: dtFadeIn 0.2s ease;
+}
+
+@keyframes dtFadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .pt-booking-form-wrap .dt-btn-ghost-light {
     background: #ffffff;
     color: #222222 !important;

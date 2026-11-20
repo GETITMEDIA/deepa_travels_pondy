@@ -764,37 +764,47 @@
                                     <div class="row">
                                         <div class="col-md-6 dt-form-group">
                                             <label for="bookName">Customer Name <span class="req">*</span></label>
-                                            <input type="text" id="bookName" name="customerName" class="pt-input" placeholder="Enter your full name" required>
+                                            <input type="text" id="bookName" name="customerName" class="pt-input" placeholder="Enter your full name (e.g. Ramesh Kumar)" autocomplete="name" required>
+                                            <span class="dt-field-error" id="err-bookName"></span>
                                         </div>
 
                                         <div class="col-md-6 dt-form-group">
                                             <label for="bookPhone">Mobile Number <span class="req">*</span></label>
-                                            <input type="tel" id="bookPhone" name="mobileNumber" class="pt-input" placeholder="e.g. 9876543210" required>
+                                            <div class="dt-phone-wrap" id="bookPhoneWrap">
+                                                <span class="dt-phone-prefix">+91</span>
+                                                <input type="tel" id="bookPhone" name="mobileNumber" class="pt-input dt-phone-input" placeholder="9876543210" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" autocomplete="tel" required>
+                                            </div>
+                                            <span class="dt-field-error" id="err-bookPhone"></span>
                                         </div>
 
                                         <div class="col-md-6 dt-form-group">
                                             <label for="bookPickup">Pickup Location <span class="req">*</span></label>
-                                            <input type="text" id="bookPickup" name="pickupLocation" class="pt-input" placeholder="e.g. White Town, Pondicherry" required>
+                                            <input type="text" id="bookPickup" name="pickupLocation" class="pt-input" placeholder="e.g. White Town, Pondicherry / Bus Stand" required>
+                                            <span class="dt-field-error" id="err-bookPickup"></span>
                                         </div>
 
                                         <div class="col-md-6 dt-form-group">
                                             <label for="bookDrop">Drop Location <span class="req">*</span></label>
-                                            <input type="text" id="bookDrop" name="dropLocation" class="pt-input" placeholder="e.g. Chennai Airport / Bangalore" required>
+                                            <input type="text" id="bookDrop" name="dropLocation" class="pt-input" placeholder="e.g. Chennai Airport / Bangalore / Outstation" required>
+                                            <span class="dt-field-error" id="err-bookDrop"></span>
                                         </div>
 
                                         <div class="col-md-4 dt-form-group">
                                             <label for="bookDate">Travel Date <span class="req">*</span></label>
                                             <input type="date" id="bookDate" name="travelDate" class="pt-input" required>
+                                            <span class="dt-field-error" id="err-bookDate"></span>
                                         </div>
 
                                         <div class="col-md-4 dt-form-group">
                                             <label for="bookTime">Pickup Time <span class="req">*</span></label>
                                             <input type="time" id="bookTime" name="pickupTime" class="pt-input" value="09:00" required>
+                                            <span class="dt-field-error" id="err-bookTime"></span>
                                         </div>
 
                                         <div class="col-md-4 dt-form-group">
                                             <label for="bookPassengers">Number of Passengers <span class="req">*</span></label>
-                                            <input type="number" id="bookPassengers" name="passengers" class="pt-input" min="1" max="25" value="2" required>
+                                            <input type="number" id="bookPassengers" name="passengers" class="pt-input" min="1" max="25" value="2" placeholder="1 - 25" required>
+                                            <span class="dt-field-error" id="err-bookPassengers"></span>
                                         </div>
 
                                         <div class="col-md-12 dt-form-group">
@@ -806,11 +816,12 @@
                                                 <option value="Innova Crysta">Innova Crysta — 7+1 Seater</option>
                                                 <option value="Tempo Traveller (12-17 Seater)">Tempo Traveller — 12/14/17 Seater</option>
                                             </select>
+                                            <span class="dt-field-error" id="err-bookVehicle"></span>
                                         </div>
 
                                         <div class="col-md-12 dt-form-group">
-                                            <label for="bookMessage">Message</label>
-                                            <textarea id="bookMessage" name="message" class="pt-input" placeholder="Trip type (Local / Airport / One-Way / Round-Trip) or special instructions..."></textarea>
+                                            <label for="bookMessage">Message / Special Instructions <span class="pt-opt">(Optional)</span></label>
+                                            <textarea id="bookMessage" name="message" class="pt-input" placeholder="Trip type (Local Sightseeing / Airport Drop / One-Way / Round-Trip) or flight details..."></textarea>
                                         </div>
 
                                         <div class="col-md-12 dt-form-actions">
