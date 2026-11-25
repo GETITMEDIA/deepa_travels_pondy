@@ -147,11 +147,17 @@
     margin-right: auto;
 }
 
-/* --- 5-Column Compact Tariff Cards (Airport, Local, Outstation) --- */
+/* --- 5-Card Balanced Grid (3 Top + 2 Centered Bottom on Desktop) --- */
 .pt-5col-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.pt-5col-grid > .pt-mini-card {
+    flex: 0 1 calc(33.333% - 16px);
+    min-width: 0;
 }
 
 .pt-4col-grid {
@@ -164,7 +170,7 @@
     background: #ffffff;
     border: 1px solid #e6e8ec;
     border-radius: 16px;
-    padding: 24px 20px;
+    padding: 28px 24px;
     display: flex;
     flex-direction: column;
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
@@ -626,11 +632,17 @@
     transform: translateY(-2px);
 }
 
-/* --- Fleet Detail Cards (Clean White Cards Matching Existing Website) --- */
+/* --- Fleet Detail Cards (3 Top + 2 Centered Bottom) --- */
 .pt-fleet-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 24px;
+}
+
+.pt-fleet-grid > .pt-fleet-card {
+    flex: 0 1 calc(33.333% - 16px);
+    min-width: 0;
 }
 
 .pt-fleet-card {
@@ -1134,11 +1146,11 @@ textarea.pt-input {
 
 /* Responsive */
 @media (max-width: 1199px) {
-    .pt-5col-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .pt-5col-grid > .pt-mini-card,
+    .pt-fleet-grid > .pt-fleet-card {
+        flex: 0 1 calc(50% - 12px);
     }
     .pt-4col-grid,
-    .pt-fleet-grid,
     .pt-3col-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1166,12 +1178,12 @@ textarea.pt-input {
     .pt-sec-head.is-right p {
         margin-left: 0;
     }
-    .pt-5col-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .pt-5col-grid > .pt-mini-card,
+    .pt-fleet-grid > .pt-fleet-card {
+        flex: 0 1 100%;
     }
     .pt-4col-grid,
-    .pt-3col-grid,
-    .pt-fleet-grid {
+    .pt-3col-grid {
         grid-template-columns: 1fr;
     }
     .pt-group-panel {
@@ -1181,11 +1193,5 @@ textarea.pt-input {
     .pt-booking-form-wrap,
     .pt-booking-side {
         padding: 24px 18px;
-    }
-}
-
-@media (max-width: 479px) {
-    .pt-5col-grid {
-        grid-template-columns: 1fr;
     }
 }
