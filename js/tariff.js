@@ -9,10 +9,10 @@
     var VEHICLE_RATES = {
         "Sedan (Swift Dzire / Etios)": {
             label: "Sedan (Swift Dzire / Etios)",
-            dayRent: 1600,
-            below300KmRate: 10,
-            above300KmRate: 14,
-            driverAllowance: 300,
+            dayRent: 4000,
+            below300KmRate: 16,
+            above300KmRate: 16,
+            driverAllowance: 0,
             local4Hr: 1600,
             local8Hr: 3200,
             extraHr: 300,
@@ -21,11 +21,11 @@
             chennaiCity: 4200
         },
         "SUV (Ertiga / Xylo / Tavera)": {
-            label: "SUV (Ertiga / Xylo / Tavera)",
-            dayRent: 2300,
-            below300KmRate: 12,
-            above300KmRate: 18,
-            driverAllowance: 400,
+            label: "SUV (Ertiga / Carens)",
+            dayRent: 5200,
+            below300KmRate: 20,
+            above300KmRate: 20,
+            driverAllowance: 0,
             local4Hr: 2300,
             local8Hr: 4000,
             extraHr: 500,
@@ -34,43 +34,43 @@
             chennaiCity: 5500
         },
         "Assured Innova": {
-            label: "Assured Innova",
-            dayRent: 2500,
-            below300KmRate: 12,
+            label: "Toyota Innova",
+            dayRent: 5500,
+            below300KmRate: 20,
             above300KmRate: 20,
-            driverAllowance: 400,
-            local4Hr: 2500,
-            local8Hr: 4500,
+            driverAllowance: 0,
+            local4Hr: 2300,
+            local8Hr: 4000,
             extraHr: 500,
             extraKm: 25,
-            airportMaa: 5000,
-            chennaiCity: 5700
+            airportMaa: 4800,
+            chennaiCity: 5500
         },
         "Innova Crysta": {
-            label: "Innova Crysta",
-            dayRent: 3000,
-            below300KmRate: 14,
-            above300KmRate: 22,
-            driverAllowance: 500,
-            local4Hr: 3000,
-            local8Hr: 5200,
-            extraHr: 550,
-            extraKm: 28,
-            airportMaa: 5500,
-            chennaiCity: 6200
+            label: "Toyota Innova Crysta",
+            dayRent: 6000,
+            below300KmRate: 20,
+            above300KmRate: 20,
+            driverAllowance: 0,
+            local4Hr: 2300,
+            local8Hr: 4000,
+            extraHr: 500,
+            extraKm: 25,
+            airportMaa: 4800,
+            chennaiCity: 5500
         },
         "Tempo Traveller (12-17 Seater)": {
-            label: "Tempo Traveller (12-17 Seater)",
-            dayRent: 3500,
-            below300KmRate: 15,
-            above300KmRate: 23,
-            driverAllowance: 500,
+            label: "Tempo Traveller (12+1 Seater)",
+            dayRent: 7000,
+            below300KmRate: 25,
+            above300KmRate: 25,
+            driverAllowance: 0,
             local4Hr: 3500,
             local8Hr: 6000,
-            extraHr: 650,
-            extraKm: 30,
-            airportMaa: 7500,
-            chennaiCity: 8200
+            extraHr: 500,
+            extraKm: 25,
+            airportMaa: 7000,
+            chennaiCity: 8000
         }
     };
 

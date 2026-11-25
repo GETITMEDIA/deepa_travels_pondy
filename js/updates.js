@@ -20,6 +20,28 @@
     // Safe fallback used only if fetch fails (e.g. direct file:// preview)
     var FALLBACK_POSTERS = [
         {
+            id: 9,
+            image: "/images/updates/post09.jpeg",
+            title: "Outstation Round Trip Tariff — 250 Km & 300 Km Coverage",
+            description: "12 Hrs Outstation Round Trip packages for Sedan (₹4,000 / ₹5,000), Ertiga (₹5,200 / ₹6,000), Toyota Innova (₹5,500 / ₹7,000), Innova Crysta (₹6,000 / ₹7,000), and Tempo Traveller (₹7,000 / ₹8,000).",
+            category: "Outstation Trips",
+            date: "2026-11-25",
+            status: "published",
+            shareUrl: "/updates",
+            expiryDate: ""
+        },
+        {
+            id: 8,
+            image: "/images/updates/post08.jpeg",
+            title: "Special Travel Packages from Pondicherry",
+            description: "Book fixed-hour Sedan & SUV tour packages to Velankanni, Tanjore, Vellore Golden Temple, Thiruvannamalai & Gingee Fort, Chidambaram & Pichavaram Mangrove Forest, and Mahabalipuram.",
+            category: "Tour Packages",
+            date: "2026-11-24",
+            status: "published",
+            shareUrl: "/updates",
+            expiryDate: ""
+        },
+        {
             id: 7,
             image: "/images/updates/post07.jpeg",
             title: "Airport Transfer & Sightseeing Tariff Offer",
@@ -493,6 +515,60 @@
         }
     }
 
+    function readAdminPostersFromDB() {
+        if (!window.indexedDB) return Promise.resolve([]);
+        return new Promise(function (resolve) {
+            try {
+                var req = window.indexedDB.open("DeepaTravelsDB", 1);
+                req.onupgradeneeded = function (e) {
+                    var db = e.target.result;
+                    if (!db.objectStoreNames.contains("posters")) {
+                        db.createObjectStore("posters", { keyPath: "id" });
+                    }
+                };
+                req.onsuccess = function (e) {
+                    try {
+                        var db = e.target.result;
+                        if (!db.objectStoreNames.contains("posters")) {
+                            resolve([]);
+                            return;
+                        }
+                        var tx = db.transaction("posters", "readonly");
+                        var store = tx.objectStore("posters");
+                        var getReq = store.getAll();
+                        getReq.onsuccess = function () {
+                            var rows = Array.isArray(getReq.result) ? getReq.result : [];
+                            var normalized = rows
+                                .filter(function (row) {
+                                    return row && row.image && row.id !== "img-default";
+                                })
+                                .map(function (row, idx) {
+                                    return {
+                                        id: row.id || ("admin-" + idx),
+                                        image: row.image,
+                                        title: row.title || "Latest Travel Update",
+                                        description: row.description || "Latest offer and travel announcement from Deepa Travels Pondicherry.",
+                                        category: row.category || "Offers",
+                                        date: row.date || new Date(row.createdAt || Date.now()).toISOString().split("T")[0],
+                                        status: row.status || "published",
+                                        shareUrl: row.shareUrl || "/updates",
+                                        expiryDate: row.expiryDate || ""
+                                    };
+                                });
+                            resolve(normalized);
+                        };
+                        getReq.onerror = function () { resolve([]); };
+                    } catch (err) {
+                        resolve([]);
+                    }
+                };
+                req.onerror = function () { resolve([]); };
+            } catch (err) {
+                resolve([]);
+            }
+        });
+    }
+
     function loadPosters() {
         var fetchPromise = window.fetch
             ? fetch(DATA_URL + "?v=" + Date.now())
@@ -505,9 +581,21 @@
                 })
             : Promise.resolve(FALLBACK_POSTERS);
 
-        fetchPromise.then(function (rawList) {
-            var items = Array.isArray(rawList) ? rawList : FALLBACK_POSTERS;
-            state.allPosters = items
+        Promise.all([fetchPromise, readAdminPostersFromDB()]).then(function (results) {
+            var jsonItems = Array.isArray(results[0]) ? results[0] : FALLBACK_POSTERS;
+            var adminItems = Array.isArray(results[1]) ? results[1] : [];
+
+            // Merge admin-uploaded posters with JSON posters without losing any existing JSON posters
+            var seenImages = {};
+            var merged = [];
+            adminItems.concat(jsonItems).forEach(function (item) {
+                if (!item || !item.image) return;
+                if (seenImages[item.image]) return;
+                seenImages[item.image] = true;
+                merged.push(item);
+            });
+
+            state.allPosters = merged
                 .filter(isActivePublished)
                 .sort(function (a, b) {
                     var dateDiff = String(b.date || "").localeCompare(String(a.date || ""));

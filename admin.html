@@ -181,7 +181,7 @@
                     <span class="fw-bold fs-5 text-dark">Poster Manager</span>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="recent-updates.html" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
+                    <a href="updates.html" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
                         <i class="fa fa-external-link"></i> View Live Page
                     </a>
                     <button class="btn btn-sm btn-outline-danger fw-semibold" onclick="handleLogout()">
@@ -225,6 +225,28 @@
                                 
                                 <input type="file" id="imageFileInput" accept="image/*" multiple class="d-none" onchange="previewSelectedFiles(event)">
 
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold mb-1" for="posterTitleInput">Poster Title <span class="text-muted fw-normal">(Optional)</span></label>
+                                    <input type="text" id="posterTitleInput" class="form-control form-control-sm" placeholder="e.g. Special Travel Offer">
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold mb-1" for="posterCategoryInput">Category</label>
+                                    <select id="posterCategoryInput" class="form-select form-select-sm">
+                                        <option value="Offers">Offers</option>
+                                        <option value="Tour Packages">Tour Packages</option>
+                                        <option value="Outstation Trips">Outstation Trips</option>
+                                        <option value="Airport Transfers">Airport Transfers</option>
+                                        <option value="Taxi Services">Taxi Services</option>
+                                        <option value="Announcements">Announcements</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold mb-1" for="posterDescInput">Description <span class="text-muted fw-normal">(Optional)</span></label>
+                                    <textarea id="posterDescInput" class="form-control form-control-sm" rows="2" placeholder="Short description for this poster..."></textarea>
+                                </div>
+
                                 <button type="submit" id="submitBtn" class="btn text-white w-100 py-2 fw-semibold" style="background-color: var(--primary);">
                                     <i class="fa fa-plus-circle"></i> Update Live
                                 </button>
@@ -235,11 +257,16 @@
                     <!-- Right: Current Posters in 4, 4, 4 Grid Preview -->
                     <div class="col-lg-7 col-12">
                         <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                                 <h5 class="fw-bold mb-0">Current Live Posters (<span id="posterCount">0</span>)</h5>
-                                <button class="btn btn-sm btn-outline-danger" onclick="clearAllPosters()">
-                                    <i class="fa fa-trash"></i> Clear All
-                                </button>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-success fw-semibold" onclick="exportUpdatesJson()" title="Download merged data/updates.json">
+                                        <i class="fa fa-download"></i> Export updates.json
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="clearAllPosters()">
+                                        <i class="fa fa-trash"></i> Clear Uploaded
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- 4, 4, 4 columns (col-4) -->
@@ -428,21 +455,43 @@
             }
         });
 
-        // --- Load posters from IndexedDB ---
+        // --- Load posters from data/updates.json + IndexedDB (never lose existing JSON images) ---
+        let jsonPosters = [];
+
+        async function loadJsonPosters() {
+            try {
+                const res = await fetch('data/updates.json?v=' + Date.now());
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const list = await res.json();
+                return Array.isArray(list) ? list : [];
+            } catch (e) {
+                console.warn('Could not fetch data/updates.json:', e);
+                return [];
+            }
+        }
+
         async function loadPosters() {
             try {
-                let dbData = await dbGetAllPosters();
-                if (!dbData || dbData.length === 0) {
-                    // Seed initial default poster
-                    const initial = { id: "img-default", image: "images/updates/sample-poster.jpg", createdAt: Date.now() };
-                    await dbSavePoster(initial);
-                    dbData = [initial];
-                }
-                // Sort descending (newest first)
-                posters = dbData.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                const [baseJson, dbData] = await Promise.all([loadJsonPosters(), dbGetAllPosters()]);
+                jsonPosters = baseJson.map(item => ({
+                    ...item,
+                    _source: 'json',
+                    imageDisplay: (item.image || '').replace(/^\//, '')
+                }));
+
+                const customPosters = (dbData || [])
+                    .filter(item => item && item.image && item.id !== 'img-default')
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                    .map(item => ({
+                        ...item,
+                        _source: 'db',
+                        imageDisplay: item.image
+                    }));
+
+                posters = [...customPosters, ...jsonPosters];
             } catch(e) {
                 console.error("DB error:", e);
-                posters = [];
+                posters = [...jsonPosters];
             }
             renderPosters();
         }
@@ -463,15 +512,22 @@
             // 4, 4, 4 grid
             let html = '';
             posters.forEach((item) => {
+                const isJson = item._source === 'json';
+                const badge = isJson
+                    ? '<span class="badge bg-dark position-absolute" style="top:8px;left:8px;font-size:10px;opacity:0.85;">JSON</span>'
+                    : '<span class="badge bg-success position-absolute" style="top:8px;left:8px;font-size:10px;">New</span>';
+                const delBtn = isJson
+                    ? ''
+                    : `<button type="button" class="poster-del-btn" onclick="deletePoster('${item.id}')" title="Delete"><i class="fa fa-trash"></i></button>`;
+
                 html += `
                     <div class="col-4">
                         <div class="poster-item">
                             <div class="poster-thumb-wrap">
-                                <img src="${item.image}" alt="Poster" onerror="this.src='images/travel.jpg'">
+                                <img src="${item.imageDisplay || item.image}" alt="${item.title || 'Poster'}" onerror="this.src='images/travel.jpg'">
                             </div>
-                            <button type="button" class="poster-del-btn" onclick="deletePoster('${item.id}')" title="Delete">
-                                <i class="fa fa-trash"></i>
-                            </button>
+                            ${badge}
+                            ${delBtn}
                         </div>
                     </div>
                 `;
@@ -479,7 +535,7 @@
             listEl.innerHTML = html;
         }
 
-        // --- Save Bulk / Single Posters ---
+        // --- Save Bulk / Single Posters (preserves all existing JSON & uploaded posters) ---
         async function savePosters(e) {
             e.preventDefault();
             if (!selectedBase64Images || selectedBase64Images.length === 0) {
@@ -491,13 +547,26 @@
             btn.disabled = true;
             btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Saving...';
 
+            const customTitle = (document.getElementById('posterTitleInput').value || '').trim();
+            const customCategory = document.getElementById('posterCategoryInput').value || 'Offers';
+            const customDesc = (document.getElementById('posterDescInput').value || '').trim();
+            const todayStr = new Date().toISOString().split('T')[0];
+
             const count = selectedBase64Images.length;
             for (let i = 0; i < selectedBase64Images.length; i++) {
                 const imgData = selectedBase64Images[i];
+                const nextId = Date.now() + i;
                 const posterObj = {
-                    id: "img-" + Date.now() + "-" + i,
+                    id: nextId,
                     image: imgData,
-                    createdAt: Date.now() + i
+                    title: customTitle || ('Latest Travel Update #' + (posters.length + i + 1)),
+                    description: customDesc || 'Latest offer and travel package from Deepa Travels Pondicherry.',
+                    category: customCategory,
+                    date: todayStr,
+                    status: 'published',
+                    shareUrl: '/updates',
+                    expiryDate: '',
+                    createdAt: nextId
                 };
                 await dbSavePoster(posterObj);
             }
@@ -513,23 +582,49 @@
             selectedBase64Images = [];
 
             await loadPosters();
-            showNotice(`${count} ${count === 1 ? 'Poster' : 'Posters'} added and updated live successfully!`);
+            showNotice(`${count} ${count === 1 ? 'Poster' : 'Posters'} added! Old posters preserved (${posters.length} total).`);
+        }
+
+        // --- Export Merged JSON (Old JSON posters + Newly uploaded posters) ---
+        function exportUpdatesJson() {
+            const cleanList = posters.map((item, idx) => ({
+                id: typeof item.id === 'number' ? item.id : (posters.length - idx),
+                image: item.image,
+                title: item.title || 'Travel Update',
+                description: item.description || 'Latest offer and travel announcement from Deepa Travels Pondicherry.',
+                category: item.category || 'Offers',
+                date: item.date || new Date().toISOString().split('T')[0],
+                status: item.status || 'published',
+                shareUrl: item.shareUrl || '/updates',
+                expiryDate: item.expiryDate || ''
+            }));
+
+            const blob = new Blob([JSON.stringify(cleanList, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'updates.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showNotice('Downloaded updates.json with all ' + cleanList.length + ' posters (including old images).');
         }
 
         // --- Delete Poster ---
         async function deletePoster(id) {
-            if (!confirm('Are you sure you want to delete this poster?')) return;
-            await dbDeletePoster(id);
+            if (!confirm('Are you sure you want to delete this uploaded poster?')) return;
+            await dbDeletePoster(Number(id) || id);
             await loadPosters();
-            showNotice('Poster deleted successfully.');
+            showNotice('Uploaded poster deleted. Existing JSON posters are safe.');
         }
 
-        // --- Clear All ---
+        // --- Clear Uploaded ---
         async function clearAllPosters() {
-            if (!confirm('Are you sure you want to delete all posters?')) return;
+            if (!confirm('Clear newly uploaded posters? (Existing data/updates.json posters will remain safe.)')) return;
             await dbClearAll();
             await loadPosters();
-            showNotice('All posters cleared.');
+            showNotice('Uploaded posters cleared. Existing JSON posters preserved.');
         }
 
         function showNotice(msg) {

@@ -1,5 +1,27 @@
 [
   {
+    "id": 9,
+    "image": "/images/updates/post09.jpeg",
+    "title": "Outstation Round Trip Tariff — 250 Km & 300 Km Coverage",
+    "description": "12 Hrs Outstation Round Trip packages for Sedan (₹4,000 / ₹5,000), Ertiga (₹5,200 / ₹6,000), Toyota Innova (₹5,500 / ₹7,000), Innova Crysta (₹6,000 / ₹7,000), and Tempo Traveller (₹7,000 / ₹8,000).",
+    "category": "Outstation Trips",
+    "date": "2026-11-25",
+    "status": "published",
+    "shareUrl": "/updates",
+    "expiryDate": ""
+  },
+  {
+    "id": 8,
+    "image": "/images/updates/post08.jpeg",
+    "title": "Special Travel Packages from Pondicherry",
+    "description": "Book fixed-hour Sedan & SUV tour packages to Velankanni, Tanjore, Vellore Golden Temple, Thiruvannamalai & Gingee Fort, Chidambaram & Pichavaram Mangrove Forest, and Mahabalipuram.",
+    "category": "Tour Packages",
+    "date": "2026-11-24",
+    "status": "published",
+    "shareUrl": "/updates",
+    "expiryDate": ""
+  },
+  {
     "id": 7,
     "image": "/images/updates/post07.jpeg",
     "title": "Airport Transfer & Sightseeing Tariff Offer",
