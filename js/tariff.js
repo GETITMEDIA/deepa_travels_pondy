@@ -52,12 +52,12 @@
             below300KmRate: 20,
             above300KmRate: 20,
             driverAllowance: 0,
-            local4Hr: 2300,
-            local8Hr: 4000,
-            extraHr: 500,
-            extraKm: 25,
-            airportMaa: 4800,
-            chennaiCity: 5500
+            local4Hr: 3000,
+            local8Hr: 5200,
+            extraHr: 550,
+            extraKm: 28,
+            airportMaa: 5500,
+            chennaiCity: 6200
         },
         "Tempo Traveller (12-17 Seater)": {
             label: "Tempo Traveller (12+1 Seater)",
@@ -69,8 +69,8 @@
             local8Hr: 6000,
             extraHr: 500,
             extraKm: 25,
-            airportMaa: 7000,
-            chennaiCity: 8000
+            airportMaa: 7500,
+            chennaiCity: 8200
         }
     };
 
@@ -557,10 +557,49 @@
             .replace(/'/g, "&#39;");
     }
 
+    function initPosterLightbox() {
+        var lightbox = document.getElementById("tariffPosterLightbox");
+        var lbImg = document.getElementById("tariffLbImg");
+        var lbTitle = document.getElementById("tariffLbTitle");
+        var closeBtn = document.getElementById("tariffLbCloseBtn");
+        if (!lightbox || !lbImg) return;
+
+        function closeLb() {
+            lightbox.classList.remove("open");
+            lightbox.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener("click", function (e) {
+            var trigger = e.target.closest("[data-tariff-poster]");
+            if (trigger) {
+                var src = trigger.getAttribute("data-tariff-poster");
+                var title = trigger.getAttribute("data-tariff-title") || "Deepa Travels Tariff Poster";
+                lbImg.src = src;
+                lbImg.alt = title;
+                if (lbTitle) lbTitle.textContent = title;
+                lightbox.classList.add("open");
+                lightbox.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+            }
+        });
+
+        if (closeBtn) closeBtn.addEventListener("click", closeLb);
+        lightbox.addEventListener("click", function (e) {
+            if (e.target === lightbox) closeLb();
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && lightbox.classList.contains("open")) {
+                closeLb();
+            }
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         initTariffTabs();
         initFareEstimator();
         initBookingTriggers();
         initBookingForm();
+        initPosterLightbox();
     });
 })();

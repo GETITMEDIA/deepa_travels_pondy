@@ -220,67 +220,41 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        // --- IndexedDB Access ---
-        const DB_NAME = "DeepaTravelsDB";
-        const DB_VERSION = 1;
-        const STORE_NAME = "posters";
-
-        function openDB() {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open(DB_NAME, DB_VERSION);
-                request.onupgradeneeded = function(e) {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains(STORE_NAME)) {
-                        db.createObjectStore(STORE_NAME, { keyPath: "id" });
-                    }
-                };
-                request.onsuccess = (e) => resolve(e.target.result);
-                request.onerror = (e) => reject(request.error);
-            });
-        }
-
-        async function dbGetAllPosters() {
-            try {
-                const db = await openDB();
-                return new Promise((resolve, reject) => {
-                    const tx = db.transaction(STORE_NAME, "readonly");
-                    const store = tx.objectStore(STORE_NAME);
-                    const req = store.getAll();
-                    req.onsuccess = () => resolve(req.result || []);
-                    req.onerror = () => reject(req.error);
-                });
-            } catch(e) {
-                return [];
-            }
-        }
-
         document.addEventListener("DOMContentLoaded", async function() {
             await loadPosters();
         });
 
         async function loadPosters() {
-            const container = document.getElementById("updatesContainer");
-            
-            // 1. Read from IndexedDB
-            let data = await dbGetAllPosters();
-
-            // 2. Fallback to updates.json if empty
-            if (!data || data.length === 0) {
-                try {
-                    const res = await fetch('data/updates.json?v=' + new Date().getTime());
-                    data = await res.json();
-                } catch(e) {
-                    data = [];
+            let data = [];
+            try {
+                const res = await fetch('data/updates.json?v=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const parsed = await res.json();
+                    data = Array.isArray(parsed) ? parsed : [];
                 }
+            } catch (e) {
+                data = [];
             }
 
-            if (!data || data.length === 0) {
+            const today = new Date().toISOString().split('T')[0];
+            data = data.filter(item => {
+                if (!item || !item.image) return false;
+                if (item.status && String(item.status).toLowerCase() !== 'published') return false;
+                if (item.expiryDate && item.expiryDate < today) return false;
+                return true;
+            });
+
+            if (data.length === 0) {
                 renderEmpty();
                 return;
             }
 
-            // Sort newest first
-            data.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            // Sort newest first by date, then id
+            data.sort((a, b) => {
+                const dateDiff = String(b.date || '').localeCompare(String(a.date || ''));
+                if (dateDiff !== 0) return dateDiff;
+                return (Number(b.id) || 0) - (Number(a.id) || 0);
+            });
             renderPosters(data);
         }
 
@@ -290,10 +264,12 @@
             // Bootstrap 5 (col-lg-4 col-md-4 => 4, 4, 4 Columns per row with 100% full uncropped image)
             let html = '';
             data.forEach(item => {
+                const imgSrc = String(item.image || '').replace(/^\//, '');
+                const title = String(item.title || 'Poster').replace(/"/g, '&quot;');
                 html += `
                     <div class="col-lg-4 col-md-4 col-sm-6 col-12">
-                        <div class="poster-card" onclick="viewFullImage('${item.image}')">
-                            <img src="${item.image}" alt="Poster" loading="lazy" onerror="this.src='images/travel.jpg'">
+                        <div class="poster-card" onclick="viewFullImage('${imgSrc.replace(/'/g, "\\'")}')">
+                            <img src="${imgSrc}" alt="${title}" loading="lazy" onerror="this.src='images/travel.jpg'">
                             <div class="zoom-overlay">
                                 <i class="fa fa-search-plus"></i>
                             </div>

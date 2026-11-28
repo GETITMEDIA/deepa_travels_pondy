@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Poster Manager | Deepa Travels Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <title>Updates &amp; Poster Manager | Deepa Travels</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="images/logo-01.png" type="image/png">
+    <link rel="icon" href="images/logo-01.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/logo-01.png">
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
@@ -36,15 +43,15 @@
         .login-box {
             background: #ffffff;
             width: 90%;
-            max-width: 380px;
-            padding: 35px 30px;
+            max-width: 390px;
+            padding: 36px 30px;
             border-radius: 14px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.3);
             text-align: center;
         }
         .login-box img {
-            max-height: 48px;
-            margin-bottom: 20px;
+            max-height: 50px;
+            margin-bottom: 18px;
         }
 
         /* Top Navbar */
@@ -110,9 +117,12 @@
             overflow: hidden;
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
             transition: transform 0.2s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
         .poster-item:hover {
-            transform: scale(1.02);
+            transform: translateY(-2px);
         }
         .poster-thumb-wrap {
             position: relative;
@@ -128,11 +138,34 @@
             height: 100%;
             object-fit: cover;
         }
-        .poster-del-btn {
+        .poster-meta-body {
+            padding: 8px 10px;
+            font-size: 12px;
+            background: #ffffff;
+            border-top: 1px solid #f1f5f9;
+            flex: 1;
+        }
+        .poster-meta-title {
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .poster-meta-sub {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+        .poster-actions-bar {
             position: absolute;
             top: 8px;
             right: 8px;
-            background: rgba(220, 53, 69, 0.9);
+            display: flex;
+            gap: 6px;
+        }
+        .poster-act-btn {
+            background: rgba(15, 23, 42, 0.85);
             color: #fff;
             border: none;
             width: 30px;
@@ -143,9 +176,28 @@
             justify-content: center;
             cursor: pointer;
             transition: background 0.2s;
+            font-size: 12px;
         }
-        .poster-del-btn:hover {
+        .poster-act-btn.edit:hover {
+            background: #0d6efd;
+        }
+        .poster-act-btn.del {
+            background: rgba(220, 53, 69, 0.9);
+        }
+        .poster-act-btn.del:hover {
             background: #dc3545;
+        }
+
+        /* Modal Icon Badge */
+        .modal-icon-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 12px;
         }
     </style>
 </head>
@@ -154,17 +206,20 @@
     <!-- Login Screen -->
     <div id="loginScreen">
         <div class="login-box">
-            <img src="images/3D PNG.avif" alt="Deepa Travels" onerror="this.style.display='none'">
-            <h4 class="fw-bold mb-1">Admin Login</h4>
-            <p class="text-muted small mb-3">Enter password to manage posters</p>
+            <img src="images/3D PNG.avif" alt="Deepa Travels" onerror="this.src='images/logo-01.png'">
+            <h4 class="fw-bold mb-1">Admin Portal</h4>
+            <p class="text-muted small mb-3">Sign in to manage website offers &amp; posters</p>
+            <div id="loginSuccessNotice" class="alert alert-success py-2 px-3 small text-start mb-3" style="display: none;">
+                <i class="fa fa-check-circle"></i> You have been signed out safely.
+            </div>
             <form onsubmit="handleLogin(event)">
                 <div class="mb-3 text-start">
-                    <input type="password" id="adminPasswordInput" class="form-control" placeholder="Password" autofocus required>
+                    <input type="password" id="adminPasswordInput" class="form-control" placeholder="Enter admin password" autofocus required>
                     <div id="loginError" class="text-danger small mt-2" style="display: none;">
-                        <i class="fa fa-exclamation-circle"></i> Invalid password. Try again!
+                        <i class="fa fa-exclamation-circle"></i> <span id="loginErrorText">Invalid password. Please try again.</span>
                     </div>
                 </div>
-                <button type="submit" class="btn text-white w-100 fw-semibold" style="background-color: var(--primary);">
+                <button type="submit" id="loginBtn" class="btn text-white w-100 fw-semibold py-2" style="background-color: var(--primary);">
                     Sign In
                 </button>
             </form>
@@ -177,14 +232,14 @@
         <nav class="admin-nav">
             <div class="container d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center gap-3">
-                    <img src="images/3D PNG.avif" alt="Logo" height="38" onerror="this.style.display='none'">
-                    <span class="fw-bold fs-5 text-dark">Poster Manager</span>
+                    <img src="images/3D PNG.avif" alt="Deepa Travels" height="38" onerror="this.src='images/logo-01.png'">
+                    <span class="fw-bold fs-5 text-dark">Updates &amp; Poster Manager</span>
                 </div>
                 <div class="d-flex gap-2">
                     <a href="updates.html" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
                         <i class="fa fa-external-link"></i> View Live Page
                     </a>
-                    <button class="btn btn-sm btn-outline-danger fw-semibold" onclick="handleLogout()">
+                    <button type="button" class="btn btn-sm btn-outline-danger fw-semibold" onclick="openLogoutModal()">
                         <i class="fa fa-sign-out"></i> Logout
                     </button>
                 </div>
@@ -194,7 +249,7 @@
         <!-- Main Content -->
         <main class="py-4">
             <div class="container">
-                
+
                 <div id="statusAlert" class="alert alert-success alert-dismissible fade show" role="alert" style="display: none;">
                     <span id="statusMessage">Done</span>
                     <button type="button" class="btn-close" onclick="this.parentElement.style.display='none'"></button>
@@ -205,24 +260,24 @@
                     <div class="col-lg-5 col-12">
                         <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h5 class="fw-bold mb-0"><i class="fa fa-cloud-upload text-danger"></i> Upload Posters</h5>
+                                <h5 class="fw-bold mb-0"><i class="fa fa-cloud-upload text-danger"></i> Add New Posters</h5>
                                 <span class="badge bg-light text-dark border">Bulk Support</span>
                             </div>
-                            <p class="text-muted small mb-3">Select single or multiple posters to add directly.</p>
-                            
+                            <p class="text-muted small mb-3">Select one or more poster images to publish directly to your live website.</p>
+
                             <form id="uploadForm" onsubmit="savePosters(event)">
                                 <div class="upload-dropzone mb-3" id="dropZone" onclick="document.getElementById('imageFileInput').click()">
                                     <i class="fa fa-images d-block"></i>
                                     <span class="fw-semibold text-dark">Click or Drag Image(s) Here</span>
-                                    <span class="d-block small text-muted mt-1">Select multiple images</span>
-                                    
+                                    <span class="d-block small text-muted mt-1">Supports single or multiple images (JPG, PNG, WebP)</span>
+
                                     <!-- Selected count & thumbs -->
                                     <div id="selectedCountBadge" class="mt-2" style="display:none;">
                                         <span class="badge bg-danger" id="countText">0 Images Selected</span>
                                     </div>
                                     <div id="previewThumbsGrid" class="preview-thumbs-grid" style="display: none;"></div>
                                 </div>
-                                
+
                                 <input type="file" id="imageFileInput" accept="image/*" multiple class="d-none" onchange="previewSelectedFiles(event)">
 
                                 <div class="mb-2">
@@ -248,31 +303,30 @@
                                 </div>
 
                                 <button type="submit" id="submitBtn" class="btn text-white w-100 py-2 fw-semibold" style="background-color: var(--primary);">
-                                    <i class="fa fa-plus-circle"></i> Update Live
+                                    <i class="fa fa-plus-circle"></i> Publish Posters
                                 </button>
                             </form>
                         </div>
                     </div>
 
-                    <!-- Right: Current Posters in 4, 4, 4 Grid Preview -->
+                    <!-- Right: Current Posters in Grid Preview -->
                     <div class="col-lg-7 col-12">
                         <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                                <h5 class="fw-bold mb-0">Current Live Posters (<span id="posterCount">0</span>)</h5>
+                                <h5 class="fw-bold mb-0">Published Posters (<span id="posterCount">0</span>)</h5>
                                 <div class="d-flex gap-2">
-                                    <button type="button" class="btn btn-sm btn-outline-success fw-semibold" onclick="exportUpdatesJson()" title="Download merged data/updates.json">
-                                        <i class="fa fa-download"></i> Export updates.json
+                                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" onclick="loadPosters()" title="Refresh poster list">
+                                        <i class="fa fa-refresh"></i> Refresh
                                     </button>
-                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="clearAllPosters()">
-                                        <i class="fa fa-trash"></i> Clear Uploaded
+                                    <button type="button" class="btn btn-sm btn-outline-success fw-semibold" onclick="exportUpdatesBackup()" title="Download poster list backup">
+                                        <i class="fa fa-download"></i> Download Backup
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- 4, 4, 4 columns (col-4) -->
                             <div class="row g-3" id="postersList">
                                 <div class="col-12 text-center py-4 text-muted">
-                                    No posters added yet.
+                                    Loading posters...
                                 </div>
                             </div>
                         </div>
@@ -283,113 +337,246 @@
         </main>
     </div>
 
+    <!-- Edit Poster Modal -->
+    <div class="modal fade" id="editPosterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <form onsubmit="submitEditPoster(event)">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">Edit Poster Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="editPosterId">
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold" for="editPosterTitle">Title</label>
+                            <input type="text" id="editPosterTitle" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold" for="editPosterCategory">Category</label>
+                                <select id="editPosterCategory" class="form-select form-select-sm">
+                                    <option value="Offers">Offers</option>
+                                    <option value="Tour Packages">Tour Packages</option>
+                                    <option value="Outstation Trips">Outstation Trips</option>
+                                    <option value="Airport Transfers">Airport Transfers</option>
+                                    <option value="Taxi Services">Taxi Services</option>
+                                    <option value="Announcements">Announcements</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold" for="editPosterStatus">Visibility</label>
+                                <select id="editPosterStatus" class="form-select form-select-sm">
+                                    <option value="published">Live (Visible)</option>
+                                    <option value="draft">Hidden (Draft)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold" for="editPosterDate">Date</label>
+                            <input type="date" id="editPosterDate" class="form-control form-control-sm">
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label small fw-semibold" for="editPosterDesc">Description</label>
+                            <textarea id="editPosterDesc" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="saveEditBtn" class="btn btn-sm text-white fw-semibold" style="background-color: var(--primary);">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Popup Modal -->
+    <div class="modal fade" id="logoutConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow text-center p-3">
+                <div class="modal-body pb-2">
+                    <div class="modal-icon-circle bg-danger-subtle text-danger mx-auto">
+                        <i class="fa fa-sign-out"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Confirm Logout</h5>
+                    <p class="text-muted small mb-0">Are you sure you want to sign out from the Deepa Travels Admin Portal?</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center gap-2 pt-2">
+                    <button type="button" class="btn btn-sm btn-light border px-3 fw-semibold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmLogoutBtn" class="btn btn-sm btn-danger px-3 fw-semibold" onclick="confirmLogout()">
+                        Yes, Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Poster Confirmation Popup Modal -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow text-center p-3">
+                <div class="modal-body pb-2">
+                    <div class="modal-icon-circle bg-danger-subtle text-danger mx-auto">
+                        <i class="fa fa-trash"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Delete Poster?</h5>
+                    <p class="text-muted small mb-0" id="deleteConfirmText">Are you sure you want to remove this poster from your live website?</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center gap-2 pt-2">
+                    <button type="button" class="btn btn-sm btn-light border px-3 fw-semibold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmDeleteBtn" class="btn btn-sm btn-danger px-3 fw-semibold" onclick="confirmDeletePoster()">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        const ADMIN_PASS = "admin";
+        const API_URL = 'api/updates.php';
         let posters = [];
-        let selectedBase64Images = [];
+        let selectedUploadFiles = [];
+        let editModalInstance = null;
+        let logoutModalInstance = null;
+        let deleteModalInstance = null;
+        let pendingDeleteId = null;
 
-        // --- IndexedDB Setup (Holds GBs of high-res images without 5MB limit) ---
-        const DB_NAME = "DeepaTravelsDB";
-        const DB_VERSION = 1;
-        const STORE_NAME = "posters";
-
-        function openDB() {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open(DB_NAME, DB_VERSION);
-                request.onupgradeneeded = function(e) {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains(STORE_NAME)) {
-                        db.createObjectStore(STORE_NAME, { keyPath: "id" });
-                    }
-                };
-                request.onsuccess = function(e) {
-                    resolve(e.target.result);
-                };
-                request.onerror = function(e) {
-                    reject(e.target.error);
-                };
-            });
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        async function dbGetAllPosters() {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_NAME, "readonly");
-                const store = tx.objectStore(STORE_NAME);
-                const req = store.getAll();
-                req.onsuccess = () => resolve(req.result || []);
-                req.onerror = () => reject(req.error);
-            });
+        function showNotice(msg, isError = false) {
+            const alertEl = document.getElementById('statusAlert');
+            alertEl.className = 'alert alert-dismissible fade show ' + (isError ? 'alert-danger' : 'alert-success');
+            document.getElementById('statusMessage').innerText = msg;
+            alertEl.style.display = 'block';
+            setTimeout(() => { alertEl.style.display = 'none'; }, 5000);
         }
 
-        async function dbSavePoster(posterObj) {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_NAME, "readwrite");
-                const store = tx.objectStore(STORE_NAME);
-                const req = store.put(posterObj);
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
+        async function apiRequest(action, options = {}) {
+            const url = `${API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`;
+            const response = await fetch(url, {
+                credentials: 'same-origin',
+                ...options
             });
+
+            let data = null;
+            try {
+                data = await response.json();
+            } catch (err) {
+                throw new Error('Unable to connect to the server. Please try again.');
+            }
+
+            if (response.status === 401 && action !== 'login' && action !== 'check_auth') {
+                setLoggedInState(false);
+                throw new Error(data.error || 'Session expired. Please sign in again.');
+            }
+            if (!response.ok || !data.ok) {
+                throw new Error((data && data.error) || 'Something went wrong. Please try again.');
+            }
+            return data;
         }
 
-        async function dbDeletePoster(id) {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_NAME, "readwrite");
-                const store = tx.objectStore(STORE_NAME);
-                const req = store.delete(id);
-                req.onsuccess = () => resolve();
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        async function dbClearAll() {
-            const db = await openDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_NAME, "readwrite");
-                const store = tx.objectStore(STORE_NAME);
-                const req = store.clear();
-                req.onsuccess = () => resolve();
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        // --- Auth check ---
-        function checkAuth() {
-            if (sessionStorage.getItem('deepa_admin_auth') === 'true') {
+        function setLoggedInState(isLoggedIn) {
+            if (isLoggedIn) {
                 document.getElementById('loginScreen').style.display = 'none';
                 document.getElementById('adminApp').style.display = 'block';
-                loadPosters();
+                document.getElementById('loginError').style.display = 'none';
+                document.getElementById('loginSuccessNotice').style.display = 'none';
             } else {
                 document.getElementById('loginScreen').style.display = 'flex';
                 document.getElementById('adminApp').style.display = 'none';
             }
         }
 
-        function handleLogin(e) {
-            e.preventDefault();
-            const val = document.getElementById('adminPasswordInput').value;
-            if (val === ADMIN_PASS) {
-                sessionStorage.setItem('deepa_admin_auth', 'true');
-                checkAuth();
-            } else {
+        // --- Auth check ---
+        async function checkAuth() {
+            try {
+                const res = await apiRequest('check_auth');
+                if (res.authenticated) {
+                    setLoggedInState(true);
+                    await loadPosters();
+                } else {
+                    setLoggedInState(false);
+                }
+            } catch (err) {
+                setLoggedInState(false);
+                document.getElementById('loginErrorText').innerText = err.message;
                 document.getElementById('loginError').style.display = 'block';
-                document.getElementById('adminPasswordInput').value = '';
             }
         }
 
-        function handleLogout() {
-            sessionStorage.removeItem('deepa_admin_auth');
-            checkAuth();
+        async function handleLogin(e) {
+            e.preventDefault();
+            const passInput = document.getElementById('adminPasswordInput');
+            const loginBtn = document.getElementById('loginBtn');
+            const errBox = document.getElementById('loginError');
+
+            loginBtn.disabled = true;
+            loginBtn.innerText = 'Signing in...';
+            errBox.style.display = 'none';
+            document.getElementById('loginSuccessNotice').style.display = 'none';
+
+            try {
+                await apiRequest('login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: passInput.value })
+                });
+                passInput.value = '';
+                setLoggedInState(true);
+                await loadPosters();
+            } catch (err) {
+                document.getElementById('loginErrorText').innerText = err.message || 'Invalid password. Please try again.';
+                errBox.style.display = 'block';
+                passInput.value = '';
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.innerText = 'Sign In';
+            }
         }
 
-        // --- Image Compression to keep size clean and light ---
-        function compressImage(file, maxWidth = 1200, quality = 0.82) {
+        function openLogoutModal() {
+            if (!logoutModalInstance) {
+                logoutModalInstance = new bootstrap.Modal(document.getElementById('logoutConfirmModal'));
+            }
+            logoutModalInstance.show();
+        }
+
+        async function confirmLogout() {
+            const btn = document.getElementById('confirmLogoutBtn');
+            btn.disabled = true;
+            btn.innerText = 'Signing out...';
+
+            try {
+                await apiRequest('logout', { method: 'POST' });
+            } catch (err) {
+                // ignore
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Yes, Logout';
+                if (logoutModalInstance) logoutModalInstance.hide();
+                setLoggedInState(false);
+                document.getElementById('loginSuccessNotice').style.display = 'block';
+            }
+        }
+
+        // --- Optimize oversized images before uploading ---
+        function prepareUploadFile(file, maxWidth = 1400, quality = 0.85) {
             return new Promise((resolve) => {
+                if (file.size <= 1.2 * 1024 * 1024 && (file.type === 'image/avif' || file.type === 'image/webp' || file.type === 'image/gif' || file.type === 'image/png')) {
+                    resolve({ file, previewUrl: URL.createObjectURL(file) });
+                    return;
+                }
+
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     const img = new Image();
@@ -405,20 +592,31 @@
                         canvas.height = height;
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', quality));
+
+                        canvas.toBlob((blob) => {
+                            if (!blob) {
+                                resolve({ file, previewUrl: e.target.result });
+                                return;
+                            }
+                            const baseName = (file.name || 'poster').replace(/\.[^.]+$/, '');
+                            const optimized = new File([blob], baseName + '.jpg', { type: 'image/jpeg' });
+                            resolve({ file: optimized, previewUrl: URL.createObjectURL(blob) });
+                        }, 'image/jpeg', quality);
                     };
+                    img.onerror = () => resolve({ file, previewUrl: URL.createObjectURL(file) });
                     img.src = e.target.result;
                 };
+                reader.onerror = () => resolve({ file, previewUrl: URL.createObjectURL(file) });
                 reader.readAsDataURL(file);
             });
         }
 
         // --- Preview Selected Files ---
         async function previewSelectedFiles(e) {
-            const files = Array.from(e.target.files);
-            if (!files || files.length === 0) return;
+            const files = Array.from(e.target.files || []);
+            if (files.length === 0) return;
 
-            selectedBase64Images = [];
+            selectedUploadFiles = [];
             const thumbsGrid = document.getElementById('previewThumbsGrid');
             const countBadge = document.getElementById('selectedCountBadge');
             const countText = document.getElementById('countText');
@@ -429,12 +627,12 @@
             countText.innerText = files.length + (files.length === 1 ? ' Image Selected' : ' Images Selected (Bulk)');
 
             for (const file of files) {
-                const base64 = await compressImage(file);
-                selectedBase64Images.push(base64);
+                const prepared = await prepareUploadFile(file);
+                selectedUploadFiles.push(prepared.file);
 
                 const box = document.createElement('div');
                 box.className = 'preview-thumb-box';
-                box.innerHTML = `<img src="${base64}" alt="preview">`;
+                box.innerHTML = `<img src="${prepared.previewUrl}" alt="preview">`;
                 thumbsGrid.appendChild(box);
             }
         }
@@ -455,43 +653,14 @@
             }
         });
 
-        // --- Load posters from data/updates.json + IndexedDB (never lose existing JSON images) ---
-        let jsonPosters = [];
-
-        async function loadJsonPosters() {
-            try {
-                const res = await fetch('data/updates.json?v=' + Date.now());
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const list = await res.json();
-                return Array.isArray(list) ? list : [];
-            } catch (e) {
-                console.warn('Could not fetch data/updates.json:', e);
-                return [];
-            }
-        }
-
+        // --- Load posters from server ---
         async function loadPosters() {
             try {
-                const [baseJson, dbData] = await Promise.all([loadJsonPosters(), dbGetAllPosters()]);
-                jsonPosters = baseJson.map(item => ({
-                    ...item,
-                    _source: 'json',
-                    imageDisplay: (item.image || '').replace(/^\//, '')
-                }));
-
-                const customPosters = (dbData || [])
-                    .filter(item => item && item.image && item.id !== 'img-default')
-                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
-                    .map(item => ({
-                        ...item,
-                        _source: 'db',
-                        imageDisplay: item.image
-                    }));
-
-                posters = [...customPosters, ...jsonPosters];
-            } catch(e) {
-                console.error("DB error:", e);
-                posters = [...jsonPosters];
+                const res = await apiRequest('list');
+                posters = Array.isArray(res.posters) ? res.posters : [];
+            } catch (err) {
+                posters = [];
+                showNotice(err.message, true);
             }
             renderPosters();
         }
@@ -503,31 +672,41 @@
             if (posters.length === 0) {
                 listEl.innerHTML = `
                     <div class="col-12 text-center py-4 text-muted">
-                        No posters uploaded yet.
+                        No posters published yet.
                     </div>
                 `;
                 return;
             }
 
-            // 4, 4, 4 grid
             let html = '';
             posters.forEach((item) => {
-                const isJson = item._source === 'json';
-                const badge = isJson
-                    ? '<span class="badge bg-dark position-absolute" style="top:8px;left:8px;font-size:10px;opacity:0.85;">JSON</span>'
-                    : '<span class="badge bg-success position-absolute" style="top:8px;left:8px;font-size:10px;">New</span>';
-                const delBtn = isJson
-                    ? ''
-                    : `<button type="button" class="poster-del-btn" onclick="deletePoster('${item.id}')" title="Delete"><i class="fa fa-trash"></i></button>`;
+                const imgSrc = escapeHtml((item.image || '').replace(/^\//, ''));
+                const title = escapeHtml(item.title || 'Travel Update');
+                const category = escapeHtml(item.category || 'Offers');
+                const dateStr = escapeHtml(item.date || '');
+                const statusBadge = String(item.status || 'published').toLowerCase() === 'draft'
+                    ? '<span class="badge bg-warning text-dark position-absolute" style="top:8px;left:8px;font-size:10px;">Hidden</span>'
+                    : '<span class="badge bg-success position-absolute" style="top:8px;left:8px;font-size:10px;">Live</span>';
 
                 html += `
-                    <div class="col-4">
+                    <div class="col-6 col-md-4">
                         <div class="poster-item">
                             <div class="poster-thumb-wrap">
-                                <img src="${item.imageDisplay || item.image}" alt="${item.title || 'Poster'}" onerror="this.src='images/travel.jpg'">
+                                <img src="${imgSrc}" alt="${title}" onerror="this.src='images/travel.jpg'">
+                                ${statusBadge}
+                                <div class="poster-actions-bar">
+                                    <button type="button" class="poster-act-btn edit" onclick="openEditModal('${escapeHtml(item.id)}')" title="Edit details">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+                                    <button type="button" class="poster-act-btn del" onclick="openDeleteModal('${escapeHtml(item.id)}')" title="Delete poster">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </div>
                             </div>
-                            ${badge}
-                            ${delBtn}
+                            <div class="poster-meta-body">
+                                <div class="poster-meta-title" title="${title}">${title}</div>
+                                <div class="poster-meta-sub">${category}${dateStr ? ' • ' + dateStr : ''}</div>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -535,103 +714,155 @@
             listEl.innerHTML = html;
         }
 
-        // --- Save Bulk / Single Posters (preserves all existing JSON & uploaded posters) ---
+        // --- Upload Bulk / Single Posters ---
         async function savePosters(e) {
             e.preventDefault();
-            if (!selectedBase64Images || selectedBase64Images.length === 0) {
-                alert('Please select at least one image first.');
+            if (!selectedUploadFiles || selectedUploadFiles.length === 0) {
+                showNotice('Please select at least one poster image first.', true);
                 return;
             }
 
             const btn = document.getElementById('submitBtn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Saving...';
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Publishing...';
 
-            const customTitle = (document.getElementById('posterTitleInput').value || '').trim();
-            const customCategory = document.getElementById('posterCategoryInput').value || 'Offers';
-            const customDesc = (document.getElementById('posterDescInput').value || '').trim();
-            const todayStr = new Date().toISOString().split('T')[0];
+            try {
+                const formData = new FormData();
+                selectedUploadFiles.forEach((file) => {
+                    formData.append('images[]', file, file.name);
+                });
+                formData.append('title', (document.getElementById('posterTitleInput').value || '').trim());
+                formData.append('category', document.getElementById('posterCategoryInput').value || 'Offers');
+                formData.append('description', (document.getElementById('posterDescInput').value || '').trim());
+                formData.append('date', new Date().toISOString().split('T')[0]);
 
-            const count = selectedBase64Images.length;
-            for (let i = 0; i < selectedBase64Images.length; i++) {
-                const imgData = selectedBase64Images[i];
-                const nextId = Date.now() + i;
-                const posterObj = {
-                    id: nextId,
-                    image: imgData,
-                    title: customTitle || ('Latest Travel Update #' + (posters.length + i + 1)),
-                    description: customDesc || 'Latest offer and travel package from Deepa Travels Pondicherry.',
-                    category: customCategory,
-                    date: todayStr,
-                    status: 'published',
-                    shareUrl: '/updates',
-                    expiryDate: '',
-                    createdAt: nextId
-                };
-                await dbSavePoster(posterObj);
+                const res = await apiRequest('upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                posters = Array.isArray(res.posters) ? res.posters : posters;
+                renderPosters();
+
+                const addedCount = Array.isArray(res.added) ? res.added.length : selectedUploadFiles.length;
+                document.getElementById('uploadForm').reset();
+                document.getElementById('previewThumbsGrid').innerHTML = '';
+                document.getElementById('previewThumbsGrid').style.display = 'none';
+                document.getElementById('selectedCountBadge').style.display = 'none';
+                selectedUploadFiles = [];
+
+                showNotice(`${addedCount} ${addedCount === 1 ? 'poster' : 'posters'} published live (${posters.length} total).`);
+            } catch (err) {
+                showNotice(err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-plus-circle"></i> Publish Posters';
             }
-
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fa fa-plus-circle"></i> Update Live';
-
-            // Reset
-            document.getElementById('uploadForm').reset();
-            document.getElementById('previewThumbsGrid').innerHTML = '';
-            document.getElementById('previewThumbsGrid').style.display = 'none';
-            document.getElementById('selectedCountBadge').style.display = 'none';
-            selectedBase64Images = [];
-
-            await loadPosters();
-            showNotice(`${count} ${count === 1 ? 'Poster' : 'Posters'} added! Old posters preserved (${posters.length} total).`);
         }
 
-        // --- Export Merged JSON (Old JSON posters + Newly uploaded posters) ---
-        function exportUpdatesJson() {
-            const cleanList = posters.map((item, idx) => ({
-                id: typeof item.id === 'number' ? item.id : (posters.length - idx),
-                image: item.image,
-                title: item.title || 'Travel Update',
-                description: item.description || 'Latest offer and travel announcement from Deepa Travels Pondicherry.',
-                category: item.category || 'Offers',
-                date: item.date || new Date().toISOString().split('T')[0],
-                status: item.status || 'published',
-                shareUrl: item.shareUrl || '/updates',
-                expiryDate: item.expiryDate || ''
-            }));
+        // --- Edit Poster Details ---
+        function openEditModal(id) {
+            const item = posters.find(p => String(p.id) === String(id));
+            if (!item) return;
 
-            const blob = new Blob([JSON.stringify(cleanList, null, 2)], { type: 'application/json' });
+            document.getElementById('editPosterId').value = item.id;
+            document.getElementById('editPosterTitle').value = item.title || '';
+            document.getElementById('editPosterCategory').value = item.category || 'Offers';
+            document.getElementById('editPosterStatus').value = (item.status || 'published').toLowerCase();
+            document.getElementById('editPosterDate').value = item.date || '';
+            document.getElementById('editPosterDesc').value = item.description || '';
+
+            if (!editModalInstance) {
+                editModalInstance = new bootstrap.Modal(document.getElementById('editPosterModal'));
+            }
+            editModalInstance.show();
+        }
+
+        async function submitEditPoster(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveEditBtn');
+            btn.disabled = true;
+            btn.innerText = 'Saving...';
+
+            try {
+                const payload = {
+                    id: document.getElementById('editPosterId').value,
+                    title: document.getElementById('editPosterTitle').value.trim(),
+                    category: document.getElementById('editPosterCategory').value,
+                    status: document.getElementById('editPosterStatus').value,
+                    date: document.getElementById('editPosterDate').value,
+                    description: document.getElementById('editPosterDesc').value.trim()
+                };
+
+                const res = await apiRequest('update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                posters = Array.isArray(res.posters) ? res.posters : posters;
+                renderPosters();
+                if (editModalInstance) editModalInstance.hide();
+                showNotice('Poster details updated successfully.');
+            } catch (err) {
+                showNotice(err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Save Changes';
+            }
+        }
+
+        // --- Delete Poster Popup ---
+        function openDeleteModal(id) {
+            pendingDeleteId = id;
+            const item = posters.find(p => String(p.id) === String(id));
+            const label = item && item.title ? `"${item.title}"` : 'this poster';
+            document.getElementById('deleteConfirmText').innerText = `Are you sure you want to permanently delete ${label} from your live website?`;
+
+            if (!deleteModalInstance) {
+                deleteModalInstance = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+            }
+            deleteModalInstance.show();
+        }
+
+        async function confirmDeletePoster() {
+            if (pendingDeleteId === null) return;
+            const btn = document.getElementById('confirmDeleteBtn');
+            btn.disabled = true;
+            btn.innerText = 'Deleting...';
+
+            try {
+                const res = await apiRequest('delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: pendingDeleteId })
+                });
+                posters = Array.isArray(res.posters) ? res.posters : posters;
+                renderPosters();
+                if (deleteModalInstance) deleteModalInstance.hide();
+                showNotice('Poster deleted successfully.');
+            } catch (err) {
+                if (deleteModalInstance) deleteModalInstance.hide();
+                showNotice(err.message, true);
+            } finally {
+                pendingDeleteId = null;
+                btn.disabled = false;
+                btn.innerText = 'Delete';
+            }
+        }
+
+        // --- Download Backup ---
+        function exportUpdatesBackup() {
+            const blob = new Blob([JSON.stringify(posters, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'updates.json';
+            a.download = 'deepa-travels-updates-backup.json';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showNotice('Downloaded updates.json with all ' + cleanList.length + ' posters (including old images).');
-        }
-
-        // --- Delete Poster ---
-        async function deletePoster(id) {
-            if (!confirm('Are you sure you want to delete this uploaded poster?')) return;
-            await dbDeletePoster(Number(id) || id);
-            await loadPosters();
-            showNotice('Uploaded poster deleted. Existing JSON posters are safe.');
-        }
-
-        // --- Clear Uploaded ---
-        async function clearAllPosters() {
-            if (!confirm('Clear newly uploaded posters? (Existing data/updates.json posters will remain safe.)')) return;
-            await dbClearAll();
-            await loadPosters();
-            showNotice('Uploaded posters cleared. Existing JSON posters preserved.');
-        }
-
-        function showNotice(msg) {
-            const alertEl = document.getElementById('statusAlert');
-            document.getElementById('statusMessage').innerText = msg;
-            alertEl.style.display = 'block';
-            setTimeout(() => { alertEl.style.display = 'none'; }, 4000);
+            showNotice('Poster backup downloaded (' + posters.length + ' posters).');
         }
 
         window.onload = checkAuth;

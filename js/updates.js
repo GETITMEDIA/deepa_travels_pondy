@@ -20,21 +20,43 @@
     // Safe fallback used only if fetch fails (e.g. direct file:// preview)
     var FALLBACK_POSTERS = [
         {
-            id: 9,
-            image: "/images/updates/post09.jpeg",
+            id: 6,
+            image: "/images/updates/post_06.jpg",
+            title: "20+ Years of Trust — Top-Rated Travel Partner in Pondicherry",
+            description: "Rated 4.7/5 on Justdial (422+ reviews) and 5.0/5 on Google My Business (80+ reviews). Book Tempo Traveller, Innova Crysta, Ertiga, and Swift with 24/7 support and transparent pricing.",
+            category: "Announcements",
+            date: "2026-11-28",
+            status: "published",
+            shareUrl: "/updates",
+            expiryDate: ""
+        },
+        {
+            id: 5,
+            image: "/images/updates/post_05.jpg",
             title: "Outstation Round Trip Tariff — 250 Km & 300 Km Coverage",
-            description: "12 Hrs Outstation Round Trip packages for Sedan (₹4,000 / ₹5,000), Ertiga (₹5,200 / ₹6,000), Toyota Innova (₹5,500 / ₹7,000), Innova Crysta (₹6,000 / ₹7,000), and Tempo Traveller (₹7,000 / ₹8,000).",
+            description: "12 Hrs Outstation Round Trip packages for Swift Dzire/Etios (₹4,000 / ₹5,000), Ertiga/Carens (₹5,200 / ₹6,000), Toyota Innova (₹5,500 / ₹7,000), Innova Crysta (₹6,000 / ₹7,000), and Tempo Traveller (₹7,000 / ₹8,000).",
             category: "Outstation Trips",
+            date: "2026-11-26",
+            status: "published",
+            shareUrl: "/updates",
+            expiryDate: ""
+        },
+        {
+            id: 4,
+            image: "/images/updates/post_04.jpg",
+            title: "Pondicherry to VIT Vellore — One-Way Drop & Round Trip Offer",
+            description: "Comfortable Sedan (4 Seater) cab between Pondicherry and VIT Vellore: One-Way Drop at ₹4,800 (4 Hrs / 170 Km, All Includes) and Round Trip at ₹5,500 (12 Hrs / 350 Km).",
+            category: "Offers",
             date: "2026-11-25",
             status: "published",
             shareUrl: "/updates",
             expiryDate: ""
         },
         {
-            id: 8,
-            image: "/images/updates/post08.jpeg",
+            id: 3,
+            image: "/images/updates/post_03.jpg",
             title: "Special Travel Packages from Pondicherry",
-            description: "Book fixed-hour Sedan & SUV tour packages to Velankanni, Tanjore, Vellore Golden Temple, Thiruvannamalai & Gingee Fort, Chidambaram & Pichavaram Mangrove Forest, and Mahabalipuram.",
+            description: "Fixed-hour Sedan & SUV tour packages to Velankanni / Tanjore / Vellore Golden Temple (₹5,500 / ₹7,000), Thiruvannamalai & Gingee Fort (₹5,000 / ₹6,000), Chidambaram & Pichavaram (₹4,800 / ₹6,000), and Mahabalipuram (₹4,800 / ₹6,000).",
             category: "Tour Packages",
             date: "2026-11-24",
             status: "published",
@@ -42,78 +64,23 @@
             expiryDate: ""
         },
         {
-            id: 7,
-            image: "/images/updates/post07.jpeg",
-            title: "Airport Transfer & Sightseeing Tariff Offer",
-            description: "Book transparent Sedan and SUV local sightseeing packages (4 Hrs / 40 Km & 8 Hrs / 80 Km) plus Pondicherry to Chennai Airport & City drop fares with tollgate fees included.",
-            category: "Airport Transfers",
-            date: "2026-11-19",
-            status: "published",
-            shareUrl: "/updates",
-            expiryDate: ""
-        },
-        {
-            id: 6,
-            image: "/images/updates/post06.jpeg",
-            title: "Pondicherry White Town Sightseeing Tour Package",
-            description: "Explore 10 iconic Pondicherry attractions including Rock Beach, Gandhi Statue, French War Memorial, Old Lighthouse, and Sri Aurobindo Ashram in an 8 Hrs / 80 Km AC Sedan cab at ₹3,200.",
-            category: "Tour Packages",
-            date: "2026-11-17",
-            status: "published",
-            shareUrl: "/updates",
-            expiryDate: ""
-        },
-        {
-            id: 5,
-            image: "/images/updates/post05.jpeg",
-            title: "Pondicherry Taxi Booking — 24/7 Car & Cab Service",
-            description: "24/7 taxi booking in Pondicherry for local trips, outstation tours, airport pickup & drop, and one-way drops with Tempo Traveller, Innova Crysta, Ertiga, and Swift.",
-            category: "Taxi Services",
-            date: "2026-11-15",
-            status: "published",
-            shareUrl: "/updates",
-            expiryDate: ""
-        },
-        {
-            id: 4,
-            image: "/images/updates/post04.jpeg",
-            title: "Special Travel Offer — Pondicherry Car Rentals",
-            description: "Discover White Town, Promenade Beach, Auroville Matrimandir, and Pondicherry Lighthouse with our special car rental rates across Sedan, SUV, Innova Crysta, and Tempo Traveller.",
-            category: "Offers",
-            date: "2026-11-12",
-            status: "published",
-            shareUrl: "/updates",
-            expiryDate: ""
-        },
-        {
-            id: 3,
-            image: "/images/updates/post03.jpeg",
-            title: "Customer Travel Update — Comfortable & Reliable Rides",
-            description: "Enjoy clean and comfortable cabs, safe journeys, 24/7 customer support, and instant booking across Pondicherry, Chennai, Bangalore, Trichy, Coimbatore, and Madurai.",
-            category: "Announcements",
-            date: "2026-11-08",
-            status: "published",
-            shareUrl: "/updates",
-            expiryDate: ""
-        },
-        {
             id: 2,
-            image: "/images/updates/post02.jpeg",
-            title: "Seasonal Travel Update — Happy Diwali from Deepa Travels",
-            description: "Warm festive greetings from Deepa Travels Pondicherry. Travel safely with your family in our well-maintained sedans, Innova SUVs, and tourist buses.",
-            category: "Announcements",
-            date: "2026-11-01",
+            image: "/images/updates/post_02.jpg",
+            title: "Local Sightseeing & Chennai Airport Drop Tariff Packages",
+            description: "Explore Pondicherry with Sedan (4h/40km ₹1,600, 8h/80km ₹3,200) and SUV Ertiga/Innova (4h/40km ₹2,300, 8h/80km ₹4,000), plus Pondy to Chennai Airport & City drops with tollgate fees included.",
+            category: "Airport Transfers",
+            date: "2026-11-22",
             status: "published",
             shareUrl: "/updates",
             expiryDate: ""
         },
         {
             id: 1,
-            image: "/images/updates/post01.jpeg",
-            title: "Outstation Taxi Service — Travel Anytime Without Ticket Worry",
-            description: "No bus or train tickets? Book affordable outstation cabs from Pondicherry anytime with Tempo Traveller, Innova Crysta, Ertiga, and Swift Dzire.",
-            category: "Outstation Trips",
-            date: "2026-10-28",
+            image: "/images/updates/post_01.jpg",
+            title: "Pondicherry White Town Sightseeing Tour Package — Sedan Cab",
+            description: "Explore 10 iconic Pondicherry attractions including Rock Beach, Gandhi Statue, French War Memorial, Old Lighthouse, Pondicherry Museum, Manakula Vinayagar Temple, Raj Nivas, Bharathi Park & Sri Aurobindo Ashram (8 Hrs / 80 Km at ₹3,200).",
+            category: "Tour Packages",
+            date: "2026-11-20",
             status: "published",
             shareUrl: "/updates",
             expiryDate: ""
@@ -515,63 +482,9 @@
         }
     }
 
-    function readAdminPostersFromDB() {
-        if (!window.indexedDB) return Promise.resolve([]);
-        return new Promise(function (resolve) {
-            try {
-                var req = window.indexedDB.open("DeepaTravelsDB", 1);
-                req.onupgradeneeded = function (e) {
-                    var db = e.target.result;
-                    if (!db.objectStoreNames.contains("posters")) {
-                        db.createObjectStore("posters", { keyPath: "id" });
-                    }
-                };
-                req.onsuccess = function (e) {
-                    try {
-                        var db = e.target.result;
-                        if (!db.objectStoreNames.contains("posters")) {
-                            resolve([]);
-                            return;
-                        }
-                        var tx = db.transaction("posters", "readonly");
-                        var store = tx.objectStore("posters");
-                        var getReq = store.getAll();
-                        getReq.onsuccess = function () {
-                            var rows = Array.isArray(getReq.result) ? getReq.result : [];
-                            var normalized = rows
-                                .filter(function (row) {
-                                    return row && row.image && row.id !== "img-default";
-                                })
-                                .map(function (row, idx) {
-                                    return {
-                                        id: row.id || ("admin-" + idx),
-                                        image: row.image,
-                                        title: row.title || "Latest Travel Update",
-                                        description: row.description || "Latest offer and travel announcement from Deepa Travels Pondicherry.",
-                                        category: row.category || "Offers",
-                                        date: row.date || new Date(row.createdAt || Date.now()).toISOString().split("T")[0],
-                                        status: row.status || "published",
-                                        shareUrl: row.shareUrl || "/updates",
-                                        expiryDate: row.expiryDate || ""
-                                    };
-                                });
-                            resolve(normalized);
-                        };
-                        getReq.onerror = function () { resolve([]); };
-                    } catch (err) {
-                        resolve([]);
-                    }
-                };
-                req.onerror = function () { resolve([]); };
-            } catch (err) {
-                resolve([]);
-            }
-        });
-    }
-
     function loadPosters() {
         var fetchPromise = window.fetch
-            ? fetch(DATA_URL + "?v=" + Date.now())
+            ? fetch(DATA_URL + "?v=" + Date.now(), { cache: "no-store" })
                 .then(function (res) {
                     if (!res.ok) throw new Error("HTTP " + res.status);
                     return res.json();
@@ -581,21 +494,10 @@
                 })
             : Promise.resolve(FALLBACK_POSTERS);
 
-        Promise.all([fetchPromise, readAdminPostersFromDB()]).then(function (results) {
-            var jsonItems = Array.isArray(results[0]) ? results[0] : FALLBACK_POSTERS;
-            var adminItems = Array.isArray(results[1]) ? results[1] : [];
+        fetchPromise.then(function (jsonItems) {
+            var items = Array.isArray(jsonItems) ? jsonItems : FALLBACK_POSTERS;
 
-            // Merge admin-uploaded posters with JSON posters without losing any existing JSON posters
-            var seenImages = {};
-            var merged = [];
-            adminItems.concat(jsonItems).forEach(function (item) {
-                if (!item || !item.image) return;
-                if (seenImages[item.image]) return;
-                seenImages[item.image] = true;
-                merged.push(item);
-            });
-
-            state.allPosters = merged
+            state.allPosters = items
                 .filter(isActivePublished)
                 .sort(function (a, b) {
                     var dateDiff = String(b.date || "").localeCompare(String(a.date || ""));

@@ -1144,6 +1144,109 @@ textarea.pt-input {
     border-color: #222222;
 }
 
+/* --- Tariff Posters Showcase Grid --- */
+.pt-posters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.pt-poster-card {
+    background: #ffffff;
+    border: 1px solid #e6e8ec;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pt-poster-card:hover {
+    transform: translateY(-4px);
+    border-color: #ff8a00;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+}
+
+.pt-poster-img-wrap {
+    position: relative;
+    background: #f8fafc;
+    cursor: pointer;
+    overflow: hidden;
+    border-bottom: 1px solid #eceef2;
+}
+
+.pt-poster-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.pt-poster-card:hover .pt-poster-img-wrap img {
+    transform: scale(1.02);
+}
+
+.pt-poster-zoom {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.pt-poster-card:hover .pt-poster-zoom {
+    background: #ff8a00;
+}
+
+.pt-poster-foot {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.pt-poster-foot h3 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #222222;
+    margin: 0;
+    line-height: 1.35;
+}
+
+.pt-poster-foot p {
+    font-family: 'Arimo', sans-serif;
+    font-size: 13px;
+    color: #555555;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.pt-poster-btns {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.pt-poster-btns .pt-pkg-btn {
+    flex: 1;
+    margin-top: 0;
+    padding: 9px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
 /* Responsive */
 @media (max-width: 1199px) {
     .pt-5col-grid > .pt-mini-card,
@@ -1151,7 +1254,8 @@ textarea.pt-input {
         flex: 0 1 calc(50% - 12px);
     }
     .pt-4col-grid,
-    .pt-3col-grid {
+    .pt-3col-grid,
+    .pt-posters-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -1183,7 +1287,8 @@ textarea.pt-input {
         flex: 0 1 100%;
     }
     .pt-4col-grid,
-    .pt-3col-grid {
+    .pt-3col-grid,
+    .pt-posters-grid {
         grid-template-columns: 1fr;
     }
     .pt-group-panel {
