@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+ini_set('display_errors', '0');
+
 session_start();
 
 header('Content-Type: application/json; charset=utf-8');
@@ -69,7 +71,12 @@ function ensureStorageReady(): void
         sendJson(['ok' => false, 'error' => 'Unable to create images/updates directory.'], 500);
     }
     if (!file_exists(JSON_FILE)) {
-        file_put_contents(JSON_FILE, "[]\n", LOCK_EX);
+        if (@file_put_contents(JSON_FILE, "[]\n", LOCK_EX) === false) {
+            sendJson(['ok' => false, 'error' => 'Storage file is not writable on the server.'], 500);
+        }
+    }
+    if (!is_writable(JSON_FILE) || !is_writable(UPLOAD_DIR)) {
+        sendJson(['ok' => false, 'error' => 'Server upload or data folder is not writable. Please check folder permissions (755).'], 500);
     }
 }
 

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,9 @@
     <title>Updates &amp; Poster Manager | Deepa Travels</title>
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="images/logo-01.png" type="image/png">
-    <link rel="icon" href="images/logo-01.png" type="image/png">
-    <link rel="apple-touch-icon" href="images/logo-01.png">
+    <link rel="shortcut icon" href="/images/logo-01.png" type="image/png">
+    <link rel="icon" href="/images/logo-01.png" type="image/png">
+    <link rel="apple-touch-icon" href="/images/logo-01.png">
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -20,6 +21,7 @@
             --primary-dark: #dc3545;
             --dark: #1e293b;
         }
+
         body {
             background-color: #f8fafc;
             color: #334155;
@@ -40,15 +42,17 @@
             justify-content: center;
             z-index: 99999;
         }
+
         .login-box {
             background: #ffffff;
             width: 90%;
             max-width: 390px;
             padding: 36px 30px;
             border-radius: 14px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
             text-align: center;
         }
+
         .login-box img {
             max-height: 50px;
             margin-bottom: 18px;
@@ -59,7 +63,7 @@
             background: #ffffff;
             border-bottom: 1px solid #e2e8f0;
             padding: 14px 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
         }
 
         /* Upload Dropzone */
@@ -72,10 +76,13 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .upload-dropzone:hover, .upload-dropzone.dragover {
+
+        .upload-dropzone:hover,
+        .upload-dropzone.dragover {
             border-color: var(--primary);
             background: #fff8f7;
         }
+
         .upload-dropzone i {
             font-size: 42px;
             color: #94a3b8;
@@ -91,6 +98,7 @@
             max-height: 180px;
             overflow-y: auto;
         }
+
         .preview-thumb-box {
             position: relative;
             padding-top: 100%;
@@ -99,6 +107,7 @@
             border: 1px solid #e2e8f0;
             background: #f1f5f9;
         }
+
         .preview-thumb-box img {
             position: absolute;
             top: 0;
@@ -115,21 +124,24 @@
             border: 1px solid #e2e8f0;
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             transition: transform 0.2s;
             height: 100%;
             display: flex;
             flex-direction: column;
         }
+
         .poster-item:hover {
             transform: translateY(-2px);
         }
+
         .poster-thumb-wrap {
             position: relative;
             width: 100%;
             padding-top: 100%;
             background: #f1f5f9;
         }
+
         .poster-thumb-wrap img {
             position: absolute;
             top: 0;
@@ -138,6 +150,7 @@
             height: 100%;
             object-fit: cover;
         }
+
         .poster-meta-body {
             padding: 8px 10px;
             font-size: 12px;
@@ -145,6 +158,7 @@
             border-top: 1px solid #f1f5f9;
             flex: 1;
         }
+
         .poster-meta-title {
             font-weight: 600;
             color: #1e293b;
@@ -152,11 +166,13 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+
         .poster-meta-sub {
             color: #64748b;
             font-size: 11px;
             margin-top: 2px;
         }
+
         .poster-actions-bar {
             position: absolute;
             top: 8px;
@@ -164,6 +180,7 @@
             display: flex;
             gap: 6px;
         }
+
         .poster-act-btn {
             background: rgba(15, 23, 42, 0.85);
             color: #fff;
@@ -178,12 +195,15 @@
             transition: background 0.2s;
             font-size: 12px;
         }
+
         .poster-act-btn.edit:hover {
             background: #0d6efd;
         }
+
         .poster-act-btn.del {
             background: rgba(220, 53, 69, 0.9);
         }
+
         .poster-act-btn.del:hover {
             background: #dc3545;
         }
@@ -201,25 +221,30 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- Login Screen -->
     <div id="loginScreen">
         <div class="login-box">
-            <img src="images/3D PNG.avif" alt="Deepa Travels" onerror="this.src='images/logo-01.png'">
+            <img src="/images/3D PNG.avif" alt="Deepa Travels" onerror="this.src='/images/logo-01.png'">
             <h4 class="fw-bold mb-1">Admin Portal</h4>
             <p class="text-muted small mb-3">Sign in to manage website offers &amp; posters</p>
-            <div id="loginSuccessNotice" class="alert alert-success py-2 px-3 small text-start mb-3" style="display: none;">
+            <div id="loginSuccessNotice" class="alert alert-success py-2 px-3 small text-start mb-3"
+                style="display: none;">
                 <i class="fa fa-check-circle"></i> You have been signed out safely.
             </div>
             <form onsubmit="handleLogin(event)">
                 <div class="mb-3 text-start">
-                    <input type="password" id="adminPasswordInput" class="form-control" placeholder="Enter admin password" autofocus required>
+                    <input type="password" id="adminPasswordInput" class="form-control"
+                        placeholder="Enter admin password" autofocus required>
                     <div id="loginError" class="text-danger small mt-2" style="display: none;">
-                        <i class="fa fa-exclamation-circle"></i> <span id="loginErrorText">Invalid password. Please try again.</span>
+                        <i class="fa fa-exclamation-circle"></i> <span id="loginErrorText">Invalid password. Please try
+                            again.</span>
                     </div>
                 </div>
-                <button type="submit" id="loginBtn" class="btn text-white w-100 fw-semibold py-2" style="background-color: var(--primary);">
+                <button type="submit" id="loginBtn" class="btn text-white w-100 fw-semibold py-2"
+                    style="background-color: var(--primary);">
                     Sign In
                 </button>
             </form>
@@ -232,11 +257,12 @@
         <nav class="admin-nav">
             <div class="container d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center gap-3">
-                    <img src="images/3D PNG.avif" alt="Deepa Travels" height="38" onerror="this.src='images/logo-01.png'">
+                    <img src="/images/3D PNG.avif" alt="Deepa Travels" height="38"
+                        onerror="this.src='/images/logo-01.png'">
                     <span class="fw-bold fs-5 text-dark">Updates &amp; Poster Manager</span>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="updates.html" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
+                    <a href="/updates.html" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
                         <i class="fa fa-external-link"></i> View Live Page
                     </a>
                     <button type="button" class="btn btn-sm btn-outline-danger fw-semibold" onclick="openLogoutModal()">
@@ -250,7 +276,8 @@
         <main class="py-4">
             <div class="container">
 
-                <div id="statusAlert" class="alert alert-success alert-dismissible fade show" role="alert" style="display: none;">
+                <div id="statusAlert" class="alert alert-success alert-dismissible fade show" role="alert"
+                    style="display: none;">
                     <span id="statusMessage">Done</span>
                     <button type="button" class="btn-close" onclick="this.parentElement.style.display='none'"></button>
                 </div>
@@ -260,33 +287,42 @@
                     <div class="col-lg-5 col-12">
                         <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h5 class="fw-bold mb-0"><i class="fa fa-cloud-upload text-danger"></i> Add New Posters</h5>
+                                <h5 class="fw-bold mb-0"><i class="fa fa-cloud-upload text-danger"></i> Add New Posters
+                                </h5>
                                 <span class="badge bg-light text-dark border">Bulk Support</span>
                             </div>
-                            <p class="text-muted small mb-3">Select one or more poster images to publish directly to your live website.</p>
+                            <p class="text-muted small mb-3">Select one or more poster images to publish directly to
+                                your live website.</p>
 
                             <form id="uploadForm" onsubmit="savePosters(event)">
-                                <div class="upload-dropzone mb-3" id="dropZone" onclick="document.getElementById('imageFileInput').click()">
+                                <div class="upload-dropzone mb-3" id="dropZone"
+                                    onclick="document.getElementById('imageFileInput').click()">
                                     <i class="fa fa-images d-block"></i>
                                     <span class="fw-semibold text-dark">Click or Drag Image(s) Here</span>
-                                    <span class="d-block small text-muted mt-1">Supports single or multiple images (JPG, PNG, WebP)</span>
+                                    <span class="d-block small text-muted mt-1">Supports single or multiple images (JPG,
+                                        PNG, WebP)</span>
 
                                     <!-- Selected count & thumbs -->
                                     <div id="selectedCountBadge" class="mt-2" style="display:none;">
                                         <span class="badge bg-danger" id="countText">0 Images Selected</span>
                                     </div>
-                                    <div id="previewThumbsGrid" class="preview-thumbs-grid" style="display: none;"></div>
+                                    <div id="previewThumbsGrid" class="preview-thumbs-grid" style="display: none;">
+                                    </div>
                                 </div>
 
-                                <input type="file" id="imageFileInput" accept="image/*" multiple class="d-none" onchange="previewSelectedFiles(event)">
+                                <input type="file" id="imageFileInput" accept="image/*" multiple class="d-none"
+                                    onchange="previewSelectedFiles(event)">
 
                                 <div class="mb-2">
-                                    <label class="form-label small fw-semibold mb-1" for="posterTitleInput">Poster Title <span class="text-muted fw-normal">(Optional)</span></label>
-                                    <input type="text" id="posterTitleInput" class="form-control form-control-sm" placeholder="e.g. Special Travel Offer">
+                                    <label class="form-label small fw-semibold mb-1" for="posterTitleInput">Poster Title
+                                        <span class="text-muted fw-normal">(Optional)</span></label>
+                                    <input type="text" id="posterTitleInput" class="form-control form-control-sm"
+                                        placeholder="e.g. Special Travel Offer">
                                 </div>
 
                                 <div class="mb-2">
-                                    <label class="form-label small fw-semibold mb-1" for="posterCategoryInput">Category</label>
+                                    <label class="form-label small fw-semibold mb-1"
+                                        for="posterCategoryInput">Category</label>
                                     <select id="posterCategoryInput" class="form-select form-select-sm">
                                         <option value="Offers">Offers</option>
                                         <option value="Tour Packages">Tour Packages</option>
@@ -298,11 +334,14 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label small fw-semibold mb-1" for="posterDescInput">Description <span class="text-muted fw-normal">(Optional)</span></label>
-                                    <textarea id="posterDescInput" class="form-control form-control-sm" rows="2" placeholder="Short description for this poster..."></textarea>
+                                    <label class="form-label small fw-semibold mb-1" for="posterDescInput">Description
+                                        <span class="text-muted fw-normal">(Optional)</span></label>
+                                    <textarea id="posterDescInput" class="form-control form-control-sm" rows="2"
+                                        placeholder="Short description for this poster..."></textarea>
                                 </div>
 
-                                <button type="submit" id="submitBtn" class="btn text-white w-100 py-2 fw-semibold" style="background-color: var(--primary);">
+                                <button type="submit" id="submitBtn" class="btn text-white w-100 py-2 fw-semibold"
+                                    style="background-color: var(--primary);">
                                     <i class="fa fa-plus-circle"></i> Publish Posters
                                 </button>
                             </form>
@@ -315,10 +354,12 @@
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                                 <h5 class="fw-bold mb-0">Published Posters (<span id="posterCount">0</span>)</h5>
                                 <div class="d-flex gap-2">
-                                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" onclick="loadPosters()" title="Refresh poster list">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold"
+                                        onclick="loadPosters()" title="Refresh poster list">
                                         <i class="fa fa-refresh"></i> Refresh
                                     </button>
-                                    <button type="button" class="btn btn-sm btn-outline-success fw-semibold" onclick="exportUpdatesBackup()" title="Download poster list backup">
+                                    <button type="button" class="btn btn-sm btn-outline-success fw-semibold"
+                                        onclick="exportUpdatesBackup()" title="Download poster list backup">
                                         <i class="fa fa-download"></i> Download Backup
                                     </button>
                                 </div>
@@ -382,8 +423,10 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" id="saveEditBtn" class="btn btn-sm text-white fw-semibold" style="background-color: var(--primary);">Save Changes</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary"
+                            data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="saveEditBtn" class="btn btn-sm text-white fw-semibold"
+                            style="background-color: var(--primary);">Save Changes</button>
                     </div>
                 </form>
             </div>
@@ -399,11 +442,14 @@
                         <i class="fa fa-sign-out"></i>
                     </div>
                     <h5 class="fw-bold mb-1">Confirm Logout</h5>
-                    <p class="text-muted small mb-0">Are you sure you want to sign out from the Deepa Travels Admin Portal?</p>
+                    <p class="text-muted small mb-0">Are you sure you want to sign out from the Deepa Travels Admin
+                        Portal?</p>
                 </div>
                 <div class="modal-footer border-0 justify-content-center gap-2 pt-2">
-                    <button type="button" class="btn btn-sm btn-light border px-3 fw-semibold" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" id="confirmLogoutBtn" class="btn btn-sm btn-danger px-3 fw-semibold" onclick="confirmLogout()">
+                    <button type="button" class="btn btn-sm btn-light border px-3 fw-semibold"
+                        data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmLogoutBtn" class="btn btn-sm btn-danger px-3 fw-semibold"
+                        onclick="confirmLogout()">
                         Yes, Logout
                     </button>
                 </div>
@@ -420,11 +466,14 @@
                         <i class="fa fa-trash"></i>
                     </div>
                     <h5 class="fw-bold mb-1">Delete Poster?</h5>
-                    <p class="text-muted small mb-0" id="deleteConfirmText">Are you sure you want to remove this poster from your live website?</p>
+                    <p class="text-muted small mb-0" id="deleteConfirmText">Are you sure you want to remove this poster
+                        from your live website?</p>
                 </div>
                 <div class="modal-footer border-0 justify-content-center gap-2 pt-2">
-                    <button type="button" class="btn btn-sm btn-light border px-3 fw-semibold" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" id="confirmDeleteBtn" class="btn btn-sm btn-danger px-3 fw-semibold" onclick="confirmDeletePoster()">
+                    <button type="button" class="btn btn-sm btn-light border px-3 fw-semibold"
+                        data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmDeleteBtn" class="btn btn-sm btn-danger px-3 fw-semibold"
+                        onclick="confirmDeletePoster()">
                         Delete
                     </button>
                 </div>
@@ -436,7 +485,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        const API_URL = 'api/updates.php';
+        const API_URL = '/api/updates.php';
         let posters = [];
         let selectedUploadFiles = [];
         let editModalInstance = null;
@@ -462,17 +511,35 @@
         }
 
         async function apiRequest(action, options = {}) {
+            if (window.location.protocol === 'file:') {
+                throw new Error('PHP server required. Please open Admin Portal via http:// (not file://).');
+            }
+
             const url = `${API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`;
-            const response = await fetch(url, {
-                credentials: 'same-origin',
-                ...options
-            });
+            let response;
+            try {
+                response = await fetch(url, {
+                    credentials: 'same-origin',
+                    ...options
+                });
+            } catch (err) {
+                throw new Error('Unable to connect to the server. Please try again.');
+            }
+
+            const rawText = await response.text();
+            if (rawText.trimStart().startsWith('<?php')) {
+                throw new Error('PHP is not running on this port (Live Server cannot execute PHP). Open via a PHP server, e.g. http://127.0.0.1:8080/admin.html');
+            }
 
             let data = null;
             try {
-                data = await response.json();
+                data = JSON.parse(rawText);
             } catch (err) {
-                throw new Error('Unable to connect to the server. Please try again.');
+                throw new Error(
+                    response.ok
+                        ? 'Unable to connect to the server. Please try again.'
+                        : `Server error (${response.status}). Please ensure PHP is running.`
+                );
             }
 
             if (response.status === 401 && action !== 'login' && action !== 'check_auth') {
@@ -578,9 +645,9 @@
                 }
 
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     const img = new Image();
-                    img.onload = function() {
+                    img.onload = function () {
                         let width = img.width;
                         let height = img.height;
                         if (width > maxWidth) {
@@ -680,7 +747,7 @@
 
             let html = '';
             posters.forEach((item) => {
-                const imgSrc = escapeHtml((item.image || '').replace(/^\//, ''));
+                const imgSrc = '/' + escapeHtml((item.image || '').replace(/^\//, ''));
                 const title = escapeHtml(item.title || 'Travel Update');
                 const category = escapeHtml(item.category || 'Offers');
                 const dateStr = escapeHtml(item.date || '');
@@ -692,7 +759,7 @@
                     <div class="col-6 col-md-4">
                         <div class="poster-item">
                             <div class="poster-thumb-wrap">
-                                <img src="${imgSrc}" alt="${title}" onerror="this.src='images/travel.jpg'">
+                                <img src="${imgSrc}" alt="${title}" onerror="this.src='/images/travel.jpg'">
                                 ${statusBadge}
                                 <div class="poster-actions-bar">
                                     <button type="button" class="poster-act-btn edit" onclick="openEditModal('${escapeHtml(item.id)}')" title="Edit details">
@@ -868,4 +935,5 @@
         window.onload = checkAuth;
     </script>
 </body>
+
 </html>

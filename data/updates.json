@@ -1,5 +1,27 @@
 [
     {
+        "id": 8,
+        "image": "/images/updates/post_08.jpg",
+        "title": "Latest Travel Update #8",
+        "description": "Latest offer and travel package from Deepa Travels Pondicherry.",
+        "category": "Offers",
+        "date": "2026-11-28",
+        "status": "published",
+        "shareUrl": "/updates",
+        "expiryDate": ""
+    },
+    {
+        "id": 7,
+        "image": "/images/updates/post_07.jpg",
+        "title": "Latest Travel Update #7",
+        "description": "Latest offer and travel package from Deepa Travels Pondicherry.",
+        "category": "Offers",
+        "date": "2026-11-28",
+        "status": "published",
+        "shareUrl": "/updates",
+        "expiryDate": ""
+    },
+    {
         "id": 6,
         "image": "/images/updates/post_06.jpg",
         "title": "20+ Years of Trust — Top-Rated Travel Partner in Pondicherry",
