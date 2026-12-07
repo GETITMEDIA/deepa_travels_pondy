@@ -1,13 +1,42 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteBase /
-RewriteRule ^tariff/?$ tariff/index.html [L]
-RewriteRule ^updates/?$ updates/index.html [L]
+
+# --- Force HTTPS & non-www canonical host (production only, safe for localhost) ---
+RewriteCond %{HTTP_HOST} ^www\.deepatravelspondy\.com$ [NC]
+RewriteRule ^ https://deepatravelspondy.com%{REQUEST_URI} [R=301,L]
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteCond %{HTTP_HOST} ^deepatravelspondy\.com$ [NC]
+RewriteRule ^ https://deepatravelspondy.com%{REQUEST_URI} [R=301,L]
+
+# --- Permanently de-index legacy/removed /detail/* URLs and leftover Hostinger default.php ---
+RewriteRule ^detail(?:/.*)?$ - [G,L,E=IS_GONE:1]
+RewriteRule ^default\.php$ - [G,L,E=IS_GONE:1]
+
+# --- Canonical 301 redirects (eliminate "Alternate page with proper canonical tag") ---
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+tariff(?:\.html|/|/index\.html)[\s?] [NC]
+RewriteRule ^tariff(?:\.html|/|/index\.html)$ /tariff [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+updates(?:\.html|/|/index\.html)[\s?] [NC]
+RewriteRule ^updates(?:\.html|/|/index\.html)$ /updates [R=301,L]
+
+# --- Clean URL internal rewrites ---
+RewriteRule ^tariff$ tariff/index.html [L]
+RewriteRule ^updates$ updates/index.html [L]
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
+
+ErrorDocument 404 /404.html
+ErrorDocument 410 default
 
 # --- Compression (Performance) ---
 <IfModule mod_deflate.c>
@@ -41,6 +70,8 @@ RewriteRule ^(.+?)/?$ $1.html [L]
 	ExpiresByType application/font-woff2 "access plus 1 year"
 </IfModule>
 <IfModule mod_headers.c>
+	Header always set X-Robots-Tag "noindex, nofollow" env=IS_GONE
+	Header always set X-Robots-Tag "noindex, nofollow" env=REDIRECT_IS_GONE
 	<FilesMatch "\.(css|js|jpg|jpeg|png|webp|avif|svg|woff|woff2|ico)$">
 		Header set Cache-Control "public, max-age=31536000, immutable"
 	</FilesMatch>
