@@ -353,25 +353,6 @@
 
                     <!-- Right: Current Posters in Grid Preview -->
                     <div class="col-lg-7 col-12">
-                        <!-- Live Preview Card -->
-                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white mb-4">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-bold mb-0"><i class="fa fa-eye text-danger"></i> Live Blog Preview</h5>
-                                <span id="blogPreviewStatusBadge" class="badge bg-success-subtle text-success border border-success-subtle">Live</span>
-                            </div>
-                            <div class="border rounded-3 overflow-hidden bg-white shadow-sm" style="max-width: 380px;">
-                                <div style="width:100%; aspect-ratio:16/10; background:#f3f4f6; overflow:hidden; border-bottom:1px solid #e5e7eb;">
-                                    <img id="blogLivePreviewImg" src="/images/blogs/one-way-drop-taxi-pondicherry.jpg" alt="Blog preview" style="width:100%; height:100%; object-fit:cover; display:block;">
-                                </div>
-                                <div class="p-3" style="min-width:0; overflow-wrap:anywhere; word-break:break-word;">
-                                    <h6 id="blogLivePreviewTitle" class="fw-bold mb-1" style="font-size:16px; color:#222222;">Your blog title will appear here</h6>
-                                    <div id="blogLivePreviewUrl" class="small mb-2" style="color:#ff8a00; font-size:12px;">/your-slug.html</div>
-                                    <p id="blogLivePreviewDesc" class="text-muted small mb-2" style="font-size:13px; line-height:1.55;">Your blog description will appear here as you type...</p>
-                                    <span class="small fw-semibold" style="color:#ff8a00;">Read More <i class="fa fa-angle-right"></i></span>
-                                </div>
-                            </div>
-                        </div>
-
                         <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                                 <h5 class="fw-bold mb-0">Published Posters (<span id="posterCount">0</span>)</h5>
@@ -458,25 +439,6 @@
                     </div>
 
                     <div class="col-lg-7 col-12">
-                        <!-- Live Preview Card -->
-                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white mb-4">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="fw-bold mb-0"><i class="fa fa-eye text-danger"></i> Live Blog Preview</h5>
-                                <span id="blogPreviewStatusBadge" class="badge bg-success-subtle text-success border border-success-subtle">Live</span>
-                            </div>
-                            <div class="border rounded-3 overflow-hidden bg-white shadow-sm" style="max-width: 380px;">
-                                <div style="width:100%; aspect-ratio:16/10; background:#f3f4f6; overflow:hidden; border-bottom:1px solid #e5e7eb;">
-                                    <img id="blogLivePreviewImg" src="/images/blogs/one-way-drop-taxi-pondicherry.jpg" alt="Blog preview" style="width:100%; height:100%; object-fit:cover; display:block;">
-                                </div>
-                                <div class="p-3" style="min-width:0; overflow-wrap:anywhere; word-break:break-word;">
-                                    <h6 id="blogLivePreviewTitle" class="fw-bold mb-1" style="font-size:16px; color:#222222;">Your blog title will appear here</h6>
-                                    <div id="blogLivePreviewUrl" class="small mb-2" style="color:#ff8a00; font-size:12px;">/your-slug.html</div>
-                                    <p id="blogLivePreviewDesc" class="text-muted small mb-2" style="font-size:13px; line-height:1.55;">Your blog description will appear here as you type...</p>
-                                    <span class="small fw-semibold" style="color:#ff8a00;">Read More <i class="fa fa-angle-right"></i></span>
-                                </div>
-                            </div>
-                        </div>
-
                         <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
                             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                                 <h5 class="fw-bold mb-0"><i class="fa fa-list text-danger"></i> Manage Blogs (<span id="blogsCount">0</span>)</h5>
@@ -1188,43 +1150,27 @@
             }
         }
 
+        let draftBlogPreviewImg = '';
+
         function updateBlogLivePreview() {
-            const titleEl = document.getElementById('blogLivePreviewTitle');
-            const descEl = document.getElementById('blogLivePreviewDesc');
-            const urlEl = document.getElementById('blogLivePreviewUrl');
-            const badgeEl = document.getElementById('blogPreviewStatusBadge');
-
-            const titleVal = (document.getElementById('blogTitleInput') || {}).value || '';
-            const descVal = (document.getElementById('blogDescInput') || {}).value || '';
-            const slugVal = sanitizeSlugValue((document.getElementById('blogSlugInput') || {}).value || '');
-            const statusVal = (document.getElementById('blogStatusInput') || {}).value || 'published';
-
-            if (titleEl) titleEl.textContent = titleVal.trim() || 'Your blog title will appear here';
-            if (descEl) descEl.textContent = descVal.trim() || 'Your blog description will appear here as you type...';
-            if (urlEl) urlEl.textContent = '/' + (slugVal || 'your-slug') + '.html';
-            if (badgeEl) {
-                const isLive = statusVal === 'published';
-                badgeEl.className = isLive
-                    ? 'badge bg-success-subtle text-success border border-success-subtle'
-                    : 'badge bg-secondary-subtle text-secondary border';
-                badgeEl.textContent = isLive ? 'Live' : 'Draft';
-            }
+            renderBlogsAdmin();
         }
 
         function previewBlogImage(event) {
             const file = event.target.files && event.target.files[0];
             const img = document.getElementById('blogImagePreview');
-            const liveImg = document.getElementById('blogLivePreviewImg');
             if (!file || !img) {
                 if (img) img.style.display = 'none';
-                if (liveImg) liveImg.src = '/images/blogs/one-way-drop-taxi-pondicherry.jpg';
+                draftBlogPreviewImg = '';
+                renderBlogsAdmin();
                 return;
             }
             const reader = new FileReader();
             reader.onload = function (e) {
                 img.src = e.target.result;
                 img.style.display = 'block';
-                if (liveImg) liveImg.src = e.target.result;
+                draftBlogPreviewImg = e.target.result;
+                renderBlogsAdmin();
             };
             reader.readAsDataURL(file);
         }
@@ -1248,12 +1194,40 @@
             if (!list || !count) return;
             count.textContent = blogs.length;
 
-            if (blogs.length === 0) {
+            const titleVal = ((document.getElementById('blogTitleInput') || {}).value || '').trim();
+            const descVal = ((document.getElementById('blogDescInput') || {}).value || '').trim();
+            const slugVal = sanitizeSlugValue((document.getElementById('blogSlugInput') || {}).value || '');
+            const statusVal = (document.getElementById('blogStatusInput') || {}).value || 'published';
+            const hasDraftInput = !!(titleVal || descVal || slugVal || draftBlogPreviewImg);
+
+            if (blogs.length === 0 && !hasDraftInput) {
                 list.innerHTML = '<div class="col-12 text-center py-4 text-muted small">No blogs added yet. Use the form on the left to add your first blog post.</div>';
                 return;
             }
 
-            list.innerHTML = blogs.map(function (b) {
+            let previewCardHtml = '';
+            if (hasDraftInput) {
+                const draftUrl = '/' + (slugVal || 'your-slug') + '.html';
+                const draftImg = draftBlogPreviewImg || '/images/blogs/one-way-drop-taxi-pondicherry.jpg';
+                const draftBadge = statusVal === 'published'
+                    ? '<span class="badge bg-warning-subtle text-dark border border-warning">Preview (Live)</span>'
+                    : '<span class="badge bg-secondary-subtle text-secondary border">Preview (Draft)</span>';
+                previewCardHtml =
+                    '<div class="col-md-6 col-12">' +
+                    '  <div class="border border-warning rounded-3 overflow-hidden bg-white h-100 d-flex flex-column shadow-sm">' +
+                    '    <img src="' + escapeHtml(draftImg) + '" alt="' + escapeHtml(titleVal || 'Blog preview') + '" style="width:100%; height:140px; object-fit:cover;">' +
+                    '    <div class="p-3 d-flex flex-column flex-grow-1" style="min-width:0; overflow-wrap:anywhere; word-break:break-word;">' +
+                    '      <div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
+                    '        <h6 class="fw-bold mb-0 small" style="overflow-wrap:anywhere; word-break:break-word;">' + escapeHtml(titleVal || 'Your blog title...') + '</h6>' + draftBadge +
+                    '      </div>' +
+                    '      <span class="small mb-2" style="color:#ff8a00; font-size:11.5px; overflow-wrap:anywhere;">' + escapeHtml(draftUrl) + '</span>' +
+                    '      <p class="text-muted small mb-0 flex-grow-1" style="font-size:12.5px; overflow-wrap:anywhere; word-break:break-word;">' + escapeHtml(descVal || 'Your blog description...') + '</p>' +
+                    '    </div>' +
+                    '  </div>' +
+                    '</div>';
+            }
+
+            list.innerHTML = previewCardHtml + blogs.map(function (b) {
                 const isPublished = String(b.status || 'published').toLowerCase() === 'published';
                 const badge = isPublished
                     ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Live</span>'
@@ -1322,7 +1296,7 @@
                 if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to add blog.');
                 document.getElementById('blogAddForm').reset();
                 document.getElementById('blogImagePreview').style.display = 'none';
-                document.getElementById('blogLivePreviewImg').src = '/images/blogs/one-way-drop-taxi-pondicherry.jpg';
+                draftBlogPreviewImg = '';
                 document.getElementById('blogSlugCounter').textContent = '5 / 35';
                 document.getElementById('blogSlugError').style.display = 'none';
                 updateBlogLivePreview();
