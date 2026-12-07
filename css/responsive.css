@@ -414,6 +414,10 @@
 	.header-style-three .logo-box:before{
 		transform: none;
 		left: -15px;
+		right: auto;
+		margin-right: 0;
+		width: calc(100% + 30px);
+		pointer-events: none;
 	}
 
 }
@@ -766,12 +770,15 @@
 		position: relative;
 		width: 100%;
 		margin-top: -80px;
+		z-index: 15;
 	}
 	
 	.main-header .main-menu{
 		padding-top: 0px;
 		width: 100%;
 		margin: 0px;
+		position: relative;
+		z-index: 15;
 	}
 
 	.main-menu .navbar-header {
@@ -782,6 +789,7 @@
 	    width: 100%;
 	    padding: 8px 0px;
 	    right: 0px;
+	    z-index: 20;
 	}
 
 	.navbar-toggler{
@@ -1166,6 +1174,7 @@
 		height: 100%;
 		border:0;
 		background-color: #ffae00;
+		pointer-events: none;
 	}
 
 	.main-footer .footer-bottom .social-links li{
