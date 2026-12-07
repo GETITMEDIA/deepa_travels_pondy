@@ -1,7 +1,8 @@
 <?php
 /**
  * Deepa Travels Pondicherry - Blogs Manager API
- * Stores blog metadata in /data/blogs.json and uploaded images in /images/blogs/
+ * Stores blog metadata in /data/blogs.json, images in /images/blogs/,
+ * and generates static SEO pages at /blogs/<slug>.html (slug + .html <= 35 chars, lowercase only).
  */
 
 declare(strict_types=1);
@@ -17,8 +18,11 @@ header('Pragma: no-cache');
 define('ROOT_DIR', dirname(__DIR__));
 define('BLOGS_JSON_FILE', ROOT_DIR . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'blogs.json');
 define('BLOGS_UPLOAD_DIR', ROOT_DIR . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . 'blogs');
+define('BLOGS_PAGES_DIR', ROOT_DIR . DIRECTORY_SEPARATOR . 'blogs');
 define('BLOGS_UPLOAD_WEB_PREFIX', '/images/blogs/');
 define('BLOGS_MAX_FILE_SIZE', 10 * 1024 * 1024); // 10 MB
+define('BLOGS_MAX_TOTAL_SLUG_LEN', 35); // Including ".html" (5 chars) => max 30 chars for slug base
+define('BLOGS_MAX_SLUG_BASE_LEN', 30);
 
 const BLOGS_ALLOWED_MIME = [
     'image/jpeg' => 'jpg',
@@ -50,20 +54,46 @@ function requireBlogAuth(): void
 function ensureBlogsStorageReady(): void
 {
     $dataDir = dirname(BLOGS_JSON_FILE);
-    if (!is_dir($dataDir) && !mkdir($dataDir, 0755, true) && !is_dir($dataDir)) {
-        sendBlogJson(['ok' => false, 'error' => 'Unable to create data directory.'], 500);
-    }
-    if (!is_dir(BLOGS_UPLOAD_DIR) && !mkdir(BLOGS_UPLOAD_DIR, 0755, true) && !is_dir(BLOGS_UPLOAD_DIR)) {
-        sendBlogJson(['ok' => false, 'error' => 'Unable to create images/blogs directory.'], 500);
+    foreach ([$dataDir, BLOGS_UPLOAD_DIR, BLOGS_PAGES_DIR] as $dir) {
+        if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
+            sendBlogJson(['ok' => false, 'error' => 'Unable to create directory: ' . basename($dir)], 500);
+        }
     }
     if (!file_exists(BLOGS_JSON_FILE)) {
         if (@file_put_contents(BLOGS_JSON_FILE, "[]\n", LOCK_EX) === false) {
             sendBlogJson(['ok' => false, 'error' => 'data/blogs.json is not writable.'], 500);
         }
     }
-    if (!is_writable(BLOGS_JSON_FILE) || !is_writable(BLOGS_UPLOAD_DIR)) {
-        sendBlogJson(['ok' => false, 'error' => 'Server upload or data folder is not writable.'], 500);
+    if (!is_writable(BLOGS_JSON_FILE) || !is_writable(BLOGS_UPLOAD_DIR) || !is_writable(BLOGS_PAGES_DIR)) {
+        sendBlogJson(['ok' => false, 'error' => 'Server upload, blogs, or data folder is not writable.'], 500);
     }
+}
+
+function validateBlogSlug(string $rawSlug): string
+{
+    $slug = trim($rawSlug);
+    if (substr($slug, -5) === '.html') {
+        $slug = substr($slug, 0, -5);
+    }
+    if ($slug === '') {
+        sendBlogJson(['ok' => false, 'error' => 'URL slug is required.'], 400);
+    }
+    if (preg_match('/[A-Z]/', $slug)) {
+        sendBlogJson(['ok' => false, 'error' => 'URL slug must contain lowercase letters only (a-z, 0-9, hyphens).'], 400);
+    }
+    if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug)) {
+        sendBlogJson(['ok' => false, 'error' => 'URL slug can only use lowercase letters, numbers, and single hyphens (e.g., one-way-taxi-pondicherry).'], 400);
+    }
+    if (strlen($slug) + 5 > BLOGS_MAX_TOTAL_SLUG_LEN) {
+        sendBlogJson([
+            'ok' => false,
+            'error' => 'URL slug including .html must be 35 characters or fewer (max ' . BLOGS_MAX_SLUG_BASE_LEN . ' characters before .html).'
+        ], 400);
+    }
+    if ($slug === 'index') {
+        sendBlogJson(['ok' => false, 'error' => 'The slug "index" is reserved. Please choose another slug.'], 400);
+    }
+    return $slug;
 }
 
 function readBlogsList(): array
@@ -165,6 +195,282 @@ function deleteLocalBlogImage(?string $imagePath): void
     }
 }
 
+function escHtml(string $str): string
+{
+    return htmlspecialchars($str, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function generateBlogHtmlPage(array $blog): void
+{
+    $slug = (string) ($blog['slug'] ?? '');
+    if ($slug === '' || $slug === 'index') {
+        return;
+    }
+
+    $filePath = BLOGS_PAGES_DIR . DIRECTORY_SEPARATOR . $slug . '.html';
+    if (strtolower((string) ($blog['status'] ?? 'published')) !== 'published') {
+        if (is_file($filePath)) {
+            @unlink($filePath);
+        }
+        return;
+    }
+
+    $title = (string) ($blog['title'] ?? 'Deepa Travels Blog');
+    $seoTitle = (string) ($blog['seoTitle'] ?? ($title . ' | Deepa Travels'));
+    $desc = (string) ($blog['description'] ?? '');
+    $metaDesc = mb_substr(preg_replace('/\s+/', ' ', trim($desc)), 0, 160);
+    $image = (string) ($blog['image'] ?? '/images/blogs/one-way-drop-taxi-pondicherry.jpg');
+    $imageAlt = (string) ($blog['imageAlt'] ?? $title);
+    $canonical = 'https://deepatravelspondy.com/blogs/' . $slug . '.html';
+    $absImage = (strpos($image, 'http') === 0) ? $image : ('https://deepatravelspondy.com' . $image);
+    $waText = rawurlencode('Hello Deepa Travels, I would like to enquire about ' . $title . '.');
+
+    $paragraphs = preg_split("/\r?\n\s*\r?\n/", trim($desc)) ?: [];
+    $bodyHtml = '';
+    foreach ($paragraphs as $para) {
+        $trimmed = trim($para);
+        if ($trimmed !== '') {
+            $bodyHtml .= '                            <p>' . nl2br(escHtml($trimmed)) . "</p>\n";
+        }
+    }
+    if ($bodyHtml === '') {
+        $bodyHtml = '                            <p>' . escHtml($desc) . "</p>\n";
+    }
+
+    $html = '<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>' . escHtml($seoTitle) . '</title>
+    <meta name="description" content="' . escHtml($metaDesc) . '"/>
+    <meta name="keywords" content="taxi service in pondicherry, call taxi in pondicherry, cab service in pondicherry, outstation taxi in pondicherry, one way drop taxi in pondicherry, deepa travels in pondicherry"/>
+    <meta name="author" content="Deepa Travels - Premium Taxi Services"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="' . escHtml($canonical) . '" />
+    <meta property="og:title" content="' . escHtml($seoTitle) . '" />
+    <meta property="og:description" content="' . escHtml($metaDesc) . '" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="' . escHtml($canonical) . '" />
+    <meta property="og:site_name" content="Deepa Travels" />
+    <meta property="og:image" content="' . escHtml($absImage) . '" />
+    <meta property="og:image:alt" content="' . escHtml($imageAlt) . '" />
+    <link href="/css/bootstrap.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Arimo:400,400i,700,700i|Rubik:300,300i,400,400i,500,500i,700,700i,900,900i|BenchNine:300,400,700&display=swap" rel="stylesheet">
+    <link href="/css/flaticon.css" rel="stylesheet">
+    <link href="/css/font-awesome.css" rel="stylesheet">
+    <link href="/css/animate.css" rel="stylesheet">
+    <link href="/css/jquery.mCustomScrollbar.min.css" rel="stylesheet">
+    <link href="/css/owl.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/responsive.css" rel="stylesheet">
+    <link href="/css/pages-extra.css?v=20261128" rel="stylesheet">
+    <link href="/css/contact-whatsapp.css" rel="stylesheet">
+    <link href="/css/blogs.css" rel="stylesheet">
+    <link rel="shortcut icon" href="/images/logo-01.png" type="image/x-icon">
+    <link rel="icon" href="/images/logo-01.png" type="image/x-icon">
+</head>
+<body>
+<div class="page-wrapper">
+    <header class="main-header header-style-three">
+        <div class="auto-container">
+            <div class="main-box clearfix">
+                <div class="logo-box">
+                    <div class="logo">
+                        <a href="/"><img src="/images/3D PNG.avif" alt="Deepa Travels Pondicherry Logo" title="Deepa Travels" width="246" height="61"></a>
+                    </div>
+                </div>
+                <div class="nav-outer">
+                    <nav class="main-menu navbar-expand-md" aria-label="Main Navigation">
+                        <div class="navbar-header">
+                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><i class="fa fa-bars"></i></button>
+                        </div>
+                        <div class="collapse navbar-collapse clearfix" id="navbarSupportedContent">
+                            <ul class="navigation clearfix">
+                                <li><a href="/">Home</a></li>
+                                <li><a href="/about.html">About</a></li>
+                                <li><a href="/services.html">Services</a></li>
+                                <li><a href="/tariff.html">Tariff</a></li>
+                                <li><a href="/updates.html">Updates</a></li>
+                                <li><a href="/contact.html">Contact us</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                    <div class="outer-box" style="padding-top: 23px; display: flex; align-items: center; gap: 15px;">
+                        <a href="https://wa.me/917358665487" target="_blank" rel="noopener noreferrer" class="theme-btn btn-style-one">Chat With Us</a>
+                        <a href="tel:+917358665487" style="font-size: 18px; color: #ffffff; text-decoration: none;"><span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background-color:#fdeaea; margin-right:8px; vertical-align:middle;"><i class="fa fa-phone" style="color:#f4685c; font-size:16px;"></i></span>7358665487</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sticky-header">
+            <div class="auto-container clearfix">
+                <div class="logo pull-left">
+                    <a href="/" title="Deepa Travels"><img src="/images/3D PNG.avif" alt="Deepa Travels Logo" width="246" height="61"></a>
+                </div>
+                <div class="pull-right">
+                    <nav class="main-menu navbar-expand-md" aria-label="Sticky Navigation">
+                        <div class="navbar-header">
+                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#stickyNavbarSupportedContent" aria-controls="stickyNavbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="icon flaticon-menu-button"></span></button>
+                        </div>
+                        <div class="collapse navbar-collapse clearfix" id="stickyNavbarSupportedContent" style="padding-top: 20px;">
+                            <ul class="navigation clearfix">
+                                <li><a href="/">Home</a></li>
+                                <li><a href="/about.html">About</a></li>
+                                <li><a href="/services.html">Services</a></li>
+                                <li><a href="/tariff.html">Tariff</a></li>
+                                <li><a href="/updates.html">Updates</a></li>
+                                <li><a href="/contact.html">Contact us</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+                    <div class="outer-box" style="padding-top: 23px; display: flex; align-items: center; gap: 15px;">
+                        <a href="https://wa.me/917358665487" target="_blank" rel="noopener noreferrer" class="theme-btn btn-style-one">Chat With Us</a>
+                        <a href="tel:+917358665487" style="font-size: 18px; color: #000000; text-decoration: none;"><span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background-color:#fdeaea; margin-right:8px; vertical-align:middle;"><i class="fa fa-phone" style="color:#f4685c; font-size:16px;"></i></span>7358665487</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dt-blog-article-page">
+        <section class="dt-blog-article-section">
+            <div class="auto-container">
+                <div class="dt-blog-article-wrap">
+                    <nav class="dt-updates-breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom: 18px;">
+                        <ul class="dt-updates-breadcrumb">
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/blogs.html">Blogs</a></li>
+                            <li aria-current="page">' . escHtml($title) . '</li>
+                        </ul>
+                    </nav>
+                    <article class="dt-blog-article-card">
+                        <div class="dt-blog-article-hero">
+                            <img src="' . escHtml($image) . '" alt="' . escHtml($imageAlt) . '">
+                        </div>
+                        <div class="dt-blog-article-content">
+                            <h1>' . escHtml($title) . '</h1>
+' . $bodyHtml . '                            <div class="dt-blog-cta-box">
+                                <h3>Book your ride with Deepa Travels</h3>
+                                <p><strong>Phone:</strong> <a href="tel:+917358665487">73586 65487</a> / <a href="tel:+917397117582">73971 17582</a><br><strong>Website:</strong> <a href="https://deepatravelspondy.com/">https://deepatravelspondy.com/</a></p>
+                                <div class="dt-blog-cta-actions">
+                                    <a href="https://wa.me/917358665487?text=' . $waText . '" target="_blank" rel="noopener noreferrer" class="dt-blog-btn dt-blog-btn-wa"><i class="fa fa-whatsapp" aria-hidden="true"></i> Book on WhatsApp</a>
+                                    <a href="tel:+917358665487" class="dt-blog-btn dt-blog-btn-dark"><i class="fa fa-phone" aria-hidden="true"></i> Call 73586 65487</a>
+                                    <a href="/blogs.html" class="dt-blog-btn dt-blog-btn-outline"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to Blogs</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer" style="padding-top: 10px;">
+        <div class="auto-container">
+            <div class="widgets-section">
+                <div class="row">
+                    <div class="big-column col-xl-7 col-lg-12 col-md-12 col-sm-12">
+                        <div class="row">
+                            <div class="footer-column col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="footer-widget about-widget">
+                                    <div class="footer-logo"><figure><a href="/"><img src="/images/3D PNG.avif" alt="Deepa Travels Logo" width="246" height="61"></a></figure></div>
+                                    <div class="widget-content"><div class="text">Deepa Travels has been providing reliable and safe cab services to our customers since 2003. We offer a range of services including Taxi, Car hire, Call Taxi, and Taxi for Outstation, which are sure to meet all your transportation needs.</div></div>
+                                </div>
+                            </div>
+                            <div class="footer-column col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="footer-widget recent-posts">
+                                    <h2 class="widget-title">Taxi services</h2>
+                                    <div class="widget-content">
+                                        <div class="post"><div class="thumb"><a href="/contact.html"><img src="/images/car3.jpg" alt="Innova Crysta Taxi Pondicherry"></a></div><h4><a href="/contact.html">No waiting, no hassle, book your ride instantly</a></h4></div>
+                                        <div class="post"><div class="thumb"><a href="/contact.html"><img src="/images/car7.jpg" alt="Outstation Cab Pondicherry"></a></div><h4><a href="/contact.html">Reliable rides, anytime, anywhere Call &amp; Go</a></h4></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="big-column col-xl-5 col-lg-12 col-md-12 col-sm-12">
+                        <div class="row clearfix">
+                            <div class="footer-column col-xl-5 col-lg-6 col-md-6 col-sm-12">
+                                <div class="footer-widget links-widget">
+                                    <h2 class="widget-title">Useful links</h2>
+                                    <div class="widget-content">
+                                        <ul class="list">
+                                            <li><a href="/">Home</a></li>
+                                            <li><a href="/about.html">About us</a></li>
+                                            <li><a href="/services.html">Services</a></li>
+                                            <li><a href="/tariff.html">Tariff</a></li>
+                                            <li><a href="/updates.html">Updates</a></li>
+                                            <li><a href="/contact.html">Contact us</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="footer-column col-xl-7 col-lg-6 col-md-6 col-sm-12">
+                                <div class="footer-widget gallery-widget">
+                                    <h2 class="widget-title">Location</h2>
+                                    <iframe title="Deepa Travels Pondicherry Location Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14841.86953402104!2d79.80376879498692!3d11.931859262734891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5361b2e19fe8d3%3A0xeb686144138d7f3c!2sDEEPA%20TRAVELS%20-%20CALL%20TAXI%20SERVICE%20%2F%20TAXI%20SERVICE%20%2F%20CAB%20SERVICE%20%2FOUTSTATION%20SERVICE%20%2FONE%20WAY%20DROP%20TAXI%20SERVICE%20IN%20PONDICHERRY!5e1!3m2!1sen!2sin!4v1781845786880!5m2!1sen!2sin" width="100%" height="200px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Deepa+Travels+Govinda+Salai+Goubert+Nagar+Puducherry+605011" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:#ff8a00;font-size:13.5px;font-weight:500;"><i class="fa fa-map-marker" aria-hidden="true"></i> Open in Google Maps</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="auto-container">
+                <div class="inner-container clearfix">
+                    <div class="social-links">
+                        <ul class="social-icon-two">
+                            <li><a href="https://www.facebook.com/profile.php?id=61596197552033" target="_blank" rel="noopener noreferrer" aria-label="Deepa Travels on Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                            <li><a href="https://www.google.com/search?q=Deepa+Travels&amp;stick=H4sIAAAAAAAA_-NgU1I1qDBONDU2M0wySjW0TEu1SDG2MqhITTKzMDM0MTE0tkgxTzNOXsTK65KaWpCoEFKUWJaaUwwAQ6CnRzkAAAA&amp;hl=en&amp;mat=Cfvna_cKOd1FElYB88OiL37pZ9kUmTdsBKW4t5SYFUXxKVdKFYyebnKIjn3lHlQdiJ0Czext4l_gjsMggNF1WIWF3jRGdVDvGfIOoIpLg54Qew_qq-DuVQf9xXZQxDWVoQ&amp;authuser=0&amp;ved=1t:350944" target="_blank" rel="noopener noreferrer" aria-label="Deepa Travels on Google Business"><i class="fa fa-google" aria-hidden="true"></i></a></li>
+                            <li><a href="https://www.instagram.com/deepa_travels_pondy/" target="_blank" rel="noopener noreferrer" aria-label="Deepa Travels on Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+                            <li><a href="https://wa.me/917358665487" target="_blank" rel="noopener noreferrer" aria-label="Chat with Deepa Travels on WhatsApp"><i class="fa fa-whatsapp" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="copyright-text">
+                        <p>Copyright © 2026 Deepa Travels. All rights reserved. | Proudly created by <a href="https://www.getitmediasolutions.com/" target="_blank" rel="noopener noreferrer">Getitmedia Solution Pvt</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+<div class="scroll-to-top scroll-to-target" data-target="html"><span class="fa fa-arrow-circle-o-up"></span></div>
+<a href="https://wa.me/917358665487" class="dt-whatsapp-fab" target="_blank" rel="noopener noreferrer" aria-label="Chat with Deepa Travels on WhatsApp" title="Chat on WhatsApp (+91 7358665487)"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>
+<script src="/js/jquery.js" defer></script>
+<script src="/js/popper.min.js" defer></script>
+<script src="/js/bootstrap.min.js" defer></script>
+<script src="/js/owl.js" defer></script>
+<script src="/js/wow.js" defer></script>
+<script src="/js/appear.js" defer></script>
+<script src="/js/script.js" defer></script>
+<script src="/js/color-settings.js" defer></script>
+</body>
+</html>
+';
+
+    @file_put_contents($filePath, $html, LOCK_EX);
+}
+
+function deleteBlogHtmlPage(?string $slug): void
+{
+    if (!$slug || $slug === 'index') {
+        return;
+    }
+    $clean = basename($slug);
+    if ($clean === '' || $clean === '.' || $clean === '..') {
+        return;
+    }
+    $filePath = BLOGS_PAGES_DIR . DIRECTORY_SEPARATOR . $clean . '.html';
+    if (is_file($filePath)) {
+        @unlink($filePath);
+    }
+}
+
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $action = $_GET['action'] ?? $_POST['action'] ?? '';
 
@@ -188,6 +494,8 @@ requireBlogAuth();
 if ($action === 'add') {
     $title = trim((string) ($_POST['title'] ?? ''));
     $description = trim((string) ($_POST['description'] ?? ''));
+    $slug = validateBlogSlug((string) ($_POST['slug'] ?? ''));
+    $imageAlt = trim((string) ($_POST['imageAlt'] ?? '')) ?: $title;
     $status = strtolower(trim((string) ($_POST['status'] ?? 'published')));
     if (!in_array($status, ['published', 'draft'], true)) {
         $status = 'published';
@@ -211,19 +519,33 @@ if ($action === 'add') {
     $now = date('c');
     $newBlog = [
         'id' => 'blog_' . time() . '_' . bin2hex(random_bytes(3)),
+        'slug' => $slug,
+        'url' => '/blogs/' . $slug . '.html',
         'title' => $title,
         'description' => $description,
         'image' => $imagePath,
+        'imageAlt' => $imageAlt,
         'status' => $status,
         'createdAt' => $now,
         'updatedAt' => $now,
     ];
 
-    $result = withBlogsLock(static function (array $items) use ($newBlog) {
+    $result = withBlogsLock(static function (array $items) use ($newBlog, $slug) {
+        foreach ($items as $existing) {
+            if (($existing['slug'] ?? '') === $slug) {
+                return [$items, ['ok' => false, 'error' => 'A blog with slug "' . $slug . '.html" already exists.'], false];
+            }
+        }
         array_unshift($items, $newBlog);
         return [$items, ['ok' => true, 'blog' => $newBlog], true];
     });
 
+    if (!($result['ok'] ?? false)) {
+        deleteLocalBlogImage($imagePath);
+        sendBlogJson($result, 409);
+    }
+
+    generateBlogHtmlPage($newBlog);
     sendBlogJson($result, 201);
 }
 
@@ -231,6 +553,8 @@ if ($action === 'edit') {
     $id = trim((string) ($_POST['id'] ?? ''));
     $title = trim((string) ($_POST['title'] ?? ''));
     $description = trim((string) ($_POST['description'] ?? ''));
+    $slug = validateBlogSlug((string) ($_POST['slug'] ?? ''));
+    $imageAlt = trim((string) ($_POST['imageAlt'] ?? ''));
     $status = strtolower(trim((string) ($_POST['status'] ?? 'published')));
     if (!in_array($status, ['published', 'draft'], true)) {
         $status = 'published';
@@ -246,9 +570,17 @@ if ($action === 'edit') {
     }
 
     $oldImageToDelete = null;
-    $result = withBlogsLock(static function (array $items) use ($id, $title, $description, $status, $newUploadedImage, &$oldImageToDelete) {
+    $oldSlugToDelete = null;
+    $updatedBlogRef = null;
+
+    $result = withBlogsLock(static function (array $items) use ($id, $slug, $title, $description, $imageAlt, $status, $newUploadedImage, &$oldImageToDelete, &$oldSlugToDelete, &$updatedBlogRef) {
+        foreach ($items as $existing) {
+            if (($existing['slug'] ?? '') === $slug && ($existing['id'] ?? '') !== $id) {
+                return [$items, ['ok' => false, 'error' => 'Another blog already uses slug "' . $slug . '.html".'], false];
+            }
+        }
+
         $found = false;
-        $updatedBlog = null;
         foreach ($items as $idx => $item) {
             if (($item['id'] ?? '') === $id) {
                 $found = true;
@@ -256,30 +588,44 @@ if ($action === 'edit') {
                     $oldImageToDelete = $item['image'] ?? null;
                     $item['image'] = $newUploadedImage;
                 }
+                if (($item['slug'] ?? '') !== '' && ($item['slug'] ?? '') !== $slug) {
+                    $oldSlugToDelete = (string) $item['slug'];
+                }
+                $item['slug'] = $slug;
+                $item['url'] = '/blogs/' . $slug . '.html';
                 $item['title'] = $title;
                 $item['description'] = $description;
+                if ($imageAlt !== '') {
+                    $item['imageAlt'] = $imageAlt;
+                }
                 $item['status'] = $status;
                 $item['updatedAt'] = date('c');
                 $items[$idx] = $item;
-                $updatedBlog = $item;
+                $updatedBlogRef = $item;
                 break;
             }
         }
         if (!$found) {
             return [$items, ['ok' => false, 'error' => 'Blog post not found.'], false];
         }
-        return [$items, ['ok' => true, 'blog' => $updatedBlog], true];
+        return [$items, ['ok' => true, 'blog' => $updatedBlogRef], true];
     });
 
     if (!($result['ok'] ?? false)) {
         if ($newUploadedImage !== null) {
             deleteLocalBlogImage($newUploadedImage);
         }
-        sendBlogJson($result, 404);
+        sendBlogJson($result, 400);
     }
 
     if ($oldImageToDelete !== null) {
         deleteLocalBlogImage($oldImageToDelete);
+    }
+    if ($oldSlugToDelete !== null) {
+        deleteBlogHtmlPage($oldSlugToDelete);
+    }
+    if (is_array($updatedBlogRef)) {
+        generateBlogHtmlPage($updatedBlogRef);
     }
 
     sendBlogJson($result);
@@ -295,13 +641,15 @@ if ($action === 'delete') {
     }
 
     $deletedImage = null;
-    $result = withBlogsLock(static function (array $items) use ($id, &$deletedImage) {
+    $deletedSlug = null;
+    $result = withBlogsLock(static function (array $items) use ($id, &$deletedImage, &$deletedSlug) {
         $remaining = [];
         $found = false;
         foreach ($items as $item) {
             if (($item['id'] ?? '') === $id) {
                 $found = true;
                 $deletedImage = $item['image'] ?? null;
+                $deletedSlug = $item['slug'] ?? null;
                 continue;
             }
             $remaining[] = $item;
@@ -317,6 +665,7 @@ if ($action === 'delete') {
     }
 
     deleteLocalBlogImage($deletedImage);
+    deleteBlogHtmlPage($deletedSlug);
     sendBlogJson($result);
 }
 

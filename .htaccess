@@ -15,32 +15,27 @@ RewriteRule ^ https://deepatravelspondy.com%{REQUEST_URI} [R=301,L]
 RewriteRule ^detail(?:/.*)?$ - [G,L,E=IS_GONE:1]
 RewriteRule ^default\.php$ - [G,L,E=IS_GONE:1]
 
-# --- Canonical 301 redirects (eliminate "Alternate page with proper canonical tag") ---
+# --- Canonical 301 redirects (all subpages end in .html; homepage is /) ---
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
 
-RewriteCond %{THE_REQUEST} \s/+tariff(?:\.html|/|/index\.html)[\s?] [NC]
-RewriteRule ^tariff(?:\.html|/|/index\.html)$ /tariff [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+tariff(?:/|/index\.html)?[\s?] [NC]
+RewriteRule ^tariff(?:/|/index\.html)?$ /tariff.html [R=301,L]
 
-RewriteCond %{THE_REQUEST} \s/+updates(?:\.html|/|/index\.html)[\s?] [NC]
-RewriteRule ^updates(?:\.html|/|/index\.html)$ /updates [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+updates(?:/|/index\.html)?[\s?] [NC]
+RewriteRule ^updates(?:/|/index\.html)?$ /updates.html [R=301,L]
 
-RewriteCond %{THE_REQUEST} \s/+blogs(?:\.html|/|/index\.html)[\s?] [NC]
-RewriteRule ^blogs(?:\.html|/|/index\.html)$ /blogs [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+blogs(?:/|/index\.html)?[\s?] [NC]
+RewriteRule ^blogs(?:/|/index\.html)?$ /blogs.html [R=301,L]
 
-RewriteCond %{THE_REQUEST} \s/+blogs/one-way-drop-taxi-service-in-pondicherry(?:\.html|/|/index\.html)[\s?] [NC]
-RewriteRule ^blogs/one-way-drop-taxi-service-in-pondicherry(?:\.html|/|/index\.html)$ /blogs/one-way-drop-taxi-service-in-pondicherry [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+blogs/one-way-drop-taxi-service-in-pondicherry(?:\.html|/|/index\.html)?[\s?] [NC]
+RewriteRule ^blogs/one-way-drop-taxi-service-in-pondicherry(?:\.html|/|/index\.html)?$ /blogs/one-way-taxi-pondicherry.html [R=301,L]
 
-# --- Clean URL internal rewrites ---
-RewriteRule ^tariff$ tariff/index.html [L]
-RewriteRule ^updates$ updates/index.html [L]
-RewriteRule ^blogs$ blogs/index.html [L]
-RewriteRule ^blogs/one-way-drop-taxi-service-in-pondicherry$ blogs/one-way-drop-taxi-service-in-pondicherry/index.html [L]
-
+# Redirect any extensionless URL to its .html page when the .html file exists
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+?)/?$ $1.html [L]
+RewriteRule ^(.+?)/?$ /$1.html [R=301,L]
 </IfModule>
 
 ErrorDocument 404 /404.html

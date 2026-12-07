@@ -262,10 +262,10 @@
                     <span class="fw-bold fs-5 text-dark">Updates &amp; Poster Manager</span>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="/updates" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
+                    <a href="/updates.html" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
                         <i class="fa fa-external-link"></i> View Live Updates
                     </a>
-                    <a href="/blogs" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
+                    <a href="/blogs.html" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
                         <i class="fa fa-newspaper-o"></i> View Live Blogs
                     </a>
                     <button type="button" class="btn btn-sm btn-outline-danger fw-semibold" onclick="openLogoutModal()">
@@ -400,6 +400,25 @@
                                 </div>
 
                                 <div class="mb-3">
+                                    <label class="form-label small fw-semibold" for="blogSlugInput">URL Slug <span class="text-danger">*</span></label>
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text">/blogs/</span>
+                                        <input type="text" id="blogSlugInput" class="form-control" placeholder="one-way-taxi-pondicherry" maxlength="30" autocomplete="off" required oninput="handleBlogSlugInput('blogSlugInput', 'blogSlugCounter', 'blogSlugError')">
+                                        <span class="input-group-text fw-semibold">.html</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mt-1">
+                                        <small class="text-muted" style="font-size:11.5px;">Lowercase only (a-z, 0-9, -). Max 35 chars incl. <code>.html</code>.</small>
+                                        <small id="blogSlugCounter" class="fw-semibold text-muted" style="font-size:11.5px;">5 / 35</small>
+                                    </div>
+                                    <div id="blogSlugError" class="text-danger small mt-1" style="display:none; font-size:12px;"></div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold" for="blogAltInput">Image Alt Text <span class="text-muted fw-normal">(Optional)</span></label>
+                                    <input type="text" id="blogAltInput" class="form-control form-control-sm" placeholder="e.g., One Way Drop Taxi Service in Pondicherry">
+                                </div>
+
+                                <div class="mb-3">
                                     <label class="form-label small fw-semibold" for="blogDescInput">Description <span class="text-danger">*</span></label>
                                     <textarea id="blogDescInput" class="form-control form-control-sm" rows="3" placeholder="Enter blog description" required></textarea>
                                 </div>
@@ -453,6 +472,23 @@
                         <div class="mb-2">
                             <label class="form-label small fw-semibold" for="editBlogTitle">Title <span class="text-danger">*</span></label>
                             <input type="text" id="editBlogTitle" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold" for="editBlogSlug">URL Slug <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text">/blogs/</span>
+                                <input type="text" id="editBlogSlug" class="form-control" maxlength="30" autocomplete="off" required oninput="handleBlogSlugInput('editBlogSlug', 'editBlogSlugCounter', 'editBlogSlugError')">
+                                <span class="input-group-text fw-semibold">.html</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                <small class="text-muted" style="font-size:11.5px;">Lowercase only (a-z, 0-9, -). Max 35 chars incl. <code>.html</code>.</small>
+                                <small id="editBlogSlugCounter" class="fw-semibold text-muted" style="font-size:11.5px;">5 / 35</small>
+                            </div>
+                            <div id="editBlogSlugError" class="text-danger small mt-1" style="display:none; font-size:12px;"></div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold" for="editBlogAlt">Image Alt Text</label>
+                            <input type="text" id="editBlogAlt" class="form-control form-control-sm" placeholder="Image alt text">
                         </div>
                         <div class="mb-2">
                             <label class="form-label small fw-semibold" for="editBlogDesc">Description <span class="text-danger">*</span></label>
@@ -1056,10 +1092,60 @@
 
         // --- Blogs Manager ---
         const BLOGS_API = '/api/blogs.php';
+        const MAX_BLOG_TOTAL_CHARS = 35; // slug + ".html" (5 chars) <= 35 => max 30 slug chars
+        const MAX_BLOG_SLUG_CHARS = 30;
         let blogs = [];
         let editBlogModalInstance = null;
         let deleteBlogModalInstance = null;
         let pendingDeleteBlogId = null;
+
+        function sanitizeSlugValue(raw) {
+            return String(raw || '')
+                .toLowerCase()
+                .replace(/\.html$/i, '')
+                .replace(/\s+/g, '-')
+                .replace(/[^a-z0-9-]/g, '')
+                .replace(/-{2,}/g, '-')
+                .slice(0, MAX_BLOG_SLUG_CHARS);
+        }
+
+        function validateSlugValue(slug) {
+            if (!slug) return 'URL slug is required.';
+            if (/[A-Z]/.test(slug)) return 'Only lowercase letters (a-z), numbers, and hyphens are allowed.';
+            if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return 'Use lowercase letters, numbers, and single hyphens (no leading/trailing hyphen).';
+            if (slug.length + 5 > MAX_BLOG_TOTAL_CHARS) return 'Total URL filename including .html cannot exceed 35 characters.';
+            if (slug === 'index') return 'The slug "index" is reserved.';
+            return '';
+        }
+
+        function handleBlogSlugInput(inputId, counterId, errorId) {
+            const input = document.getElementById(inputId);
+            const counter = document.getElementById(counterId);
+            const errEl = document.getElementById(errorId);
+            if (!input) return;
+
+            const raw = input.value;
+            const cleaned = sanitizeSlugValue(raw);
+            if (cleaned !== raw) {
+                input.value = cleaned;
+            }
+
+            const totalLen = cleaned.length + 5;
+            if (counter) {
+                counter.textContent = totalLen + ' / ' + MAX_BLOG_TOTAL_CHARS;
+                counter.className = totalLen > MAX_BLOG_TOTAL_CHARS ? 'fw-semibold text-danger' : 'fw-semibold text-muted';
+            }
+            if (errEl) {
+                if (/[A-Z]/.test(raw)) {
+                    errEl.textContent = 'Converted to lowercase — only small letters (a-z), numbers, and hyphens are allowed.';
+                    errEl.style.display = 'block';
+                } else {
+                    const msg = cleaned ? validateSlugValue(cleaned) : '';
+                    errEl.textContent = msg;
+                    errEl.style.display = msg ? 'block' : 'none';
+                }
+            }
+        }
 
         function previewBlogImage(event) {
             const file = event.target.files && event.target.files[0];
@@ -1105,15 +1191,18 @@
                 const badge = isPublished
                     ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Live</span>'
                     : '<span class="badge bg-secondary-subtle text-secondary border">Draft</span>';
+                const slug = b.slug || '';
+                const pageUrl = b.url || (slug ? '/blogs/' + slug + '.html' : '/blogs.html');
                 return (
                     '<div class="col-md-6 col-12">' +
                     '  <div class="border rounded-3 overflow-hidden bg-white h-100 d-flex flex-column shadow-sm">' +
-                    '    <img src="' + escapeHtml(b.image || '/images/white%20town.jpg') + '" alt="' + escapeHtml(b.title) + '" style="width:100%; height:140px; object-fit:cover;">' +
-                    '    <div class="p-3 d-flex flex-column flex-grow-1">' +
+                    '    <img src="' + escapeHtml(b.image || '/images/blogs/one-way-drop-taxi-pondicherry.jpg') + '" alt="' + escapeHtml(b.imageAlt || b.title) + '" style="width:100%; height:140px; object-fit:cover;">' +
+                    '    <div class="p-3 d-flex flex-column flex-grow-1" style="min-width:0; overflow-wrap:anywhere; word-break:break-word;">' +
                     '      <div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
-                    '        <h6 class="fw-bold mb-0 small">' + escapeHtml(b.title) + '</h6>' + badge +
+                    '        <h6 class="fw-bold mb-0 small" style="overflow-wrap:anywhere; word-break:break-word;">' + escapeHtml(b.title) + '</h6>' + badge +
                     '      </div>' +
-                    '      <p class="text-muted small mb-3 flex-grow-1" style="font-size:12.5px;">' + escapeHtml(b.description) + '</p>' +
+                    '      <a href="' + escapeHtml(pageUrl) + '" target="_blank" class="small text-decoration-none mb-2" style="color:#ff8a00; font-size:11.5px; overflow-wrap:anywhere;">' + escapeHtml(pageUrl) + '</a>' +
+                    '      <p class="text-muted small mb-3 flex-grow-1" style="font-size:12.5px; overflow-wrap:anywhere; word-break:break-word;">' + escapeHtml(b.description) + '</p>' +
                     '      <div class="d-flex gap-2 mt-auto">' +
                     '        <button type="button" class="btn btn-sm btn-outline-primary flex-grow-1" onclick="openEditBlogModal(\'' + escapeHtml(b.id) + '\')"><i class="fa fa-edit"></i> Edit</button>' +
                     '        <button type="button" class="btn btn-sm btn-outline-danger" onclick="openDeleteBlogModal(\'' + escapeHtml(b.id) + '\')"><i class="fa fa-trash"></i></button>' +
@@ -1130,8 +1219,20 @@
             const btn = document.getElementById('saveBlogBtn');
             const fileInput = document.getElementById('blogImageInput');
             const title = document.getElementById('blogTitleInput').value.trim();
+            const slug = sanitizeSlugValue(document.getElementById('blogSlugInput').value);
+            const imageAlt = document.getElementById('blogAltInput').value.trim();
             const desc = document.getElementById('blogDescInput').value.trim();
             const status = document.getElementById('blogStatusInput').value;
+
+            document.getElementById('blogSlugInput').value = slug;
+            const slugErr = validateSlugValue(slug);
+            if (slugErr) {
+                const errEl = document.getElementById('blogSlugError');
+                errEl.textContent = slugErr;
+                errEl.style.display = 'block';
+                showNotice(slugErr, true);
+                return;
+            }
 
             if (!fileInput.files || !fileInput.files[0]) {
                 showNotice('Please select a blog image.', true);
@@ -1141,6 +1242,8 @@
             const fd = new FormData();
             fd.append('image', fileInput.files[0]);
             fd.append('title', title);
+            fd.append('slug', slug);
+            fd.append('imageAlt', imageAlt || title);
             fd.append('description', desc);
             fd.append('status', status);
 
@@ -1152,8 +1255,10 @@
                 if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to add blog.');
                 document.getElementById('blogAddForm').reset();
                 document.getElementById('blogImagePreview').style.display = 'none';
+                document.getElementById('blogSlugCounter').textContent = '5 / 35';
+                document.getElementById('blogSlugError').style.display = 'none';
                 await loadBlogs();
-                showNotice('Blog published successfully.');
+                showNotice('Blog published at /blogs/' + slug + '.html');
             } catch (err) {
                 showNotice(err.message, true);
             } finally {
@@ -1167,9 +1272,12 @@
             if (!b) return;
             document.getElementById('editBlogId').value = b.id;
             document.getElementById('editBlogTitle').value = b.title || '';
+            document.getElementById('editBlogSlug').value = b.slug || '';
+            document.getElementById('editBlogAlt').value = b.imageAlt || b.title || '';
             document.getElementById('editBlogDesc').value = b.description || '';
             document.getElementById('editBlogStatus').value = b.status || 'published';
             document.getElementById('editBlogImage').value = '';
+            handleBlogSlugInput('editBlogSlug', 'editBlogSlugCounter', 'editBlogSlugError');
             if (!editBlogModalInstance) {
                 editBlogModalInstance = new bootstrap.Modal(document.getElementById('editBlogModal'));
             }
@@ -1179,9 +1287,22 @@
         async function submitEditBlog(e) {
             e.preventDefault();
             const btn = document.getElementById('saveEditBlogBtn');
+            const slug = sanitizeSlugValue(document.getElementById('editBlogSlug').value);
+            document.getElementById('editBlogSlug').value = slug;
+            const slugErr = validateSlugValue(slug);
+            if (slugErr) {
+                const errEl = document.getElementById('editBlogSlugError');
+                errEl.textContent = slugErr;
+                errEl.style.display = 'block';
+                showNotice(slugErr, true);
+                return;
+            }
+
             const fd = new FormData();
             fd.append('id', document.getElementById('editBlogId').value);
             fd.append('title', document.getElementById('editBlogTitle').value.trim());
+            fd.append('slug', slug);
+            fd.append('imageAlt', document.getElementById('editBlogAlt').value.trim());
             fd.append('description', document.getElementById('editBlogDesc').value.trim());
             fd.append('status', document.getElementById('editBlogStatus').value);
             const imgFile = document.getElementById('editBlogImage').files[0];
@@ -1195,7 +1316,7 @@
                 if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to update blog.');
                 if (editBlogModalInstance) editBlogModalInstance.hide();
                 await loadBlogs();
-                showNotice('Blog updated successfully.');
+                showNotice('Blog updated at /blogs/' + slug + '.html');
             } catch (err) {
                 showNotice(err.message, true);
             } finally {

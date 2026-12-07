@@ -140,8 +140,13 @@
 }
 
 @keyframes dtBlogBackdropIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .dt-blog-modal-dialog {
@@ -157,8 +162,15 @@
 }
 
 @keyframes dtBlogSheetIn {
-    from { opacity: 0; transform: translateY(16px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .dt-blog-modal-close {
@@ -370,19 +382,24 @@
     .dt-blogs-section {
         padding: 40px 0 64px;
     }
+
     .dt-blogs-grid {
         grid-template-columns: 1fr;
         gap: 20px;
     }
+
     .dt-blog-article-section {
         padding: 115px 0 60px;
     }
+
     .dt-blog-article-content {
         padding: 24px 20px 28px;
     }
+
     .dt-blog-article-content h1 {
         font-size: 24px;
     }
+
     .dt-blog-article-content h2 {
         font-size: 18.5px;
     }
