@@ -18,7 +18,7 @@ header('Pragma: no-cache');
 define('ROOT_DIR', dirname(__DIR__));
 define('BLOGS_JSON_FILE', ROOT_DIR . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'blogs.json');
 define('BLOGS_UPLOAD_DIR', ROOT_DIR . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . 'blogs');
-define('BLOGS_PAGES_DIR', ROOT_DIR . DIRECTORY_SEPARATOR . 'blogs');
+define('BLOGS_PAGES_DIR', ROOT_DIR);
 define('BLOGS_UPLOAD_WEB_PREFIX', '/images/blogs/');
 define('BLOGS_MAX_FILE_SIZE', 10 * 1024 * 1024); // 10 MB
 define('BLOGS_MAX_TOTAL_SLUG_LEN', 35); // Including ".html" (5 chars) => max 30 chars for slug base
@@ -221,7 +221,7 @@ function generateBlogHtmlPage(array $blog): void
     $metaDesc = mb_substr(preg_replace('/\s+/', ' ', trim($desc)), 0, 160);
     $image = (string) ($blog['image'] ?? '/images/blogs/one-way-drop-taxi-pondicherry.jpg');
     $imageAlt = (string) ($blog['imageAlt'] ?? $title);
-    $canonical = 'https://deepatravelspondy.com/blogs/' . $slug . '.html';
+    $canonical = 'https://deepatravelspondy.com/' . $slug . '.html';
     $absImage = (strpos($image, 'http') === 0) ? $image : ('https://deepatravelspondy.com' . $image);
     $waText = rawurlencode('Hello Deepa Travels, I would like to enquire about ' . $title . '.');
 
@@ -339,13 +339,6 @@ function generateBlogHtmlPage(array $blog): void
         <section class="dt-blog-article-section">
             <div class="auto-container">
                 <div class="dt-blog-article-wrap">
-                    <nav class="dt-updates-breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom: 18px;">
-                        <ul class="dt-updates-breadcrumb">
-                            <li><a href="/">Home</a></li>
-                            <li><a href="/blogs.html">Blogs</a></li>
-                            <li aria-current="page">' . escHtml($title) . '</li>
-                        </ul>
-                    </nav>
                     <article class="dt-blog-article-card">
                         <div class="dt-blog-article-hero">
                             <img src="' . escHtml($image) . '" alt="' . escHtml($imageAlt) . '">
@@ -520,7 +513,7 @@ if ($action === 'add') {
     $newBlog = [
         'id' => 'blog_' . time() . '_' . bin2hex(random_bytes(3)),
         'slug' => $slug,
-        'url' => '/blogs/' . $slug . '.html',
+        'url' => '/' . $slug . '.html',
         'title' => $title,
         'description' => $description,
         'image' => $imagePath,
@@ -592,7 +585,7 @@ if ($action === 'edit') {
                     $oldSlugToDelete = (string) $item['slug'];
                 }
                 $item['slug'] = $slug;
-                $item['url'] = '/blogs/' . $slug . '.html';
+                $item['url'] = '/' . $slug . '.html';
                 $item['title'] = $title;
                 $item['description'] = $description;
                 if ($imageAlt !== '') {

@@ -353,6 +353,25 @@
 
                     <!-- Right: Current Posters in Grid Preview -->
                     <div class="col-lg-7 col-12">
+                        <!-- Live Preview Card -->
+                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0"><i class="fa fa-eye text-danger"></i> Live Blog Preview</h5>
+                                <span id="blogPreviewStatusBadge" class="badge bg-success-subtle text-success border border-success-subtle">Live</span>
+                            </div>
+                            <div class="border rounded-3 overflow-hidden bg-white shadow-sm" style="max-width: 380px;">
+                                <div style="width:100%; aspect-ratio:16/10; background:#f3f4f6; overflow:hidden; border-bottom:1px solid #e5e7eb;">
+                                    <img id="blogLivePreviewImg" src="/images/blogs/one-way-drop-taxi-pondicherry.jpg" alt="Blog preview" style="width:100%; height:100%; object-fit:cover; display:block;">
+                                </div>
+                                <div class="p-3" style="min-width:0; overflow-wrap:anywhere; word-break:break-word;">
+                                    <h6 id="blogLivePreviewTitle" class="fw-bold mb-1" style="font-size:16px; color:#222222;">Your blog title will appear here</h6>
+                                    <div id="blogLivePreviewUrl" class="small mb-2" style="color:#ff8a00; font-size:12px;">/your-slug.html</div>
+                                    <p id="blogLivePreviewDesc" class="text-muted small mb-2" style="font-size:13px; line-height:1.55;">Your blog description will appear here as you type...</p>
+                                    <span class="small fw-semibold" style="color:#ff8a00;">Read More <i class="fa fa-angle-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                                 <h5 class="fw-bold mb-0">Published Posters (<span id="posterCount">0</span>)</h5>
@@ -396,13 +415,13 @@
 
                                 <div class="mb-3">
                                     <label class="form-label small fw-semibold" for="blogTitleInput">Blog Title <span class="text-danger">*</span></label>
-                                    <input type="text" id="blogTitleInput" class="form-control form-control-sm" placeholder="Enter blog title" required>
+                                    <input type="text" id="blogTitleInput" class="form-control form-control-sm" placeholder="Enter blog title" required oninput="updateBlogLivePreview()">
                                 </div>
 
                                 <div class="mb-3">
                                     <label class="form-label small fw-semibold" for="blogSlugInput">URL Slug <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-sm">
-                                        <span class="input-group-text">/blogs/</span>
+                                        <span class="input-group-text">/</span>
                                         <input type="text" id="blogSlugInput" class="form-control" placeholder="one-way-taxi-pondicherry" maxlength="30" autocomplete="off" required oninput="handleBlogSlugInput('blogSlugInput', 'blogSlugCounter', 'blogSlugError')">
                                         <span class="input-group-text fw-semibold">.html</span>
                                     </div>
@@ -420,12 +439,12 @@
 
                                 <div class="mb-3">
                                     <label class="form-label small fw-semibold" for="blogDescInput">Description <span class="text-danger">*</span></label>
-                                    <textarea id="blogDescInput" class="form-control form-control-sm" rows="3" placeholder="Enter blog description" required></textarea>
+                                    <textarea id="blogDescInput" class="form-control form-control-sm" rows="3" placeholder="Enter blog description" required oninput="updateBlogLivePreview()"></textarea>
                                 </div>
 
                                 <div class="mb-3">
                                     <label class="form-label small fw-semibold" for="blogStatusInput">Visibility</label>
-                                    <select id="blogStatusInput" class="form-select form-select-sm">
+                                    <select id="blogStatusInput" class="form-select form-select-sm" onchange="updateBlogLivePreview()">
                                         <option value="published">Live (Visible)</option>
                                         <option value="draft">Hidden (Draft)</option>
                                     </select>
@@ -439,6 +458,25 @@
                     </div>
 
                     <div class="col-lg-7 col-12">
+                        <!-- Live Preview Card -->
+                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0"><i class="fa fa-eye text-danger"></i> Live Blog Preview</h5>
+                                <span id="blogPreviewStatusBadge" class="badge bg-success-subtle text-success border border-success-subtle">Live</span>
+                            </div>
+                            <div class="border rounded-3 overflow-hidden bg-white shadow-sm" style="max-width: 380px;">
+                                <div style="width:100%; aspect-ratio:16/10; background:#f3f4f6; overflow:hidden; border-bottom:1px solid #e5e7eb;">
+                                    <img id="blogLivePreviewImg" src="/images/blogs/one-way-drop-taxi-pondicherry.jpg" alt="Blog preview" style="width:100%; height:100%; object-fit:cover; display:block;">
+                                </div>
+                                <div class="p-3" style="min-width:0; overflow-wrap:anywhere; word-break:break-word;">
+                                    <h6 id="blogLivePreviewTitle" class="fw-bold mb-1" style="font-size:16px; color:#222222;">Your blog title will appear here</h6>
+                                    <div id="blogLivePreviewUrl" class="small mb-2" style="color:#ff8a00; font-size:12px;">/your-slug.html</div>
+                                    <p id="blogLivePreviewDesc" class="text-muted small mb-2" style="font-size:13px; line-height:1.55;">Your blog description will appear here as you type...</p>
+                                    <span class="small fw-semibold" style="color:#ff8a00;">Read More <i class="fa fa-angle-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
                             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                                 <h5 class="fw-bold mb-0"><i class="fa fa-list text-danger"></i> Manage Blogs (<span id="blogsCount">0</span>)</h5>
@@ -476,7 +514,7 @@
                         <div class="mb-2">
                             <label class="form-label small fw-semibold" for="editBlogSlug">URL Slug <span class="text-danger">*</span></label>
                             <div class="input-group input-group-sm">
-                                <span class="input-group-text">/blogs/</span>
+                                <span class="input-group-text">/</span>
                                 <input type="text" id="editBlogSlug" class="form-control" maxlength="30" autocomplete="off" required oninput="handleBlogSlugInput('editBlogSlug', 'editBlogSlugCounter', 'editBlogSlugError')">
                                 <span class="input-group-text fw-semibold">.html</span>
                             </div>
@@ -1135,6 +1173,9 @@
                 counter.textContent = totalLen + ' / ' + MAX_BLOG_TOTAL_CHARS;
                 counter.className = totalLen > MAX_BLOG_TOTAL_CHARS ? 'fw-semibold text-danger' : 'fw-semibold text-muted';
             }
+            if (inputId === 'blogSlugInput') {
+                updateBlogLivePreview();
+            }
             if (errEl) {
                 if (/[A-Z]/.test(raw)) {
                     errEl.textContent = 'Converted to lowercase — only small letters (a-z), numbers, and hyphens are allowed.';
@@ -1147,17 +1188,43 @@
             }
         }
 
+        function updateBlogLivePreview() {
+            const titleEl = document.getElementById('blogLivePreviewTitle');
+            const descEl = document.getElementById('blogLivePreviewDesc');
+            const urlEl = document.getElementById('blogLivePreviewUrl');
+            const badgeEl = document.getElementById('blogPreviewStatusBadge');
+
+            const titleVal = (document.getElementById('blogTitleInput') || {}).value || '';
+            const descVal = (document.getElementById('blogDescInput') || {}).value || '';
+            const slugVal = sanitizeSlugValue((document.getElementById('blogSlugInput') || {}).value || '');
+            const statusVal = (document.getElementById('blogStatusInput') || {}).value || 'published';
+
+            if (titleEl) titleEl.textContent = titleVal.trim() || 'Your blog title will appear here';
+            if (descEl) descEl.textContent = descVal.trim() || 'Your blog description will appear here as you type...';
+            if (urlEl) urlEl.textContent = '/' + (slugVal || 'your-slug') + '.html';
+            if (badgeEl) {
+                const isLive = statusVal === 'published';
+                badgeEl.className = isLive
+                    ? 'badge bg-success-subtle text-success border border-success-subtle'
+                    : 'badge bg-secondary-subtle text-secondary border';
+                badgeEl.textContent = isLive ? 'Live' : 'Draft';
+            }
+        }
+
         function previewBlogImage(event) {
             const file = event.target.files && event.target.files[0];
             const img = document.getElementById('blogImagePreview');
+            const liveImg = document.getElementById('blogLivePreviewImg');
             if (!file || !img) {
                 if (img) img.style.display = 'none';
+                if (liveImg) liveImg.src = '/images/blogs/one-way-drop-taxi-pondicherry.jpg';
                 return;
             }
             const reader = new FileReader();
             reader.onload = function (e) {
                 img.src = e.target.result;
                 img.style.display = 'block';
+                if (liveImg) liveImg.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
@@ -1192,7 +1259,7 @@
                     ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Live</span>'
                     : '<span class="badge bg-secondary-subtle text-secondary border">Draft</span>';
                 const slug = b.slug || '';
-                const pageUrl = b.url || (slug ? '/blogs/' + slug + '.html' : '/blogs.html');
+                const pageUrl = b.url || (slug ? '/' + slug + '.html' : '/blogs.html');
                 return (
                     '<div class="col-md-6 col-12">' +
                     '  <div class="border rounded-3 overflow-hidden bg-white h-100 d-flex flex-column shadow-sm">' +
@@ -1255,10 +1322,12 @@
                 if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to add blog.');
                 document.getElementById('blogAddForm').reset();
                 document.getElementById('blogImagePreview').style.display = 'none';
+                document.getElementById('blogLivePreviewImg').src = '/images/blogs/one-way-drop-taxi-pondicherry.jpg';
                 document.getElementById('blogSlugCounter').textContent = '5 / 35';
                 document.getElementById('blogSlugError').style.display = 'none';
+                updateBlogLivePreview();
                 await loadBlogs();
-                showNotice('Blog published at /blogs/' + slug + '.html');
+                showNotice('Blog published at /' + slug + '.html');
             } catch (err) {
                 showNotice(err.message, true);
             } finally {
@@ -1316,7 +1385,7 @@
                 if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to update blog.');
                 if (editBlogModalInstance) editBlogModalInstance.hide();
                 await loadBlogs();
-                showNotice('Blog updated at /blogs/' + slug + '.html');
+                showNotice('Blog updated at /' + slug + '.html');
             } catch (err) {
                 showNotice(err.message, true);
             } finally {

@@ -48,7 +48,7 @@
         }
         if (blog.slug) {
             var cleanSlug = String(blog.slug).toLowerCase().replace(/\.html$/i, "");
-            return "/blogs/" + cleanSlug + ".html";
+            return "/" + cleanSlug + ".html";
         }
         return "/blogs.html";
     }
