@@ -263,7 +263,10 @@
                 </div>
                 <div class="d-flex gap-2">
                     <a href="/updates" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
-                        <i class="fa fa-external-link"></i> View Live Page
+                        <i class="fa fa-external-link"></i> View Live Updates
+                    </a>
+                    <a href="/blogs" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
+                        <i class="fa fa-newspaper-o"></i> View Live Blogs
                     </a>
                     <button type="button" class="btn btn-sm btn-outline-danger fw-semibold" onclick="openLogoutModal()">
                         <i class="fa fa-sign-out"></i> Logout
@@ -374,8 +377,125 @@
                     </div>
                 </div>
 
+                <!-- Blogs Manager Section -->
+                <div class="row g-4 mt-4">
+                    <div class="col-lg-5 col-12">
+                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="fw-bold mb-0"><i class="fa fa-newspaper-o text-danger"></i> Add New Blog</h5>
+                                <span class="badge bg-light text-dark border">Blogs</span>
+                            </div>
+                            <p class="text-muted small mb-3">Add a travel blog post with an image, title, and description.</p>
+
+                            <form id="blogAddForm" onsubmit="saveBlog(event)">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold" for="blogImageInput">Blog Image <span class="text-danger">*</span></label>
+                                    <input type="file" id="blogImageInput" class="form-control form-control-sm" accept="image/*" required onchange="previewBlogImage(event)">
+                                    <img id="blogImagePreview" src="" alt="Preview" style="display:none; width:100%; max-height:160px; object-fit:cover; border-radius:8px; margin-top:8px; border:1px solid #e2e8f0;">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold" for="blogTitleInput">Blog Title <span class="text-danger">*</span></label>
+                                    <input type="text" id="blogTitleInput" class="form-control form-control-sm" placeholder="Enter blog title" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold" for="blogDescInput">Description <span class="text-danger">*</span></label>
+                                    <textarea id="blogDescInput" class="form-control form-control-sm" rows="3" placeholder="Enter blog description" required></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold" for="blogStatusInput">Visibility</label>
+                                    <select id="blogStatusInput" class="form-select form-select-sm">
+                                        <option value="published">Live (Visible)</option>
+                                        <option value="draft">Hidden (Draft)</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" id="saveBlogBtn" class="btn w-100 text-white fw-bold py-2" style="background-color: var(--primary); border-radius: 8px;">
+                                    <i class="fa fa-plus-circle"></i> Publish Blog
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7 col-12">
+                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                <h5 class="fw-bold mb-0"><i class="fa fa-list text-danger"></i> Manage Blogs (<span id="blogsCount">0</span>)</h5>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadBlogs()" title="Refresh blogs list">
+                                    <i class="fa fa-refresh"></i> Refresh
+                                </button>
+                            </div>
+
+                            <div id="adminBlogsList" class="row g-3">
+                                <div class="col-12 text-center py-4 text-muted small">Loading blogs...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </main>
+    </div>
+
+    <!-- Edit Blog Modal -->
+    <div class="modal fade" id="editBlogModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <form onsubmit="submitEditBlog(event)">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">Edit Blog Post</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="editBlogId">
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold" for="editBlogTitle">Title <span class="text-danger">*</span></label>
+                            <input type="text" id="editBlogTitle" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold" for="editBlogDesc">Description <span class="text-danger">*</span></label>
+                            <textarea id="editBlogDesc" class="form-control form-control-sm" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-semibold" for="editBlogStatus">Visibility</label>
+                            <select id="editBlogStatus" class="form-select form-select-sm">
+                                <option value="published">Live (Visible)</option>
+                                <option value="draft">Hidden (Draft)</option>
+                            </select>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label small fw-semibold" for="editBlogImage">Replace Image (Optional)</label>
+                            <input type="file" id="editBlogImage" class="form-control form-control-sm" accept="image/*">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="saveEditBlogBtn" class="btn btn-sm text-white fw-semibold" style="background-color: var(--primary);">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Blog Confirmation Modal -->
+    <div class="modal fade" id="deleteBlogConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow text-center p-3">
+                <div class="modal-body pb-2">
+                    <div class="modal-icon-circle bg-danger-subtle text-danger mx-auto">
+                        <i class="fa fa-trash"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Delete Blog?</h5>
+                    <p class="text-muted small mb-0" id="deleteBlogConfirmText">Are you sure you want to delete this blog post?</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center gap-2 pt-2">
+                    <button type="button" class="btn btn-sm btn-light border px-3 fw-semibold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmDeleteBlogBtn" class="btn btn-sm btn-danger px-3 fw-semibold" onclick="confirmDeleteBlog()">Delete</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Edit Poster Modal -->
@@ -571,6 +691,7 @@
                 if (res.authenticated) {
                     setLoggedInState(true);
                     await loadPosters();
+                await loadBlogs();
                 } else {
                     setLoggedInState(false);
                 }
@@ -601,6 +722,7 @@
                 passInput.value = '';
                 setLoggedInState(true);
                 await loadPosters();
+                await loadBlogs();
             } catch (err) {
                 document.getElementById('loginErrorText').innerText = err.message || 'Invalid password. Please try again.';
                 errBox.style.display = 'block';
@@ -930,6 +1052,193 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             showNotice('Poster backup downloaded (' + posters.length + ' posters).');
+        }
+
+        // --- Blogs Manager ---
+        const BLOGS_API = '/api/blogs.php';
+        let blogs = [];
+        let editBlogModalInstance = null;
+        let deleteBlogModalInstance = null;
+        let pendingDeleteBlogId = null;
+
+        function previewBlogImage(event) {
+            const file = event.target.files && event.target.files[0];
+            const img = document.getElementById('blogImagePreview');
+            if (!file || !img) {
+                if (img) img.style.display = 'none';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                img.src = e.target.result;
+                img.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function loadBlogs() {
+            try {
+                const res = await fetch(BLOGS_API + '?all=1&t=' + Date.now(), { cache: 'no-store' });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    blogs = Array.isArray(data.blogs) ? data.blogs : [];
+                    renderBlogsAdmin();
+                }
+            } catch (err) {
+                console.error('Failed to load blogs', err);
+            }
+        }
+
+        function renderBlogsAdmin() {
+            const list = document.getElementById('adminBlogsList');
+            const count = document.getElementById('blogsCount');
+            if (!list || !count) return;
+            count.textContent = blogs.length;
+
+            if (blogs.length === 0) {
+                list.innerHTML = '<div class="col-12 text-center py-4 text-muted small">No blogs added yet. Use the form on the left to add your first blog post.</div>';
+                return;
+            }
+
+            list.innerHTML = blogs.map(function (b) {
+                const isPublished = String(b.status || 'published').toLowerCase() === 'published';
+                const badge = isPublished
+                    ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Live</span>'
+                    : '<span class="badge bg-secondary-subtle text-secondary border">Draft</span>';
+                return (
+                    '<div class="col-md-6 col-12">' +
+                    '  <div class="border rounded-3 overflow-hidden bg-white h-100 d-flex flex-column shadow-sm">' +
+                    '    <img src="' + escapeHtml(b.image || '/images/white%20town.jpg') + '" alt="' + escapeHtml(b.title) + '" style="width:100%; height:140px; object-fit:cover;">' +
+                    '    <div class="p-3 d-flex flex-column flex-grow-1">' +
+                    '      <div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
+                    '        <h6 class="fw-bold mb-0 small">' + escapeHtml(b.title) + '</h6>' + badge +
+                    '      </div>' +
+                    '      <p class="text-muted small mb-3 flex-grow-1" style="font-size:12.5px;">' + escapeHtml(b.description) + '</p>' +
+                    '      <div class="d-flex gap-2 mt-auto">' +
+                    '        <button type="button" class="btn btn-sm btn-outline-primary flex-grow-1" onclick="openEditBlogModal(\'' + escapeHtml(b.id) + '\')"><i class="fa fa-edit"></i> Edit</button>' +
+                    '        <button type="button" class="btn btn-sm btn-outline-danger" onclick="openDeleteBlogModal(\'' + escapeHtml(b.id) + '\')"><i class="fa fa-trash"></i></button>' +
+                    '      </div>' +
+                    '    </div>' +
+                    '  </div>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        async function saveBlog(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveBlogBtn');
+            const fileInput = document.getElementById('blogImageInput');
+            const title = document.getElementById('blogTitleInput').value.trim();
+            const desc = document.getElementById('blogDescInput').value.trim();
+            const status = document.getElementById('blogStatusInput').value;
+
+            if (!fileInput.files || !fileInput.files[0]) {
+                showNotice('Please select a blog image.', true);
+                return;
+            }
+
+            const fd = new FormData();
+            fd.append('image', fileInput.files[0]);
+            fd.append('title', title);
+            fd.append('description', desc);
+            fd.append('status', status);
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Publishing...';
+            try {
+                const res = await fetch(BLOGS_API + '?action=add', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to add blog.');
+                document.getElementById('blogAddForm').reset();
+                document.getElementById('blogImagePreview').style.display = 'none';
+                await loadBlogs();
+                showNotice('Blog published successfully.');
+            } catch (err) {
+                showNotice(err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-plus-circle"></i> Publish Blog';
+            }
+        }
+
+        function openEditBlogModal(id) {
+            const b = blogs.find(item => item.id === id);
+            if (!b) return;
+            document.getElementById('editBlogId').value = b.id;
+            document.getElementById('editBlogTitle').value = b.title || '';
+            document.getElementById('editBlogDesc').value = b.description || '';
+            document.getElementById('editBlogStatus').value = b.status || 'published';
+            document.getElementById('editBlogImage').value = '';
+            if (!editBlogModalInstance) {
+                editBlogModalInstance = new bootstrap.Modal(document.getElementById('editBlogModal'));
+            }
+            editBlogModalInstance.show();
+        }
+
+        async function submitEditBlog(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveEditBlogBtn');
+            const fd = new FormData();
+            fd.append('id', document.getElementById('editBlogId').value);
+            fd.append('title', document.getElementById('editBlogTitle').value.trim());
+            fd.append('description', document.getElementById('editBlogDesc').value.trim());
+            fd.append('status', document.getElementById('editBlogStatus').value);
+            const imgFile = document.getElementById('editBlogImage').files[0];
+            if (imgFile) fd.append('image', imgFile);
+
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            try {
+                const res = await fetch(BLOGS_API + '?action=edit', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to update blog.');
+                if (editBlogModalInstance) editBlogModalInstance.hide();
+                await loadBlogs();
+                showNotice('Blog updated successfully.');
+            } catch (err) {
+                showNotice(err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Changes';
+            }
+        }
+
+        function openDeleteBlogModal(id) {
+            pendingDeleteBlogId = id;
+            const b = blogs.find(item => item.id === id);
+            document.getElementById('deleteBlogConfirmText').textContent = b
+                ? 'Are you sure you want to delete "' + b.title + '"?'
+                : 'Are you sure you want to delete this blog post?';
+            if (!deleteBlogModalInstance) {
+                deleteBlogModalInstance = new bootstrap.Modal(document.getElementById('deleteBlogConfirmModal'));
+            }
+            deleteBlogModalInstance.show();
+        }
+
+        async function confirmDeleteBlog() {
+            if (!pendingDeleteBlogId) return;
+            const btn = document.getElementById('confirmDeleteBlogBtn');
+            btn.disabled = true;
+            btn.textContent = 'Deleting...';
+            try {
+                const res = await fetch(BLOGS_API + '?action=delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: pendingDeleteBlogId })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to delete blog.');
+                if (deleteBlogModalInstance) deleteBlogModalInstance.hide();
+                await loadBlogs();
+                showNotice('Blog deleted successfully.');
+            } catch (err) {
+                showNotice(err.message, true);
+            } finally {
+                pendingDeleteBlogId = null;
+                btn.disabled = false;
+                btn.textContent = 'Delete';
+            }
         }
 
         window.onload = checkAuth;

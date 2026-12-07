@@ -25,9 +25,17 @@ RewriteRule ^tariff(?:\.html|/|/index\.html)$ /tariff [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+updates(?:\.html|/|/index\.html)[\s?] [NC]
 RewriteRule ^updates(?:\.html|/|/index\.html)$ /updates [R=301,L]
 
+RewriteCond %{THE_REQUEST} \s/+blogs(?:\.html|/|/index\.html)[\s?] [NC]
+RewriteRule ^blogs(?:\.html|/|/index\.html)$ /blogs [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+blogs/one-way-drop-taxi-service-in-pondicherry(?:\.html|/|/index\.html)[\s?] [NC]
+RewriteRule ^blogs/one-way-drop-taxi-service-in-pondicherry(?:\.html|/|/index\.html)$ /blogs/one-way-drop-taxi-service-in-pondicherry [R=301,L]
+
 # --- Clean URL internal rewrites ---
 RewriteRule ^tariff$ tariff/index.html [L]
 RewriteRule ^updates$ updates/index.html [L]
+RewriteRule ^blogs$ blogs/index.html [L]
+RewriteRule ^blogs/one-way-drop-taxi-service-in-pondicherry$ blogs/one-way-drop-taxi-service-in-pondicherry/index.html [L]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
