@@ -28,8 +28,11 @@ RewriteRule ^updates(?:/|/index\.html)?$ /updates.html [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+blogs(?:/|/index\.html)?[\s?] [NC]
 RewriteRule ^blogs(?:/|/index\.html)?$ /blogs.html [R=301,L]
 
-RewriteCond %{THE_REQUEST} \s/+blogs/one-way-drop-taxi-service-in-pondicherry(?:\.html|/|/index\.html)?[\s?] [NC]
-RewriteRule ^blogs/one-way-drop-taxi-service-in-pondicherry(?:\.html|/|/index\.html)?$ /blogs/one-way-taxi-pondicherry.html [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+blog(?:\.html|/|/index\.html)?[\s?] [NC]
+RewriteRule ^blog(?:\.html|/|/index\.html)?$ /blogs.html [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+blogs/one-way-(?:taxi-pondicherry|drop-taxi-service-in-pondicherry)(?:\.html|/|/index\.html)?[\s?] [NC]
+RewriteRule ^blogs/one-way-(?:taxi-pondicherry|drop-taxi-service-in-pondicherry)(?:\.html|/|/index\.html)?$ /one-way-taxi-pondicherry.html [R=301,L]
 
 # Redirect any extensionless URL to its .html page when the .html file exists
 RewriteCond %{REQUEST_FILENAME} !-f

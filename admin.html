@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Updates &amp; Poster Manager | Deepa Travels</title>
+    <title>Admin Portal — Posters &amp; Blogs | Deepa Travels</title>
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="/images/logo-01.png" type="image/png">
@@ -19,11 +19,12 @@
         :root {
             --primary: #f4685c;
             --primary-dark: #dc3545;
+            --accent: #ff8a00;
             --dark: #1e293b;
         }
 
         body {
-            background-color: #f8fafc;
+            background-color: #f1f5f9;
             color: #334155;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             min-height: 100vh;
@@ -62,15 +63,65 @@
         .admin-nav {
             background: #ffffff;
             border-bottom: 1px solid #e2e8f0;
-            padding: 14px 0;
+            padding: 12px 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+
+        /* Section Switcher Tabs */
+        .admin-tabs-bar {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 6px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+
+        .admin-tab-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 9px 18px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.18s ease;
+            cursor: pointer;
+        }
+
+        .admin-tab-btn:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .admin-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(244, 104, 92, 0.25);
+        }
+
+        .admin-tab-btn .badge {
+            font-size: 11px;
+        }
+
+        .admin-tab-btn.active .badge {
+            background: rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
         }
 
         /* Upload Dropzone */
         .upload-dropzone {
             border: 2px dashed #cbd5e1;
             border-radius: 12px;
-            padding: 35px 20px;
+            padding: 30px 20px;
             text-align: center;
             background: #ffffff;
             cursor: pointer;
@@ -84,7 +135,7 @@
         }
 
         .upload-dropzone i {
-            font-size: 42px;
+            font-size: 40px;
             color: #94a3b8;
             margin-bottom: 10px;
         }
@@ -208,6 +259,271 @@
             background: #dc3545;
         }
 
+        /* SEO Character & Word Meter */
+        .seo-meter-wrap {
+            margin-top: 6px;
+        }
+
+        .seo-progress-track {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .seo-progress-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.2s ease, background-color 0.2s ease;
+            border-radius: 99px;
+        }
+
+        .seo-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .seo-badge-neutral {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .seo-badge-warn {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .seo-badge-good {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .seo-badge-over {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Rich Text Editor for Blog Content */
+        .rte-container {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .rte-container:focus-within {
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.14);
+        }
+
+        .rte-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 10px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .rte-btn {
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.15s ease;
+        }
+
+        .rte-btn:hover {
+            background: #eef2ff;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+
+        .rte-btn.active-mode {
+            background: #ff8a00;
+            border-color: #ea580c;
+            color: #ffffff;
+        }
+
+        .rte-sep {
+            width: 1px;
+            height: 20px;
+            background: #cbd5e1;
+            margin: 0 3px;
+        }
+
+        .rte-editor {
+            min-height: 220px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding: 14px 16px;
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: #1e293b;
+            outline: none;
+        }
+
+        .rte-editor-lg {
+            min-height: 360px;
+            max-height: 55vh;
+            font-size: 15px;
+        }
+
+        .rte-editor:empty::before {
+            content: attr(data-placeholder);
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .rte-editor p {
+            margin: 0 0 10px;
+        }
+
+        .rte-editor h2,
+        .rte-editor h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 14px 0 8px;
+        }
+
+        .rte-editor strong,
+        .rte-editor b {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .rte-editor ul,
+        .rte-editor ol {
+            margin: 0 0 10px 20px;
+            padding-left: 6px;
+        }
+
+        /* Tap-Line Bold Mode visual hint */
+        .rte-editor.dt-tap-bold-active {
+            background: #fffdf9;
+        }
+
+        .rte-editor.dt-tap-bold-active p,
+        .rte-editor.dt-tap-bold-active h2,
+        .rte-editor.dt-tap-bold-active h3,
+        .rte-editor.dt-tap-bold-active li,
+        .rte-editor.dt-tap-bold-active div {
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            padding-left: 8px;
+            margin-left: -8px;
+            border-radius: 4px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .rte-editor.dt-tap-bold-active p:hover,
+        .rte-editor.dt-tap-bold-active h2:hover,
+        .rte-editor.dt-tap-bold-active h3:hover,
+        .rte-editor.dt-tap-bold-active li:hover,
+        .rte-editor.dt-tap-bold-active div:hover {
+            background: #fff3e0;
+            border-left-color: #ff8a00;
+        }
+
+        /* Blog Admin Cards & Live Preview */
+        .blog-admin-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #ffffff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .blog-admin-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+            border-color: #cbd5e1;
+        }
+
+        .blog-preview-box {
+            border: 2px dashed #f59e0b;
+            background: #fffbeb;
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .blog-preview-card-surface {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .blog-preview-card-surface:hover {
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .article-preview-surface {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            max-height: 460px;
+            overflow-y: auto;
+        }
+
+        .article-preview-surface .ap-body {
+            padding: 20px 24px;
+        }
+
+        .article-preview-surface h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 14px;
+        }
+
+        .article-preview-surface h2,
+        .article-preview-surface h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 16px 0 8px;
+        }
+
+        .article-preview-surface p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #475569;
+            margin-bottom: 11px;
+        }
+
+        .article-preview-surface strong,
+        .article-preview-surface b {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
         /* Modal Icon Badge */
         .modal-icon-circle {
             width: 54px;
@@ -219,6 +535,15 @@
             font-size: 22px;
             margin-bottom: 12px;
         }
+
+        .floating-toast-wrap {
+            position: fixed;
+            top: 76px;
+            right: 20px;
+            z-index: 1090;
+            max-width: 420px;
+            width: calc(100% - 40px);
+        }
     </style>
 </head>
 
@@ -229,7 +554,7 @@
         <div class="login-box">
             <img src="/images/3D PNG.avif" alt="Deepa Travels" onerror="this.src='/images/logo-01.png'">
             <h4 class="fw-bold mb-1">Admin Portal</h4>
-            <p class="text-muted small mb-3">Sign in to manage website offers &amp; posters</p>
+            <p class="text-muted small mb-3">Sign in to manage website offers, posters &amp; blogs</p>
             <div id="loginSuccessNotice" class="alert alert-success py-2 px-3 small text-start mb-3"
                 style="display: none;">
                 <i class="fa fa-check-circle"></i> You have been signed out safely.
@@ -255,13 +580,16 @@
     <div id="adminApp" style="display: none;">
         <!-- Navbar -->
         <nav class="admin-nav">
-            <div class="container d-flex justify-content-between align-items-center">
+            <div class="container-xxl d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div class="d-flex align-items-center gap-3">
-                    <img src="/images/3D PNG.avif" alt="Deepa Travels" height="38"
+                    <img src="/images/3D PNG.avif" alt="Deepa Travels" height="36"
                         onerror="this.src='/images/logo-01.png'">
-                    <span class="fw-bold fs-5 text-dark">Updates &amp; Poster Manager</span>
+                    <div>
+                        <span class="fw-bold fs-6 text-dark d-block lh-1">Deepa Travels Admin</span>
+                        <small class="text-muted" style="font-size: 11.5px;">Posters, Offers &amp; SEO Blog Manager</small>
+                    </div>
                 </div>
-                <div class="d-flex gap-2">
+                <div class="d-flex flex-wrap gap-2">
                     <a href="/updates.html" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold">
                         <i class="fa fa-external-link"></i> View Live Updates
                     </a>
@@ -275,180 +603,292 @@
             </div>
         </nav>
 
+        <!-- Toast Alert -->
+        <div class="floating-toast-wrap">
+            <div id="statusAlert" class="alert alert-success alert-dismissible fade show shadow" role="alert"
+                style="display: none;">
+                <span id="statusMessage">Done</span>
+                <button type="button" class="btn-close" onclick="this.parentElement.style.display='none'"></button>
+            </div>
+        </div>
+
         <!-- Main Content -->
         <main class="py-4">
-            <div class="container">
+            <div class="container-xxl">
 
-                <div id="statusAlert" class="alert alert-success alert-dismissible fade show" role="alert"
-                    style="display: none;">
-                    <span id="statusMessage">Done</span>
-                    <button type="button" class="btn-close" onclick="this.parentElement.style.display='none'"></button>
+                <!-- Top Workspace Switcher -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div class="admin-tabs-bar" role="tablist">
+                        <button type="button" id="tabBtnPosters" class="admin-tab-btn active" onclick="switchAdminTab('posters')">
+                            <i class="fa fa-picture-o"></i> Updates &amp; Posters
+                            <span class="badge bg-light text-dark border" id="posterTabCount">0</span>
+                        </button>
+                        <button type="button" id="tabBtnBlogs" class="admin-tab-btn" onclick="switchAdminTab('blogs')">
+                            <i class="fa fa-newspaper-o"></i> Travel Blogs Manager
+                            <span class="badge bg-light text-dark border" id="blogsTabCount">0</span>
+                        </button>
+                    </div>
+                    <div class="text-muted small d-none d-md-block" id="tabHintText">
+                        Manage promotional posters and festival offers shown on Updates page.
+                    </div>
                 </div>
 
-                <div class="row g-4">
-                    <!-- Left: Upload Section (Single / Bulk) -->
-                    <div class="col-lg-5 col-12">
-                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h5 class="fw-bold mb-0"><i class="fa fa-cloud-upload text-danger"></i> Add New Posters
-                                </h5>
-                                <span class="badge bg-light text-dark border">Bulk Support</span>
+                <!-- TAB 1: Updates & Posters Section -->
+                <div id="postersSection">
+                    <div class="row g-4">
+                        <!-- Left: Upload Section (Single / Bulk) -->
+                        <div class="col-lg-5 col-12">
+                            <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="fw-bold mb-0"><i class="fa fa-cloud-upload text-danger"></i> Add New Posters</h5>
+                                    <span class="badge bg-light text-dark border">Bulk Support</span>
+                                </div>
+                                <p class="text-muted small mb-3">Select one or more poster images to publish directly to your live website.</p>
+
+                                <form id="uploadForm" onsubmit="savePosters(event)">
+                                    <div class="upload-dropzone mb-3" id="dropZone"
+                                        onclick="document.getElementById('imageFileInput').click()">
+                                        <i class="fa fa-images d-block"></i>
+                                        <span class="fw-semibold text-dark">Click or Drag Image(s) Here</span>
+                                        <span class="d-block small text-muted mt-1">Supports single or multiple images (JPG, PNG, WebP)</span>
+
+                                        <div id="selectedCountBadge" class="mt-2" style="display:none;">
+                                            <span class="badge bg-danger" id="countText">0 Images Selected</span>
+                                        </div>
+                                        <div id="previewThumbsGrid" class="preview-thumbs-grid" style="display: none;"></div>
+                                    </div>
+
+                                    <input type="file" id="imageFileInput" accept="image/*" multiple class="d-none"
+                                        onchange="previewSelectedFiles(event)">
+
+                                    <div class="mb-2">
+                                        <label class="form-label small fw-semibold mb-1" for="posterTitleInput">Poster Title
+                                            <span class="text-muted fw-normal">(Optional)</span></label>
+                                        <input type="text" id="posterTitleInput" class="form-control form-control-sm"
+                                            placeholder="e.g. Special Travel Offer">
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label class="form-label small fw-semibold mb-1" for="posterCategoryInput">Category</label>
+                                        <select id="posterCategoryInput" class="form-select form-select-sm">
+                                            <option value="Offers">Offers</option>
+                                            <option value="Tour Packages">Tour Packages</option>
+                                            <option value="Outstation Trips">Outstation Trips</option>
+                                            <option value="Airport Transfers">Airport Transfers</option>
+                                            <option value="Taxi Services">Taxi Services</option>
+                                            <option value="Announcements">Announcements</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-semibold mb-1" for="posterDescInput">Description
+                                            <span class="text-muted fw-normal">(Optional)</span></label>
+                                        <textarea id="posterDescInput" class="form-control form-control-sm" rows="2"
+                                            placeholder="Short description for this poster..."></textarea>
+                                    </div>
+
+                                    <button type="submit" id="submitBtn" class="btn text-white w-100 py-2 fw-semibold"
+                                        style="background-color: var(--primary);">
+                                        <i class="fa fa-plus-circle"></i> Publish Posters
+                                    </button>
+                                </form>
                             </div>
-                            <p class="text-muted small mb-3">Select one or more poster images to publish directly to
-                                your live website.</p>
+                        </div>
 
-                            <form id="uploadForm" onsubmit="savePosters(event)">
-                                <div class="upload-dropzone mb-3" id="dropZone"
-                                    onclick="document.getElementById('imageFileInput').click()">
-                                    <i class="fa fa-images d-block"></i>
-                                    <span class="fw-semibold text-dark">Click or Drag Image(s) Here</span>
-                                    <span class="d-block small text-muted mt-1">Supports single or multiple images (JPG,
-                                        PNG, WebP)</span>
-
-                                    <!-- Selected count & thumbs -->
-                                    <div id="selectedCountBadge" class="mt-2" style="display:none;">
-                                        <span class="badge bg-danger" id="countText">0 Images Selected</span>
+                        <!-- Right: Current Posters in Grid Preview -->
+                        <div class="col-lg-7 col-12">
+                            <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                    <h5 class="fw-bold mb-0">Published Posters (<span id="posterCount">0</span>)</h5>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold"
+                                            onclick="loadPosters()" title="Refresh poster list">
+                                            <i class="fa fa-refresh"></i> Refresh
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-success fw-semibold"
+                                            onclick="exportUpdatesBackup()" title="Download poster list backup">
+                                            <i class="fa fa-download"></i> Download Backup
+                                        </button>
                                     </div>
-                                    <div id="previewThumbsGrid" class="preview-thumbs-grid" style="display: none;">
+                                </div>
+
+                                <div class="row g-3" id="postersList">
+                                    <div class="col-12 text-center py-4 text-muted">
+                                        Loading posters...
                                     </div>
                                 </div>
-
-                                <input type="file" id="imageFileInput" accept="image/*" multiple class="d-none"
-                                    onchange="previewSelectedFiles(event)">
-
-                                <div class="mb-2">
-                                    <label class="form-label small fw-semibold mb-1" for="posterTitleInput">Poster Title
-                                        <span class="text-muted fw-normal">(Optional)</span></label>
-                                    <input type="text" id="posterTitleInput" class="form-control form-control-sm"
-                                        placeholder="e.g. Special Travel Offer">
-                                </div>
-
-                                <div class="mb-2">
-                                    <label class="form-label small fw-semibold mb-1"
-                                        for="posterCategoryInput">Category</label>
-                                    <select id="posterCategoryInput" class="form-select form-select-sm">
-                                        <option value="Offers">Offers</option>
-                                        <option value="Tour Packages">Tour Packages</option>
-                                        <option value="Outstation Trips">Outstation Trips</option>
-                                        <option value="Airport Transfers">Airport Transfers</option>
-                                        <option value="Taxi Services">Taxi Services</option>
-                                        <option value="Announcements">Announcements</option>
-                                    </select>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label small fw-semibold mb-1" for="posterDescInput">Description
-                                        <span class="text-muted fw-normal">(Optional)</span></label>
-                                    <textarea id="posterDescInput" class="form-control form-control-sm" rows="2"
-                                        placeholder="Short description for this poster..."></textarea>
-                                </div>
-
-                                <button type="submit" id="submitBtn" class="btn text-white w-100 py-2 fw-semibold"
-                                    style="background-color: var(--primary);">
-                                    <i class="fa fa-plus-circle"></i> Publish Posters
-                                </button>
-                            </form>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Right: Current Posters in Grid Preview -->
-                    <div class="col-lg-7 col-12">
-                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
-                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                                <h5 class="fw-bold mb-0">Published Posters (<span id="posterCount">0</span>)</h5>
-                                <div class="d-flex gap-2">
-                                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold"
-                                        onclick="loadPosters()" title="Refresh poster list">
+                <!-- TAB 2: Travel Blogs Manager Section -->
+                <div id="blogsSection" style="display: none;">
+                    <div class="row g-4 align-items-start">
+                        <!-- Left: Add New Blog Form -->
+                        <div class="col-xl-5 col-lg-6 col-12">
+                            <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <h5 class="fw-bold mb-0"><i class="fa fa-newspaper-o text-danger"></i> Add New Blog</h5>
+                                    <span class="badge bg-light text-dark border">SEO Blog Post</span>
+                                </div>
+                                <p class="text-muted small mb-3">Create a travel blog post with image, SEO title &amp; description, and formatted blog content.</p>
+
+                                <form id="blogAddForm" onsubmit="requestPublishBlog(event)" novalidate>
+                                    <!-- 1. Blog Image -->
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-semibold mb-1" for="blogImageInput">Blog Image <span class="text-danger">*</span></label>
+                                        <input type="file" id="blogImageInput" class="form-control form-control-sm" accept="image/*" onchange="previewBlogImage(event)">
+                                        <img id="blogImagePreview" src="" alt="Preview" style="display:none; width:100%; max-height:170px; object-fit:cover; border-radius:8px; margin-top:8px; border:1px solid #e2e8f0;">
+                                    </div>
+
+                                    <!-- 2. Blog Title + Optimal SEO Counter -->
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <label class="form-label small fw-semibold mb-0" for="blogTitleInput">Blog Title <span class="text-danger">*</span></label>
+                                            <span id="blogTitleSeoBadge" class="seo-badge seo-badge-neutral">0 chars · 0 words</span>
+                                        </div>
+                                        <input type="text" id="blogTitleInput" class="form-control form-control-sm" placeholder="Enter blog title (optimal 50–60 characters, 6–10 words)" oninput="handleBlogFormFieldChange()">
+                                        <div class="seo-meter-wrap">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-muted" style="font-size:11.5px;">Optimal SEO Title: <strong>6–10 words</strong> · <strong>50–60 chars</strong></small>
+                                                <small id="blogTitleSeoHint" class="text-muted fw-semibold" style="font-size:11px;">Ready</small>
+                                            </div>
+                                            <div class="seo-progress-track">
+                                                <div id="blogTitleSeoBar" class="seo-progress-fill bg-secondary"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3. Blog Description (Right below Blog Title!) -->
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <label class="form-label small fw-semibold mb-0" for="blogDescInput">Blog Description <span class="text-danger">*</span></label>
+                                            <span id="blogDescSeoBadge" class="seo-badge seo-badge-neutral">0 / 160 chars · 0 words</span>
+                                        </div>
+                                        <textarea id="blogDescInput" class="form-control form-control-sm" rows="3" placeholder="Short summary shown on Blogs card &amp; SEO meta (optimal 150–160 characters, 20–25 words)..." oninput="handleBlogFormFieldChange()"></textarea>
+                                        <div class="seo-meter-wrap">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-muted" style="font-size:11.5px;">Optimal Meta Description: <strong>20–25 words</strong> · <strong>150–160 chars</strong></small>
+                                                <small id="blogDescSeoHint" class="text-muted fw-semibold" style="font-size:11px;">Ready</small>
+                                            </div>
+                                            <div class="seo-progress-track">
+                                                <div id="blogDescSeoBar" class="seo-progress-fill bg-secondary"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 4. URL Slug -->
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <label class="form-label small fw-semibold mb-0" for="blogSlugInput">URL Slug <span class="text-danger">*</span></label>
+                                            <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold" style="font-size:11.5px;" onclick="autoFillSlugFromTitle('blogTitleInput', 'blogSlugInput', 'blogSlugCounter', 'blogSlugError')">
+                                                <i class="fa fa-magic"></i> Auto from title
+                                            </button>
+                                        </div>
+                                        <div class="input-group input-group-sm">
+                                            <span class="input-group-text">/</span>
+                                            <input type="text" id="blogSlugInput" class="form-control" placeholder="one-way-taxi-pondicherry" maxlength="30" autocomplete="off" oninput="handleBlogSlugInput('blogSlugInput', 'blogSlugCounter', 'blogSlugError')">
+                                            <span class="input-group-text fw-semibold">.html</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mt-1">
+                                            <small class="text-muted" style="font-size:11.5px;">Lowercase only (a-z, 0-9, -). Max 35 chars incl. <code>.html</code>.</small>
+                                            <small id="blogSlugCounter" class="fw-semibold text-muted" style="font-size:11.5px;">5 / 35</small>
+                                        </div>
+                                        <div id="blogSlugError" class="text-danger small mt-1" style="display:none; font-size:12px;"></div>
+                                    </div>
+
+                                    <!-- 5. Image Alt Text -->
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-semibold mb-1" for="blogAltInput">Image Alt Text <span class="text-muted fw-normal">(Optional)</span></label>
+                                        <input type="text" id="blogAltInput" class="form-control form-control-sm" placeholder="e.g., One Way Drop Taxi Service in Pondicherry" oninput="updateBlogLivePreview()">
+                                    </div>
+
+                                    <!-- 6. Blog Content (Rich Text Editor with Bold & Bold Line) -->
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <label class="form-label small fw-semibold mb-0">Blog Content <span class="text-danger">*</span></label>
+                                            <small id="blogContentWordBadge" class="text-muted fw-semibold" style="font-size:11.5px;">0 words</small>
+                                        </div>
+                                        <div class="rte-container">
+                                            <div class="rte-toolbar" role="toolbar" aria-label="Blog content formatting">
+                                                <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteCommand('blogContentEditor', 'bold')" title="Bold selected text (Ctrl+B)"><i class="fa fa-bold"></i></button>
+                                                <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="toggleBoldCurrentLine('blogContentEditor')" title="Bold/Unbold entire current line"><strong>B</strong> Line</button>
+                                                <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteCommand('blogContentEditor', 'italic')" title="Italic"><i class="fa fa-italic"></i></button>
+                                                <span class="rte-sep"></span>
+                                                <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteFormatBlock('blogContentEditor', 'h2')" title="Subheading">H2</button>
+                                                <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteFormatBlock('blogContentEditor', 'p')" title="Normal paragraph">P</button>
+                                                <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteCommand('blogContentEditor', 'insertUnorderedList')" title="Bullet list"><i class="fa fa-list-ul"></i></button>
+                                                <span class="rte-sep"></span>
+                                                <button type="button" id="addTapBoldToggleBtn" class="rte-btn ms-auto" onmousedown="event.preventDefault()" onclick="toggleTapBoldMode('blogContentEditor', 'addTapBoldToggleBtn')" title="Click any line to toggle Bold">
+                                                    <i class="fa fa-hand-pointer-o"></i> Tap-Line Bold: OFF
+                                                </button>
+                                            </div>
+                                            <div id="blogContentEditor" class="rte-editor" contenteditable="true"
+                                                data-placeholder="Write your full travel blog article here... Select text and click B, or click 'B Line' to bold any entire line."></div>
+                                        </div>
+                                        <small class="text-muted d-block mt-1" style="font-size:11.5px;">Tip: Click any card on the right preview to open a large popup editor where you can bold any line.</small>
+                                    </div>
+
+                                    <!-- 7. Visibility -->
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-semibold mb-1" for="blogStatusInput">Visibility</label>
+                                        <select id="blogStatusInput" class="form-select form-select-sm" onchange="updateBlogLivePreview()">
+                                            <option value="published">Live (Visible on website)</option>
+                                            <option value="draft">Hidden (Draft)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" id="saveBlogBtn" class="btn flex-grow-1 text-white fw-bold py-2" style="background-color: var(--primary); border-radius: 8px;">
+                                            <i class="fa fa-plus-circle"></i> Publish Blog
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary fw-semibold px-3" onclick="resetBlogDraftForm()" title="Clear form">
+                                            Reset
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right: Editable Live Preview + Manage Blogs -->
+                        <div class="col-xl-7 col-lg-6 col-12">
+                            <!-- Live Draft Preview Panel -->
+                            <div class="card border-0 shadow-sm p-4 rounded-3 bg-white mb-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                    <div>
+                                        <h5 class="fw-bold mb-0"><i class="fa fa-eye text-warning"></i> Live Preview</h5>
+                                        <small class="text-muted">Click the preview below to edit &amp; bold lines in a popup</small>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <button type="button" id="previewModeCardBtn" class="btn btn-warning text-dark fw-semibold" onclick="setDraftPreviewMode('card')">Card View</button>
+                                            <button type="button" id="previewModeArticleBtn" class="btn btn-outline-secondary fw-semibold" onclick="setDraftPreviewMode('article')">Full Page</button>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-primary fw-semibold" onclick="openDraftPopupEditor()">
+                                            <i class="fa fa-pencil-square-o"></i> Edit in Popup
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div id="liveDraftPreviewContainer"></div>
+                            </div>
+
+                            <!-- Saved Blogs List -->
+                            <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
+                                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                    <div>
+                                        <h5 class="fw-bold mb-0"><i class="fa fa-list text-danger"></i> Manage Blogs (<span id="blogsCount">0</span>)</h5>
+                                        <small class="text-muted">Click any blog card to preview &amp; format bold lines in popup</small>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" onclick="loadBlogs()" title="Refresh blogs list">
                                         <i class="fa fa-refresh"></i> Refresh
                                     </button>
-                                    <button type="button" class="btn btn-sm btn-outline-success fw-semibold"
-                                        onclick="exportUpdatesBackup()" title="Download poster list backup">
-                                        <i class="fa fa-download"></i> Download Backup
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="row g-3" id="postersList">
-                                <div class="col-12 text-center py-4 text-muted">
-                                    Loading posters...
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Blogs Manager Section -->
-                <div class="row g-4 mt-4">
-                    <div class="col-lg-5 col-12">
-                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h5 class="fw-bold mb-0"><i class="fa fa-newspaper-o text-danger"></i> Add New Blog</h5>
-                                <span class="badge bg-light text-dark border">Blogs</span>
-                            </div>
-                            <p class="text-muted small mb-3">Add a travel blog post with an image, title, and description.</p>
-
-                            <form id="blogAddForm" onsubmit="saveBlog(event)">
-                                <div class="mb-3">
-                                    <label class="form-label small fw-semibold" for="blogImageInput">Blog Image <span class="text-danger">*</span></label>
-                                    <input type="file" id="blogImageInput" class="form-control form-control-sm" accept="image/*" required onchange="previewBlogImage(event)">
-                                    <img id="blogImagePreview" src="" alt="Preview" style="display:none; width:100%; max-height:160px; object-fit:cover; border-radius:8px; margin-top:8px; border:1px solid #e2e8f0;">
                                 </div>
 
-                                <div class="mb-3">
-                                    <label class="form-label small fw-semibold" for="blogTitleInput">Blog Title <span class="text-danger">*</span></label>
-                                    <input type="text" id="blogTitleInput" class="form-control form-control-sm" placeholder="Enter blog title" required>
+                                <div id="adminBlogsList" class="row g-3">
+                                    <div class="col-12 text-center py-4 text-muted small">Loading blogs...</div>
                                 </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label small fw-semibold" for="blogSlugInput">URL Slug <span class="text-danger">*</span></label>
-                                    <div class="input-group input-group-sm">
-                                        <span class="input-group-text">/blogs/</span>
-                                        <input type="text" id="blogSlugInput" class="form-control" placeholder="one-way-taxi-pondicherry" maxlength="30" autocomplete="off" required oninput="handleBlogSlugInput('blogSlugInput', 'blogSlugCounter', 'blogSlugError')">
-                                        <span class="input-group-text fw-semibold">.html</span>
-                                    </div>
-                                    <div class="d-flex justify-content-between align-items-center mt-1">
-                                        <small class="text-muted" style="font-size:11.5px;">Lowercase only (a-z, 0-9, -). Max 35 chars incl. <code>.html</code>.</small>
-                                        <small id="blogSlugCounter" class="fw-semibold text-muted" style="font-size:11.5px;">5 / 35</small>
-                                    </div>
-                                    <div id="blogSlugError" class="text-danger small mt-1" style="display:none; font-size:12px;"></div>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label small fw-semibold" for="blogAltInput">Image Alt Text <span class="text-muted fw-normal">(Optional)</span></label>
-                                    <input type="text" id="blogAltInput" class="form-control form-control-sm" placeholder="e.g., One Way Drop Taxi Service in Pondicherry">
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label small fw-semibold" for="blogDescInput">Description <span class="text-danger">*</span></label>
-                                    <textarea id="blogDescInput" class="form-control form-control-sm" rows="3" placeholder="Enter blog description" required></textarea>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label small fw-semibold" for="blogStatusInput">Visibility</label>
-                                    <select id="blogStatusInput" class="form-select form-select-sm">
-                                        <option value="published">Live (Visible)</option>
-                                        <option value="draft">Hidden (Draft)</option>
-                                    </select>
-                                </div>
-
-                                <button type="submit" id="saveBlogBtn" class="btn w-100 text-white fw-bold py-2" style="background-color: var(--primary); border-radius: 8px;">
-                                    <i class="fa fa-plus-circle"></i> Publish Blog
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-7 col-12">
-                        <div class="card border-0 shadow-sm p-4 rounded-3 bg-white">
-                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                                <h5 class="fw-bold mb-0"><i class="fa fa-list text-danger"></i> Manage Blogs (<span id="blogsCount">0</span>)</h5>
-                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadBlogs()" title="Refresh blogs list">
-                                    <i class="fa fa-refresh"></i> Refresh
-                                </button>
-                            </div>
-
-                            <div id="adminBlogsList" class="row g-3">
-                                <div class="col-12 text-center py-4 text-muted small">Loading blogs...</div>
                             </div>
                         </div>
                     </div>
@@ -458,59 +898,196 @@
         </main>
     </div>
 
-    <!-- Edit Blog Modal -->
+    <!-- Edit / Preview Blog Popup Modal (Works for both Saved Blogs and Draft Preview) -->
     <div class="modal fade" id="editBlogModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow">
-                <form onsubmit="submitEditBlog(event)">
-                    <div class="modal-header">
-                        <h5 class="modal-title fw-bold">Edit Blog Post</h5>
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <form class="modal-content border-0 shadow-lg" onsubmit="submitBlogPopupModal(event)" novalidate>
+                    <div class="modal-header bg-light">
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0" id="blogModalTitleHeading">Edit &amp; Format Blog Post</h5>
+                            <small class="text-muted" id="blogModalSubHeading">Click any line and press Bold / B Line, or switch to Full Page Preview</small>
+                        </div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="modal-body">
+                    <div class="modal-body p-4">
                         <input type="hidden" id="editBlogId">
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold" for="editBlogTitle">Title <span class="text-danger">*</span></label>
-                            <input type="text" id="editBlogTitle" class="form-control form-control-sm" required>
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold" for="editBlogSlug">URL Slug <span class="text-danger">*</span></label>
-                            <div class="input-group input-group-sm">
-                                <span class="input-group-text">/blogs/</span>
-                                <input type="text" id="editBlogSlug" class="form-control" maxlength="30" autocomplete="off" required oninput="handleBlogSlugInput('editBlogSlug', 'editBlogSlugCounter', 'editBlogSlugError')">
-                                <span class="input-group-text fw-semibold">.html</span>
+                        <input type="hidden" id="editBlogModalMode" value="edit">
+
+                        <div class="row g-4">
+                            <!-- Left Metadata Column -->
+                            <div class="col-lg-5">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold mb-1">Blog Image</label>
+                                    <img id="editBlogImagePreview" src="/images/blogs/one-way-drop-taxi-pondicherry.jpg" alt="Blog preview"
+                                        style="width:100%; height:155px; object-fit:cover; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:8px;">
+                                    <input type="file" id="editBlogImage" class="form-control form-control-sm" accept="image/*" onchange="previewEditModalImage(event)">
+                                    <small class="text-muted" id="editBlogImageNote" style="font-size:11px;">Optional: select a new image to replace the current one.</small>
+                                </div>
+
+                                <!-- Blog Title + SEO Meter -->
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label class="form-label small fw-semibold mb-0" for="editBlogTitle">Blog Title <span class="text-danger">*</span></label>
+                                        <span id="editBlogTitleSeoBadge" class="seo-badge seo-badge-neutral">0 chars · 0 words</span>
+                                    </div>
+                                    <input type="text" id="editBlogTitle" class="form-control form-control-sm" required oninput="updateEditModalSeoAndPreview()">
+                                    <div class="seo-meter-wrap">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted" style="font-size:11px;">Optimal: <strong>6–10 words</strong> · <strong>50–60 chars</strong></small>
+                                            <small id="editBlogTitleSeoHint" class="text-muted fw-semibold" style="font-size:11px;"></small>
+                                        </div>
+                                        <div class="seo-progress-track">
+                                            <div id="editBlogTitleSeoBar" class="seo-progress-fill bg-secondary"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Blog Description + SEO Meter -->
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label class="form-label small fw-semibold mb-0" for="editBlogDesc">Blog Description <span class="text-danger">*</span></label>
+                                        <span id="editBlogDescSeoBadge" class="seo-badge seo-badge-neutral">0 / 160 chars · 0 words</span>
+                                    </div>
+                                    <textarea id="editBlogDesc" class="form-control form-control-sm" rows="3" required oninput="updateEditModalSeoAndPreview()"></textarea>
+                                    <div class="seo-meter-wrap">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted" style="font-size:11px;">Optimal: <strong>20–25 words</strong> · <strong>150–160 chars</strong></small>
+                                            <small id="editBlogDescSeoHint" class="text-muted fw-semibold" style="font-size:11px;"></small>
+                                        </div>
+                                        <div class="seo-progress-track">
+                                            <div id="editBlogDescSeoBar" class="seo-progress-fill bg-secondary"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- URL Slug -->
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label class="form-label small fw-semibold mb-0" for="editBlogSlug">URL Slug <span class="text-danger">*</span></label>
+                                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold" style="font-size:11.5px;" onclick="autoFillSlugFromTitle('editBlogTitle', 'editBlogSlug', 'editBlogSlugCounter', 'editBlogSlugError')">
+                                            <i class="fa fa-magic"></i> Auto from title
+                                        </button>
+                                    </div>
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text">/</span>
+                                        <input type="text" id="editBlogSlug" class="form-control" maxlength="30" autocomplete="off" required oninput="handleBlogSlugInput('editBlogSlug', 'editBlogSlugCounter', 'editBlogSlugError')">
+                                        <span class="input-group-text fw-semibold">.html</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mt-1">
+                                        <small class="text-muted" style="font-size:11px;">Lowercase (a-z, 0-9, -). Max 35 incl. <code>.html</code>.</small>
+                                        <small id="editBlogSlugCounter" class="fw-semibold text-muted" style="font-size:11px;">5 / 35</small>
+                                    </div>
+                                    <div id="editBlogSlugError" class="text-danger small mt-1" style="display:none; font-size:12px;"></div>
+                                </div>
+
+                                <div class="row g-2">
+                                    <div class="col-7">
+                                        <label class="form-label small fw-semibold mb-1" for="editBlogAlt">Image Alt Text</label>
+                                        <input type="text" id="editBlogAlt" class="form-control form-control-sm" placeholder="Image alt text">
+                                    </div>
+                                    <div class="col-5">
+                                        <label class="form-label small fw-semibold mb-1" for="editBlogStatus">Visibility</label>
+                                        <select id="editBlogStatus" class="form-select form-select-sm" onchange="updateEditModalPreviewPanel()">
+                                            <option value="published">Live (Visible)</option>
+                                            <option value="draft">Hidden (Draft)</option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="d-flex justify-content-between align-items-center mt-1">
-                                <small class="text-muted" style="font-size:11.5px;">Lowercase only (a-z, 0-9, -). Max 35 chars incl. <code>.html</code>.</small>
-                                <small id="editBlogSlugCounter" class="fw-semibold text-muted" style="font-size:11.5px;">5 / 35</small>
+
+                            <!-- Right Blog Content Editor & Full Preview Column -->
+                            <div class="col-lg-7">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <div>
+                                        <label class="form-label small fw-semibold mb-0">Blog Content <span class="text-danger">*</span></label>
+                                        <span class="text-muted small ms-2" id="editBlogContentWordBadge">0 words</span>
+                                    </div>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <button type="button" id="modalTabEditorBtn" class="btn btn-dark fw-semibold" onclick="setModalContentView('editor')">
+                                            <i class="fa fa-edit"></i> Edit &amp; Bold Lines
+                                        </button>
+                                        <button type="button" id="modalTabPreviewBtn" class="btn btn-outline-secondary fw-semibold" onclick="setModalContentView('preview')">
+                                            <i class="fa fa-eye"></i> Full Page Preview
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Rich Text Editor View -->
+                                <div id="modalEditorPane">
+                                    <div class="rte-container">
+                                        <div class="rte-toolbar" role="toolbar" aria-label="Popup blog content formatting">
+                                            <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteCommand('editBlogContentEditor', 'bold')" title="Bold selected text (Ctrl+B)">
+                                                <i class="fa fa-bold"></i> Bold
+                                            </button>
+                                            <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="toggleBoldCurrentLine('editBlogContentEditor')" title="Bold or unbold the entire current line">
+                                                <strong>B</strong> Bold Line
+                                            </button>
+                                            <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteCommand('editBlogContentEditor', 'italic')" title="Italic">
+                                                <i class="fa fa-italic"></i>
+                                            </button>
+                                            <span class="rte-sep"></span>
+                                            <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteFormatBlock('editBlogContentEditor', 'h2')" title="Heading">H2</button>
+                                            <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteFormatBlock('editBlogContentEditor', 'p')" title="Normal Paragraph">P</button>
+                                            <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteCommand('editBlogContentEditor', 'insertUnorderedList')" title="Bullet list"><i class="fa fa-list-ul"></i></button>
+                                            <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteCommand('editBlogContentEditor', 'insertOrderedList')" title="Numbered list"><i class="fa fa-list-ol"></i></button>
+                                            <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="rteCommand('editBlogContentEditor', 'removeFormat')" title="Clear formatting"><i class="fa fa-eraser"></i></button>
+                                            <span class="rte-sep"></span>
+                                            <button type="button" id="editTapBoldToggleBtn" class="rte-btn ms-auto" onmousedown="event.preventDefault()" onclick="toggleTapBoldMode('editBlogContentEditor', 'editTapBoldToggleBtn')" title="When ON, clicking any line toggles it Bold">
+                                                <i class="fa fa-hand-pointer-o"></i> Tap-Line Bold: OFF
+                                            </button>
+                                        </div>
+                                        <div id="editBlogContentEditor" class="rte-editor rte-editor-lg" contenteditable="true"
+                                            data-placeholder="Write or format your blog content here... Highlight any words and click Bold, or enable 'Tap-Line Bold' and click any line to make it bold!"></div>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                        <small class="text-muted" style="font-size:11.5px;">
+                                            <i class="fa fa-lightbulb-o text-warning"></i> Turn on <strong>Tap-Line Bold</strong> to bold/unbold any line in one click, or highlight text and press <strong>Bold</strong>.
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- Full Page Preview View -->
+                                <div id="modalPreviewPane" style="display: none;">
+                                    <div id="modalFullPagePreview" class="article-preview-surface"></div>
+                                </div>
                             </div>
-                            <div id="editBlogSlugError" class="text-danger small mt-1" style="display:none; font-size:12px;"></div>
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold" for="editBlogAlt">Image Alt Text</label>
-                            <input type="text" id="editBlogAlt" class="form-control form-control-sm" placeholder="Image alt text">
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold" for="editBlogDesc">Description <span class="text-danger">*</span></label>
-                            <textarea id="editBlogDesc" class="form-control form-control-sm" rows="3" required></textarea>
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-semibold" for="editBlogStatus">Visibility</label>
-                            <select id="editBlogStatus" class="form-select form-select-sm">
-                                <option value="published">Live (Visible)</option>
-                                <option value="draft">Hidden (Draft)</option>
-                            </select>
-                        </div>
-                        <div class="mb-1">
-                            <label class="form-label small fw-semibold" for="editBlogImage">Replace Image (Optional)</label>
-                            <input type="file" id="editBlogImage" class="form-control form-control-sm" accept="image/*">
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" id="saveEditBlogBtn" class="btn btn-sm text-white fw-semibold" style="background-color: var(--primary);">Save Changes</button>
+                    <div class="modal-footer bg-light d-flex justify-content-between">
+                        <div>
+                            <a id="modalViewLiveLink" href="#" target="_blank" class="btn btn-sm btn-outline-secondary fw-semibold" style="display:none;">
+                                <i class="fa fa-external-link"></i> Open Live Page
+                            </a>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" id="draftModalApplyBtn" class="btn btn-sm btn-outline-primary fw-semibold" style="display:none;" onclick="applyDraftModalToForm(false)">
+                                <i class="fa fa-check"></i> Apply to Draft Form
+                            </button>
+                            <button type="submit" id="saveEditBlogBtn" class="btn btn-sm text-white fw-semibold px-3" style="background-color: var(--primary);">
+                                <i class="fa fa-save"></i> Save Changes
+                            </button>
+                        </div>
                     </div>
-                </form>
+            </form>
+        </div>
+    </div>
+
+    <!-- Publish Blog Confirmation Popup Modal -->
+    <div class="modal fade" id="publishBlogConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow text-center p-3">
+                <div class="modal-body pb-2">
+                    <div class="modal-icon-circle bg-warning-subtle text-warning mx-auto">
+                        <i class="fa fa-paper-plane"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Publish Blog?</h5>
+                    <p class="text-muted small mb-0" id="publishBlogConfirmText">Are you sure you want to publish this blog post?</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center gap-2 pt-2">
+                    <button type="button" class="btn btn-sm btn-light border px-3 fw-semibold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmPublishBlogBtn" class="btn btn-sm text-white px-3 fw-semibold" style="background-color: var(--primary);" onclick="executePublishBlog()">Yes, Publish</button>
+                </div>
             </div>
         </div>
     </div>
@@ -642,12 +1219,30 @@
 
     <script>
         const API_URL = '/api/updates.php';
+        const BLOGS_API = '/api/blogs.php';
+        const MAX_BLOG_TOTAL_CHARS = 35; // slug + ".html" (5 chars) <= 35 => max 30 slug chars
+        const MAX_BLOG_SLUG_CHARS = 30;
+
         let posters = [];
         let selectedUploadFiles = [];
         let editModalInstance = null;
         let logoutModalInstance = null;
         let deleteModalInstance = null;
         let pendingDeleteId = null;
+
+        let blogs = [];
+        let editBlogModalInstance = null;
+        let deleteBlogModalInstance = null;
+        let publishBlogModalInstance = null;
+        let pendingDeleteBlogId = null;
+        let draftBlogPreviewImg = '';
+        let editModalPreviewImgOverride = '';
+        let draftPreviewMode = 'card';
+        let currentAdminTab = 'posters';
+        const tapBoldStates = {
+            blogContentEditor: false,
+            editBlogContentEditor: false
+        };
 
         function escapeHtml(str) {
             return String(str || '')
@@ -658,20 +1253,102 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function showNotice(msg, isError = false) {
-            const alertEl = document.getElementById('statusAlert');
-            alertEl.className = 'alert alert-dismissible fade show ' + (isError ? 'alert-danger' : 'alert-success');
-            document.getElementById('statusMessage').innerText = msg;
-            alertEl.style.display = 'block';
-            setTimeout(() => { alertEl.style.display = 'none'; }, 5000);
+        function countWords(str) {
+            const clean = String(str || '').trim();
+            return clean ? clean.split(/\s+/).length : 0;
         }
 
-        async function apiRequest(action, options = {}) {
+        function stripHtmlToText(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = String(html || '');
+            return (tmp.textContent || tmp.innerText || '').replace(/\u00a0/g, ' ').trim();
+        }
+
+        function sanitizeClientContentHtml(rawHtml) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = String(rawHtml || '');
+            const allowed = new Set(['P', 'BR', 'STRONG', 'B', 'EM', 'I', 'U', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE']);
+
+            function cleanNode(node) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    return escapeHtml(node.nodeValue || '');
+                }
+                if (node.nodeType !== Node.ELEMENT_NODE) {
+                    return '';
+                }
+                let tag = node.tagName.toUpperCase();
+                if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'FORM', 'BUTTON', 'INPUT'].includes(tag)) {
+                    return '';
+                }
+                if (tag === 'B') tag = 'STRONG';
+                if (tag === 'I') tag = 'EM';
+                if (tag === 'H1') tag = 'H2';
+                if (tag === 'DIV') {
+                    const hasBlock = Array.from(node.children).some(ch =>
+                        ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE'].includes(ch.tagName.toUpperCase())
+                    );
+                    tag = hasBlock ? '' : 'P';
+                }
+
+                const inner = Array.from(node.childNodes).map(cleanNode).join('');
+                if (tag === 'BR') return '<br>';
+                if (!tag || !allowed.has(tag)) return inner;
+
+                const lower = tag.toLowerCase();
+                return '<' + lower + '>' + inner + '</' + lower + '>';
+            }
+
+            let out = '';
+            let inlineBuf = '';
+            Array.from(tmp.childNodes).forEach(ch => {
+                const res = cleanNode(ch);
+                if (!res) return;
+                if (/^<(?:p|h2|h3|h4|ul|ol|blockquote)>/i.test(res)) {
+                    if (inlineBuf.trim()) {
+                        out += '<p>' + inlineBuf.trim() + '</p>\n';
+                        inlineBuf = '';
+                    }
+                    out += res + '\n';
+                } else {
+                    inlineBuf += res;
+                }
+            });
+            if (inlineBuf.trim()) {
+                out += '<p>' + inlineBuf.trim() + '</p>\n';
+            }
+            return out.trim();
+        }
+
+        function plainTextToParagraphHtml(text) {
+            const normalized = String(text || '').replace(/\r\n/g, '\n').trim();
+            if (!normalized) return '';
+            return normalized
+                .split(/\n\s*\n/)
+                .map(p => p.trim())
+                .filter(Boolean)
+                .map(p => '<p>' + escapeHtml(p).replace(/\n/g, '<br>') + '</p>')
+                .join('\n');
+        }
+
+        function showNotice(msg, isError = false) {
+            const alertEl = document.getElementById('statusAlert');
+            alertEl.className = 'alert alert-dismissible fade show shadow ' + (isError ? 'alert-danger' : 'alert-success');
+            document.getElementById('statusMessage').innerText = msg;
+            alertEl.style.display = 'block';
+            clearTimeout(window.__noticeTimer);
+            window.__noticeTimer = setTimeout(() => { alertEl.style.display = 'none'; }, 5500);
+        }
+
+        async function apiRequestBase(baseUrl, action, options = {}) {
             if (window.location.protocol === 'file:') {
                 throw new Error('PHP server required. Please open Admin Portal via http:// (not file://).');
             }
 
-            const url = `${API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`;
+            const sep = baseUrl.includes('?') ? '&' : '?';
+            const url = action
+                ? `${baseUrl}${sep}action=${encodeURIComponent(action)}&_t=${Date.now()}`
+                : `${baseUrl}${sep}_t=${Date.now()}`;
+
             let response;
             try {
                 response = await fetch(url, {
@@ -708,6 +1385,52 @@
             return data;
         }
 
+        function apiRequest(action, options = {}) {
+            return apiRequestBase(API_URL, action, options);
+        }
+
+        function blogApiRequest(action, options = {}) {
+            return apiRequestBase(BLOGS_API, action, options);
+        }
+
+        function switchAdminTab(tabName) {
+            const target = tabName === 'blogs' ? 'blogs' : 'posters';
+            currentAdminTab = target;
+            try {
+                localStorage.setItem('dt_admin_active_tab', target);
+            } catch (e) { /* ignore */ }
+
+            document.getElementById('postersSection').style.display = target === 'posters' ? 'block' : 'none';
+            document.getElementById('blogsSection').style.display = target === 'blogs' ? 'block' : 'none';
+
+            document.getElementById('tabBtnPosters').classList.toggle('active', target === 'posters');
+            document.getElementById('tabBtnBlogs').classList.toggle('active', target === 'blogs');
+
+            document.getElementById('tabHintText').textContent = target === 'blogs'
+                ? 'Create SEO travel blogs, edit preview & bold lines in popup, and publish live pages.'
+                : 'Manage promotional posters and festival offers shown on Updates page.';
+        }
+
+        function initTabFromLocationOrStorage() {
+            const hash = (window.location.hash || '').toLowerCase();
+            if (hash === '#blogs') {
+                switchAdminTab('blogs');
+                return;
+            }
+            if (hash === '#posters') {
+                switchAdminTab('posters');
+                return;
+            }
+            try {
+                const saved = localStorage.getItem('dt_admin_active_tab');
+                if (saved === 'blogs' || saved === 'posters') {
+                    switchAdminTab(saved);
+                    return;
+                }
+            } catch (e) { /* ignore */ }
+            switchAdminTab('posters');
+        }
+
         function setLoggedInState(isLoggedIn) {
             if (isLoggedIn) {
                 document.getElementById('loginScreen').style.display = 'none';
@@ -722,12 +1445,16 @@
 
         // --- Auth check ---
         async function checkAuth() {
+            initTabFromLocationOrStorage();
+            initRichTextEditors();
+            updateAllBlogMeters();
+
             try {
                 const res = await apiRequest('check_auth');
                 if (res.authenticated) {
                     setLoggedInState(true);
                     await loadPosters();
-                await loadBlogs();
+                    await loadBlogs();
                 } else {
                     setLoggedInState(false);
                 }
@@ -836,7 +1563,7 @@
             });
         }
 
-        // --- Preview Selected Files ---
+        // --- Preview Selected Files (Posters) ---
         async function previewSelectedFiles(e) {
             const files = Array.from(e.target.files || []);
             if (files.length === 0) return;
@@ -862,7 +1589,7 @@
             }
         }
 
-        // --- Drag & Drop ---
+        // --- Drag & Drop (Posters) ---
         const dropZone = document.getElementById('dropZone');
         ['dragenter', 'dragover'].forEach(name => {
             dropZone.addEventListener(name, (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
@@ -893,6 +1620,7 @@
         function renderPosters() {
             const listEl = document.getElementById('postersList');
             document.getElementById('posterCount').innerText = posters.length;
+            document.getElementById('posterTabCount').innerText = posters.length;
 
             if (posters.length === 0) {
                 listEl.innerHTML = `
@@ -1090,14 +1818,80 @@
             showNotice('Poster backup downloaded (' + posters.length + ' posters).');
         }
 
-        // --- Blogs Manager ---
-        const BLOGS_API = '/api/blogs.php';
-        const MAX_BLOG_TOTAL_CHARS = 35; // slug + ".html" (5 chars) <= 35 => max 30 slug chars
-        const MAX_BLOG_SLUG_CHARS = 30;
-        let blogs = [];
-        let editBlogModalInstance = null;
-        let deleteBlogModalInstance = null;
-        let pendingDeleteBlogId = null;
+        // ============================================================
+        // BLOGS MANAGER: SEO Meters, Rich Bold Editor, Preview & Modals
+        // ============================================================
+
+        function evaluateTitleSeo(text) {
+            const trimmed = String(text || '').trim();
+            const chars = trimmed.length;
+            const words = countWords(trimmed);
+            if (chars === 0) {
+                return { badgeClass: 'seo-badge-neutral', barColor: '#94a3b8', pct: 0, text: '0 chars · 0 words', hint: 'Target: 50–60 chars' };
+            }
+            const pct = Math.min(100, Math.round((chars / 60) * 100));
+            if (chars >= 50 && chars <= 60) {
+                const wordNote = (words >= 6 && words <= 10) ? 'Optimal SEO' : 'Good length (aim 6–10w)';
+                return { badgeClass: 'seo-badge-good', barColor: '#16a34a', pct, text: `${chars} chars · ${words} words`, hint: wordNote };
+            }
+            if (chars < 50) {
+                return { badgeClass: 'seo-badge-warn', barColor: '#d97706', pct, text: `${chars} chars · ${words} words`, hint: `${50 - chars} more chars to optimal` };
+            }
+            return { badgeClass: 'seo-badge-warn', barColor: '#d97706', pct: 100, text: `${chars} chars · ${words} words`, hint: `${chars - 60} chars over 60` };
+        }
+
+        function evaluateDescSeo(text) {
+            const trimmed = String(text || '').trim();
+            const chars = trimmed.length;
+            const words = countWords(trimmed);
+            if (chars === 0) {
+                return { badgeClass: 'seo-badge-neutral', barColor: '#94a3b8', pct: 0, text: '0 / 160 chars · 0 words', hint: 'Target: 150–160 chars' };
+            }
+            const pct = Math.min(100, Math.round((chars / 160) * 100));
+            if (chars >= 150 && chars <= 160) {
+                const wordNote = (words >= 20 && words <= 25) ? 'Optimal SEO' : 'Good length (aim 20–25w)';
+                return { badgeClass: 'seo-badge-good', barColor: '#16a34a', pct, text: `${chars} / 160 chars · ${words} words`, hint: wordNote };
+            }
+            if (chars < 150) {
+                return { badgeClass: 'seo-badge-warn', barColor: '#d97706', pct, text: `${chars} / 160 chars · ${words} words`, hint: `${150 - chars} more chars to optimal` };
+            }
+            return { badgeClass: 'seo-badge-over', barColor: '#dc2626', pct: 100, text: `${chars} / 160 chars · ${words} words`, hint: `${chars - 160} chars over 160` };
+        }
+
+        function applySeoUi(prefix, titleVal, descVal) {
+            const t = evaluateTitleSeo(titleVal);
+            const tBadge = document.getElementById(prefix + 'TitleSeoBadge');
+            const tHint = document.getElementById(prefix + 'TitleSeoHint');
+            const tBar = document.getElementById(prefix + 'TitleSeoBar');
+            if (tBadge) { tBadge.className = 'seo-badge ' + t.badgeClass; tBadge.textContent = t.text; }
+            if (tHint) { tHint.textContent = t.hint; }
+            if (tBar) { tBar.style.width = t.pct + '%'; tBar.style.backgroundColor = t.barColor; }
+
+            const d = evaluateDescSeo(descVal);
+            const dBadge = document.getElementById(prefix + 'DescSeoBadge');
+            const dHint = document.getElementById(prefix + 'DescSeoHint');
+            const dBar = document.getElementById(prefix + 'DescSeoBar');
+            if (dBadge) { dBadge.className = 'seo-badge ' + d.badgeClass; dBadge.textContent = d.text; }
+            if (dHint) { dHint.textContent = d.hint; }
+            if (dBar) { dBar.style.width = d.pct + '%'; dBar.style.backgroundColor = d.barColor; }
+        }
+
+        function updateAllBlogMeters() {
+            const titleVal = (document.getElementById('blogTitleInput') || {}).value || '';
+            const descVal = (document.getElementById('blogDescInput') || {}).value || '';
+            applySeoUi('blog', titleVal, descVal);
+
+            const contentEditor = document.getElementById('blogContentEditor');
+            const wordBadge = document.getElementById('blogContentWordBadge');
+            if (contentEditor && wordBadge) {
+                wordBadge.textContent = countWords(stripHtmlToText(contentEditor.innerHTML)) + ' words';
+            }
+        }
+
+        function handleBlogFormFieldChange() {
+            updateAllBlogMeters();
+            updateBlogLivePreview();
+        }
 
         function sanitizeSlugValue(raw) {
             return String(raw || '')
@@ -1106,7 +1900,26 @@
                 .replace(/\s+/g, '-')
                 .replace(/[^a-z0-9-]/g, '')
                 .replace(/-{2,}/g, '-')
+                .replace(/^-+/, '')
                 .slice(0, MAX_BLOG_SLUG_CHARS);
+        }
+
+        function autoFillSlugFromTitle(titleInputId, slugInputId, counterId, errorId) {
+            const title = (document.getElementById(titleInputId) || {}).value || '';
+            let candidate = title.toLowerCase()
+                .replace(/[^a-z0-9\s-]/g, ' ')
+                .trim()
+                .replace(/\s+/g, '-')
+                .replace(/-{2,}/g, '-');
+            if (candidate.length > MAX_BLOG_SLUG_CHARS) {
+                candidate = candidate.slice(0, MAX_BLOG_SLUG_CHARS).replace(/-[^-]*$/, '') || candidate.slice(0, MAX_BLOG_SLUG_CHARS);
+            }
+            candidate = candidate.replace(/^-+|-+$/g, '');
+            const slugEl = document.getElementById(slugInputId);
+            if (slugEl) {
+                slugEl.value = candidate;
+                handleBlogSlugInput(slugInputId, counterId, errorId);
+            }
         }
 
         function validateSlugValue(slug) {
@@ -1135,6 +1948,11 @@
                 counter.textContent = totalLen + ' / ' + MAX_BLOG_TOTAL_CHARS;
                 counter.className = totalLen > MAX_BLOG_TOTAL_CHARS ? 'fw-semibold text-danger' : 'fw-semibold text-muted';
             }
+            if (inputId === 'blogSlugInput') {
+                updateBlogLivePreview();
+            } else if (inputId === 'editBlogSlug') {
+                updateEditModalPreviewPanel();
+            }
             if (errEl) {
                 if (/[A-Z]/.test(raw)) {
                     errEl.textContent = 'Converted to lowercase — only small letters (a-z), numbers, and hyphens are allowed.';
@@ -1147,24 +1965,332 @@
             }
         }
 
+        // --- Rich Text Editor Controls & Line-Bold Logic ---
+        function initRichTextEditors() {
+            try {
+                document.execCommand('defaultParagraphSeparator', false, 'p');
+            } catch (e) { /* ignore */ }
+
+            ['blogContentEditor', 'editBlogContentEditor'].forEach((editorId) => {
+                const editor = document.getElementById(editorId);
+                if (!editor || editor.dataset.rteReady === '1') return;
+                editor.dataset.rteReady = '1';
+
+                editor.addEventListener('input', () => {
+                    if (editorId === 'blogContentEditor') {
+                        handleBlogFormFieldChange();
+                    } else {
+                        updateEditModalSeoAndPreview();
+                    }
+                });
+
+                editor.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const cd = e.clipboardData || window.clipboardData;
+                    const htmlData = cd ? cd.getData('text/html') : '';
+                    const textData = cd ? cd.getData('text/plain') : '';
+                    let cleanHtml = '';
+                    if (htmlData) {
+                        cleanHtml = sanitizeClientContentHtml(htmlData);
+                    } else if (textData) {
+                        cleanHtml = plainTextToParagraphHtml(textData);
+                    }
+                    if (cleanHtml) {
+                        document.execCommand('insertHTML', false, cleanHtml);
+                    }
+                });
+
+                editor.addEventListener('click', (e) => {
+                    if (!tapBoldStates[editorId]) return;
+                    const block = findClosestEditorBlock(editor, e.target) || ensureSelectionBlockInEditor(editor);
+                    if (block) {
+                        toggleBoldBlockElement(block);
+                        if (editorId === 'blogContentEditor') {
+                            handleBlogFormFieldChange();
+                        } else {
+                            updateEditModalSeoAndPreview();
+                        }
+                    }
+                });
+            });
+        }
+
+        function findClosestEditorBlock(editorEl, startNode) {
+            let cur = startNode;
+            if (!cur) return null;
+            if (cur.nodeType === Node.TEXT_NODE) {
+                cur = cur.parentNode;
+            }
+            const blockSet = new Set(['P', 'DIV', 'H2', 'H3', 'H4', 'LI', 'BLOCKQUOTE']);
+            while (cur && cur !== editorEl) {
+                if (cur.nodeType === Node.ELEMENT_NODE && blockSet.has(cur.tagName.toUpperCase())) {
+                    return cur;
+                }
+                cur = cur.parentNode;
+            }
+            return null;
+        }
+
+        function unwrapBoldTags(container) {
+            const bolds = Array.from(container.querySelectorAll('strong, b'));
+            bolds.forEach(b => {
+                while (b.firstChild) {
+                    b.parentNode.insertBefore(b.firstChild, b);
+                }
+                b.remove();
+            });
+        }
+
+        function isBlockFullyBold(blockEl) {
+            const tag = blockEl.tagName.toUpperCase();
+            if (tag === 'H2' || tag === 'H3' || tag === 'H4') {
+                return true;
+            }
+            const walker = document.createTreeWalker(blockEl, NodeFilter.SHOW_TEXT, null);
+            let hasText = false;
+            let n;
+            while ((n = walker.nextNode())) {
+                if ((n.nodeValue || '').trim() !== '') {
+                    hasText = true;
+                    let p = n.parentNode;
+                    let insideBold = false;
+                    while (p && p !== blockEl) {
+                        if (p.tagName === 'STRONG' || p.tagName === 'B') {
+                            insideBold = true;
+                            break;
+                        }
+                        p = p.parentNode;
+                    }
+                    if (!insideBold) return false;
+                }
+            }
+            return hasText;
+        }
+
+        function toggleBoldBlockElement(blockEl) {
+            if (!blockEl) return;
+            const tag = blockEl.tagName.toUpperCase();
+            if (tag === 'H2' || tag === 'H3' || tag === 'H4') {
+                // Convert heading to normal <p> when unbolding a line
+                const p = document.createElement('p');
+                p.innerHTML = blockEl.innerHTML;
+                unwrapBoldTags(p);
+                blockEl.parentNode.replaceChild(p, blockEl);
+                return;
+            }
+
+            if (isBlockFullyBold(blockEl)) {
+                unwrapBoldTags(blockEl);
+            } else {
+                unwrapBoldTags(blockEl);
+                const strong = document.createElement('strong');
+                while (blockEl.firstChild) {
+                    strong.appendChild(blockEl.firstChild);
+                }
+                blockEl.appendChild(strong);
+            }
+        }
+
+        function ensureSelectionBlockInEditor(editorEl) {
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0) return null;
+            const range = sel.getRangeAt(0);
+            if (!editorEl.contains(range.commonAncestorContainer)) return null;
+
+            let block = findClosestEditorBlock(editorEl, range.startContainer);
+            if (!block) {
+                // Bare text directly inside editorEl: wrap into <p>
+                try {
+                    document.execCommand('formatBlock', false, 'p');
+                    const newSel = window.getSelection();
+                    if (newSel && newSel.rangeCount > 0) {
+                        block = findClosestEditorBlock(editorEl, newSel.getRangeAt(0).startContainer);
+                    }
+                } catch (e) { /* ignore */ }
+            }
+            return block;
+        }
+
+        function toggleBoldCurrentLine(editorId) {
+            const editor = document.getElementById(editorId);
+            if (!editor) return;
+            editor.focus();
+            let block = ensureSelectionBlockInEditor(editor);
+            if (!block) {
+                block = editor.querySelector('p, div, h2, h3, li');
+            }
+            if (!block) return;
+
+            toggleBoldBlockElement(block);
+            if (editorId === 'blogContentEditor') {
+                handleBlogFormFieldChange();
+            } else {
+                updateEditModalSeoAndPreview();
+            }
+        }
+
+        function rteCommand(editorId, cmd) {
+            const editor = document.getElementById(editorId);
+            if (!editor) return;
+            editor.focus();
+            try {
+                document.execCommand(cmd, false, null);
+            } catch (e) { /* ignore */ }
+            if (editorId === 'blogContentEditor') {
+                handleBlogFormFieldChange();
+            } else {
+                updateEditModalSeoAndPreview();
+            }
+        }
+
+        function rteFormatBlock(editorId, tag) {
+            const editor = document.getElementById(editorId);
+            if (!editor) return;
+            editor.focus();
+            try {
+                document.execCommand('formatBlock', false, tag);
+            } catch (e) { /* ignore */ }
+            if (editorId === 'blogContentEditor') {
+                handleBlogFormFieldChange();
+            } else {
+                updateEditModalSeoAndPreview();
+            }
+        }
+
+        function toggleTapBoldMode(editorId, btnId) {
+            tapBoldStates[editorId] = !tapBoldStates[editorId];
+            const active = tapBoldStates[editorId];
+            const editor = document.getElementById(editorId);
+            const btn = document.getElementById(btnId);
+            if (editor) editor.classList.toggle('dt-tap-bold-active', active);
+            if (btn) {
+                btn.classList.toggle('active-mode', active);
+                btn.innerHTML = `<i class="fa fa-hand-pointer-o"></i> Tap-Line Bold: ${active ? 'ON' : 'OFF'}`;
+            }
+        }
+
+        // --- Live Preview on Right Side ---
+        function setDraftPreviewMode(mode) {
+            draftPreviewMode = mode === 'article' ? 'article' : 'card';
+            const cardBtn = document.getElementById('previewModeCardBtn');
+            const artBtn = document.getElementById('previewModeArticleBtn');
+            if (cardBtn && artBtn) {
+                cardBtn.className = draftPreviewMode === 'card' ? 'btn btn-warning text-dark fw-semibold' : 'btn btn-outline-secondary fw-semibold';
+                artBtn.className = draftPreviewMode === 'article' ? 'btn btn-warning text-dark fw-semibold' : 'btn btn-outline-secondary fw-semibold';
+            }
+            updateBlogLivePreview();
+        }
+
+        function updateBlogLivePreview() {
+            const container = document.getElementById('liveDraftPreviewContainer');
+            if (!container) return;
+
+            const titleVal = ((document.getElementById('blogTitleInput') || {}).value || '').trim();
+            const descVal = ((document.getElementById('blogDescInput') || {}).value || '').trim();
+            const slugVal = sanitizeSlugValue((document.getElementById('blogSlugInput') || {}).value || '');
+            const statusVal = (document.getElementById('blogStatusInput') || {}).value || 'published';
+            const contentHtml = sanitizeClientContentHtml((document.getElementById('blogContentEditor') || {}).innerHTML || '');
+            const contentWords = countWords(stripHtmlToText(contentHtml));
+
+            const draftImg = draftBlogPreviewImg || '/images/blogs/one-way-drop-taxi-pondicherry.jpg';
+            const draftUrl = '/' + (slugVal || 'your-slug') + '.html';
+            const badge = statusVal === 'published'
+                ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Live</span>'
+                : '<span class="badge bg-secondary-subtle text-secondary border">Draft</span>';
+
+            if (!titleVal && !descVal && !slugVal && !draftBlogPreviewImg && !contentWords) {
+                container.innerHTML = `
+                    <div class="border border-dashed rounded-3 p-4 text-center bg-light">
+                        <i class="fa fa-newspaper-o text-muted fs-3 mb-2 d-block"></i>
+                        <div class="fw-semibold text-dark small mb-1">No active draft yet</div>
+                        <div class="text-muted small mb-2">Fill out the form on the left to preview your blog card and article page here, or click <strong>Edit in Popup</strong> to compose directly in a larger editor.</div>
+                        <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" onclick="openDraftPopupEditor()">
+                            <i class="fa fa-pencil"></i> Open Popup Editor
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (draftPreviewMode === 'article') {
+                container.innerHTML = `
+                    <div class="blog-preview-box" onclick="openDraftPopupEditor()" title="Click to edit or bold lines in popup" style="cursor:pointer;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small fw-bold text-dark"><i class="fa fa-file-text-o text-warning"></i> Article Page Preview (${escapeHtml(draftUrl)})</span>
+                            <span class="badge bg-primary"><i class="fa fa-pencil"></i> Click to Edit / Bold</span>
+                        </div>
+                        <div class="article-preview-surface">
+                            <img src="${escapeHtml(draftImg)}" alt="Preview" style="width:100%; max-height:210px; object-fit:cover; display:block;">
+                            <div class="ap-body">
+                                <h1>${escapeHtml(titleVal || 'Your Blog Title')}</h1>
+                                ${contentHtml || '<p class="text-muted"><em>Your formatted blog content will appear here...</em></p>'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="blog-preview-box">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-bold text-dark"><i class="fa fa-th-large text-warning"></i> Blogs Page Card Preview</span>
+                        ${badge}
+                    </div>
+                    <div class="blog-preview-card-surface" onclick="openDraftPopupEditor()" title="Click to edit or bold lines in popup">
+                        <div class="row g-0 align-items-stretch">
+                            <div class="col-md-5">
+                                <img src="${escapeHtml(draftImg)}" alt="${escapeHtml(titleVal || 'Preview')}" style="width:100%; height:100%; min-height:165px; max-height:210px; object-fit:cover; display:block;">
+                            </div>
+                            <div class="col-md-7 p-3 d-flex flex-column">
+                                <h6 class="fw-bold text-dark mb-1" style="line-height:1.35;">${escapeHtml(titleVal || 'Your Blog Title...')}</h6>
+                                <div class="small mb-2" style="color:#ff8a00; font-size:11.5px;">${escapeHtml(draftUrl)}</div>
+                                <p class="text-muted small mb-3 flex-grow-1" style="font-size:12.5px; line-height:1.5;">${escapeHtml(descVal || 'Your short 150–160 char blog description will appear on the Blogs page card...')}</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <span class="fw-bold small" style="color:#ff8a00;">Read More <i class="fa fa-angle-right"></i></span>
+                                    <span class="badge bg-light text-dark border">${contentWords} words in article · Click to Edit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
         function previewBlogImage(event) {
             const file = event.target.files && event.target.files[0];
             const img = document.getElementById('blogImagePreview');
             if (!file || !img) {
                 if (img) img.style.display = 'none';
+                draftBlogPreviewImg = '';
+                updateBlogLivePreview();
                 return;
             }
             const reader = new FileReader();
             reader.onload = function (e) {
                 img.src = e.target.result;
                 img.style.display = 'block';
+                draftBlogPreviewImg = e.target.result;
+                updateBlogLivePreview();
             };
             reader.readAsDataURL(file);
         }
 
+        function resetBlogDraftForm() {
+            document.getElementById('blogAddForm').reset();
+            document.getElementById('blogImagePreview').style.display = 'none';
+            document.getElementById('blogContentEditor').innerHTML = '';
+            draftBlogPreviewImg = '';
+            document.getElementById('blogSlugCounter').textContent = '5 / 35';
+            document.getElementById('blogSlugError').style.display = 'none';
+            updateAllBlogMeters();
+            updateBlogLivePreview();
+        }
+
+        // --- Load & Render Saved Blogs ---
         async function loadBlogs() {
             try {
-                const res = await fetch(BLOGS_API + '?all=1&t=' + Date.now(), { cache: 'no-store' });
+                const res = await fetch(BLOGS_API + '?all=1&t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' });
                 const data = await res.json();
                 if (res.ok && data.ok) {
                     blogs = Array.isArray(data.blogs) ? data.blogs : [];
@@ -1178,11 +2304,15 @@
         function renderBlogsAdmin() {
             const list = document.getElementById('adminBlogsList');
             const count = document.getElementById('blogsCount');
+            const tabCount = document.getElementById('blogsTabCount');
+            if (tabCount) tabCount.textContent = blogs.length;
             if (!list || !count) return;
             count.textContent = blogs.length;
 
+            updateBlogLivePreview();
+
             if (blogs.length === 0) {
-                list.innerHTML = '<div class="col-12 text-center py-4 text-muted small">No blogs added yet. Use the form on the left to add your first blog post.</div>';
+                list.innerHTML = '<div class="col-12 text-center py-4 text-muted small">No blogs published yet. Add your first travel blog on the left!</div>';
                 return;
             }
 
@@ -1192,20 +2322,28 @@
                     ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Live</span>'
                     : '<span class="badge bg-secondary-subtle text-secondary border">Draft</span>';
                 const slug = b.slug || '';
-                const pageUrl = b.url || (slug ? '/blogs/' + slug + '.html' : '/blogs.html');
+                const pageUrl = b.url || (slug ? '/' + slug + '.html' : '/blogs.html');
+                const descText = String(b.description || '').trim();
+                const contentWords = countWords(stripHtmlToText(b.content || ''));
+                const safeId = escapeHtml(b.id);
+
                 return (
                     '<div class="col-md-6 col-12">' +
-                    '  <div class="border rounded-3 overflow-hidden bg-white h-100 d-flex flex-column shadow-sm">' +
-                    '    <img src="' + escapeHtml(b.image || '/images/blogs/one-way-drop-taxi-pondicherry.jpg') + '" alt="' + escapeHtml(b.imageAlt || b.title) + '" style="width:100%; height:140px; object-fit:cover;">' +
+                    '  <div class="blog-admin-card" onclick="openEditBlogModal(\'' + safeId + '\')">' +
+                    '    <div class="position-relative">' +
+                    '      <img src="' + escapeHtml(b.image || '/images/blogs/one-way-drop-taxi-pondicherry.jpg') + '" alt="' + escapeHtml(b.imageAlt || b.title) + '" style="width:100%; height:150px; object-fit:cover; display:block;">' +
+                    '      <div class="position-absolute top-0 start-0 m-2">' + badge + '</div>' +
+                    '      <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 end-0 m-2" style="font-size:10.5px;">Click to Edit &amp; Bold</span>' +
+                    '    </div>' +
                     '    <div class="p-3 d-flex flex-column flex-grow-1" style="min-width:0; overflow-wrap:anywhere; word-break:break-word;">' +
-                    '      <div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
-                    '        <h6 class="fw-bold mb-0 small" style="overflow-wrap:anywhere; word-break:break-word;">' + escapeHtml(b.title) + '</h6>' + badge +
-                    '      </div>' +
-                    '      <a href="' + escapeHtml(pageUrl) + '" target="_blank" class="small text-decoration-none mb-2" style="color:#ff8a00; font-size:11.5px; overflow-wrap:anywhere;">' + escapeHtml(pageUrl) + '</a>' +
-                    '      <p class="text-muted small mb-3 flex-grow-1" style="font-size:12.5px; overflow-wrap:anywhere; word-break:break-word;">' + escapeHtml(b.description) + '</p>' +
-                    '      <div class="d-flex gap-2 mt-auto">' +
-                    '        <button type="button" class="btn btn-sm btn-outline-primary flex-grow-1" onclick="openEditBlogModal(\'' + escapeHtml(b.id) + '\')"><i class="fa fa-edit"></i> Edit</button>' +
-                    '        <button type="button" class="btn btn-sm btn-outline-danger" onclick="openDeleteBlogModal(\'' + escapeHtml(b.id) + '\')"><i class="fa fa-trash"></i></button>' +
+                    '      <h6 class="fw-bold mb-1 small" style="line-height:1.4;">' + escapeHtml(b.title) + '</h6>' +
+                    '      <a href="' + escapeHtml(pageUrl) + '" target="_blank" onclick="event.stopPropagation()" class="small text-decoration-none mb-2" style="color:#ff8a00; font-size:11.5px; overflow-wrap:anywhere;">' + escapeHtml(pageUrl) + '</a>' +
+                    '      <p class="text-muted small mb-2 flex-grow-1" style="font-size:12.5px; line-height:1.5;">' + escapeHtml(descText) + '</p>' +
+                    '      <div class="text-muted mb-2" style="font-size:11px;">Desc: ' + descText.length + ' chars · Article: ' + contentWords + ' words</div>' +
+                    '      <div class="d-flex gap-2 mt-auto pt-2 border-top">' +
+                    '        <button type="button" class="btn btn-sm btn-outline-primary flex-grow-1 fw-semibold" onclick="event.stopPropagation(); openEditBlogModal(\'' + safeId + '\')"><i class="fa fa-bold"></i> Edit &amp; Bold</button>' +
+                    (isPublished ? '        <a href="' + escapeHtml(pageUrl) + '" target="_blank" onclick="event.stopPropagation()" class="btn btn-sm btn-outline-secondary" title="Open live page"><i class="fa fa-external-link"></i></a>' : '') +
+                    '        <button type="button" class="btn btn-sm btn-outline-danger" onclick="event.stopPropagation(); openDeleteBlogModal(\'' + safeId + '\')" title="Delete blog"><i class="fa fa-trash"></i></button>' +
                     '      </div>' +
                     '    </div>' +
                     '  </div>' +
@@ -1214,80 +2352,318 @@
             }).join('');
         }
 
-        async function saveBlog(e) {
-            e.preventDefault();
-            const btn = document.getElementById('saveBlogBtn');
+        // --- Publish Blog Confirmation Flow ---
+        function validateBlogDraftFields() {
             const fileInput = document.getElementById('blogImageInput');
             const title = document.getElementById('blogTitleInput').value.trim();
-            const slug = sanitizeSlugValue(document.getElementById('blogSlugInput').value);
-            const imageAlt = document.getElementById('blogAltInput').value.trim();
             const desc = document.getElementById('blogDescInput').value.trim();
-            const status = document.getElementById('blogStatusInput').value;
+            const slug = sanitizeSlugValue(document.getElementById('blogSlugInput').value);
+            const contentHtml = sanitizeClientContentHtml(document.getElementById('blogContentEditor').innerHTML);
+            const contentText = stripHtmlToText(contentHtml);
 
             document.getElementById('blogSlugInput').value = slug;
+
+            if (!fileInput.files || !fileInput.files[0]) {
+                showNotice('Please select a blog image first.', true);
+                fileInput.focus();
+                return null;
+            }
+            if (!title) {
+                showNotice('Please enter a Blog Title.', true);
+                document.getElementById('blogTitleInput').focus();
+                return null;
+            }
+            if (!desc) {
+                showNotice('Please enter a Blog Description.', true);
+                document.getElementById('blogDescInput').focus();
+                return null;
+            }
             const slugErr = validateSlugValue(slug);
             if (slugErr) {
                 const errEl = document.getElementById('blogSlugError');
                 errEl.textContent = slugErr;
                 errEl.style.display = 'block';
                 showNotice(slugErr, true);
+                document.getElementById('blogSlugInput').focus();
+                return null;
+            }
+            if (!contentText) {
+                showNotice('Please enter Blog Content.', true);
+                document.getElementById('blogContentEditor').focus();
+                return null;
+            }
+
+            return {
+                file: fileInput.files[0],
+                title,
+                description: desc,
+                slug,
+                imageAlt: document.getElementById('blogAltInput').value.trim() || title,
+                content: contentHtml,
+                contentWords: countWords(contentText),
+                status: document.getElementById('blogStatusInput').value
+            };
+        }
+
+        function requestPublishBlog(e) {
+            if (e) e.preventDefault();
+            const payload = validateBlogDraftFields();
+            if (!payload) return;
+
+            document.getElementById('publishBlogConfirmText').textContent = payload.status === 'published'
+                ? 'Are you sure you want to publish this blog post?'
+                : 'Are you sure you want to save this blog as a draft?';
+
+            if (!publishBlogModalInstance) {
+                publishBlogModalInstance = new bootstrap.Modal(document.getElementById('publishBlogConfirmModal'));
+            }
+            publishBlogModalInstance.show();
+        }
+
+        async function executePublishBlog() {
+            const payload = validateBlogDraftFields();
+            if (!payload) {
+                if (publishBlogModalInstance) publishBlogModalInstance.hide();
                 return;
             }
 
-            if (!fileInput.files || !fileInput.files[0]) {
-                showNotice('Please select a blog image.', true);
-                return;
-            }
+            const confirmBtn = document.getElementById('confirmPublishBlogBtn');
+            const formBtn = document.getElementById('saveBlogBtn');
+            confirmBtn.disabled = true;
+            formBtn.disabled = true;
+            confirmBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Publishing...';
 
-            const fd = new FormData();
-            fd.append('image', fileInput.files[0]);
-            fd.append('title', title);
-            fd.append('slug', slug);
-            fd.append('imageAlt', imageAlt || title);
-            fd.append('description', desc);
-            fd.append('status', status);
-
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Publishing...';
             try {
-                const res = await fetch(BLOGS_API + '?action=add', { method: 'POST', body: fd });
-                const data = await res.json();
-                if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to add blog.');
-                document.getElementById('blogAddForm').reset();
-                document.getElementById('blogImagePreview').style.display = 'none';
-                document.getElementById('blogSlugCounter').textContent = '5 / 35';
-                document.getElementById('blogSlugError').style.display = 'none';
+                const fd = new FormData();
+                fd.append('image', payload.file);
+                fd.append('title', payload.title);
+                fd.append('slug', payload.slug);
+                fd.append('imageAlt', payload.imageAlt);
+                fd.append('description', payload.description);
+                fd.append('content', payload.content);
+                fd.append('status', payload.status);
+
+                await blogApiRequest('add', { method: 'POST', body: fd });
+                if (publishBlogModalInstance) publishBlogModalInstance.hide();
+                resetBlogDraftForm();
                 await loadBlogs();
-                showNotice('Blog published at /blogs/' + slug + '.html');
+                showNotice(
+                    payload.status === 'published'
+                        ? 'Blog published live at /' + payload.slug + '.html'
+                        : 'Blog saved as draft (' + payload.slug + ').'
+                );
             } catch (err) {
+                if (publishBlogModalInstance) publishBlogModalInstance.hide();
                 showNotice(err.message, true);
             } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa fa-plus-circle"></i> Publish Blog';
+                confirmBtn.disabled = false;
+                formBtn.disabled = false;
+                confirmBtn.textContent = 'Yes, Publish';
+            }
+        }
+
+        // --- Edit / Preview Blog Popup Modal (Saved Blogs & Live Draft) ---
+        function setModalContentView(view) {
+            const isPreview = view === 'preview';
+            document.getElementById('modalEditorPane').style.display = isPreview ? 'none' : 'block';
+            document.getElementById('modalPreviewPane').style.display = isPreview ? 'block' : 'none';
+            document.getElementById('modalTabEditorBtn').className = !isPreview ? 'btn btn-dark fw-semibold' : 'btn btn-outline-secondary fw-semibold';
+            document.getElementById('modalTabPreviewBtn').className = isPreview ? 'btn btn-dark fw-semibold' : 'btn btn-outline-secondary fw-semibold';
+            if (isPreview) {
+                updateEditModalPreviewPanel();
+            }
+        }
+
+        function updateEditModalSeoAndPreview() {
+            const titleVal = (document.getElementById('editBlogTitle') || {}).value || '';
+            const descVal = (document.getElementById('editBlogDesc') || {}).value || '';
+            applySeoUi('editBlog', titleVal, descVal);
+
+            const editor = document.getElementById('editBlogContentEditor');
+            const badge = document.getElementById('editBlogContentWordBadge');
+            if (editor && badge) {
+                badge.textContent = countWords(stripHtmlToText(editor.innerHTML)) + ' words';
+            }
+            if (document.getElementById('modalPreviewPane').style.display !== 'none') {
+                updateEditModalPreviewPanel();
+            }
+        }
+
+        function updateEditModalPreviewPanel() {
+            const container = document.getElementById('modalFullPagePreview');
+            if (!container) return;
+
+            const title = (document.getElementById('editBlogTitle').value || '').trim() || 'Blog Title';
+            const imgSrc = editModalPreviewImgOverride || document.getElementById('editBlogImagePreview').src || '/images/blogs/one-way-drop-taxi-pondicherry.jpg';
+            const contentHtml = sanitizeClientContentHtml(document.getElementById('editBlogContentEditor').innerHTML);
+
+            container.innerHTML = `
+                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" style="width:100%; max-height:240px; object-fit:cover; display:block;">
+                <div class="ap-body">
+                    <h1>${escapeHtml(title)}</h1>
+                    ${contentHtml || '<p class="text-muted"><em>No content yet...</em></p>'}
+                    <div class="mt-4 p-3 rounded-3 border" style="background:#fff9f0; border-color:#ffd599 !important; border-left:4px solid #ff8a00 !important;">
+                        <strong class="d-block mb-1">Book your ride with Deepa Travels</strong>
+                        <span class="small text-muted">Phone: 73586 65487 / 73971 17582 · https://deepatravelspondy.com/</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function previewEditModalImage(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) {
+                editModalPreviewImgOverride = '';
+                updateEditModalPreviewPanel();
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                editModalPreviewImgOverride = e.target.result;
+                document.getElementById('editBlogImagePreview').src = e.target.result;
+                updateEditModalPreviewPanel();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetTapBoldButton(editorId, btnId) {
+            tapBoldStates[editorId] = false;
+            const ed = document.getElementById(editorId);
+            const btn = document.getElementById(btnId);
+            if (ed) ed.classList.remove('dt-tap-bold-active');
+            if (btn) {
+                btn.classList.remove('active-mode');
+                btn.innerHTML = '<i class="fa fa-hand-pointer-o"></i> Tap-Line Bold: OFF';
             }
         }
 
         function openEditBlogModal(id) {
             const b = blogs.find(item => item.id === id);
             if (!b) return;
+
+            document.getElementById('editBlogModalMode').value = 'edit';
             document.getElementById('editBlogId').value = b.id;
+            document.getElementById('blogModalTitleHeading').textContent = 'Edit & Format Blog Post';
+            document.getElementById('blogModalSubHeading').textContent = 'Select text or turn on Tap-Line Bold to make any line bold.';
+
+            editModalPreviewImgOverride = '';
+            document.getElementById('editBlogImage').value = '';
+            document.getElementById('editBlogImagePreview').src = b.image || '/images/blogs/one-way-drop-taxi-pondicherry.jpg';
+            document.getElementById('editBlogImageNote').textContent = 'Optional: select a new image to replace the current one.';
+
             document.getElementById('editBlogTitle').value = b.title || '';
+            document.getElementById('editBlogDesc').value = b.description || '';
             document.getElementById('editBlogSlug').value = b.slug || '';
             document.getElementById('editBlogAlt').value = b.imageAlt || b.title || '';
-            document.getElementById('editBlogDesc').value = b.description || '';
             document.getElementById('editBlogStatus').value = b.status || 'published';
-            document.getElementById('editBlogImage').value = '';
+
+            const rawContent = b.content ? String(b.content) : plainTextToParagraphHtml(b.description || '');
+            document.getElementById('editBlogContentEditor').innerHTML = rawContent;
+
+            const isPublished = String(b.status || 'published').toLowerCase() === 'published';
+            const liveLink = document.getElementById('modalViewLiveLink');
+            if (isPublished && b.slug) {
+                liveLink.href = b.url || ('/' + b.slug + '.html');
+                liveLink.style.display = 'inline-flex';
+            } else {
+                liveLink.style.display = 'none';
+            }
+
+            document.getElementById('draftModalApplyBtn').style.display = 'none';
+            document.getElementById('saveEditBlogBtn').innerHTML = '<i class="fa fa-save"></i> Save Changes';
+
+            resetTapBoldButton('editBlogContentEditor', 'editTapBoldToggleBtn');
+            setModalContentView('editor');
             handleBlogSlugInput('editBlogSlug', 'editBlogSlugCounter', 'editBlogSlugError');
+            updateEditModalSeoAndPreview();
+
             if (!editBlogModalInstance) {
                 editBlogModalInstance = new bootstrap.Modal(document.getElementById('editBlogModal'));
             }
             editBlogModalInstance.show();
         }
 
-        async function submitEditBlog(e) {
+        function openDraftPopupEditor() {
+            document.getElementById('editBlogModalMode').value = 'draft';
+            document.getElementById('editBlogId').value = '';
+            document.getElementById('blogModalTitleHeading').textContent = 'Preview & Format Draft Blog';
+            document.getElementById('blogModalSubHeading').textContent = 'Edit details or bold any line here — changes apply directly to your draft.';
+
+            editModalPreviewImgOverride = '';
+            document.getElementById('editBlogImage').value = '';
+            document.getElementById('editBlogImagePreview').src = draftBlogPreviewImg || '/images/blogs/one-way-drop-taxi-pondicherry.jpg';
+            document.getElementById('editBlogImageNote').textContent = 'Optional: choose/change blog image here too.';
+
+            document.getElementById('editBlogTitle').value = document.getElementById('blogTitleInput').value;
+            document.getElementById('editBlogDesc').value = document.getElementById('blogDescInput').value;
+            document.getElementById('editBlogSlug').value = document.getElementById('blogSlugInput').value;
+            document.getElementById('editBlogAlt').value = document.getElementById('blogAltInput').value;
+            document.getElementById('editBlogStatus').value = document.getElementById('blogStatusInput').value;
+            document.getElementById('editBlogContentEditor').innerHTML = document.getElementById('blogContentEditor').innerHTML;
+
+            document.getElementById('modalViewLiveLink').style.display = 'none';
+            document.getElementById('draftModalApplyBtn').style.display = 'inline-flex';
+            document.getElementById('saveEditBlogBtn').innerHTML = '<i class="fa fa-paper-plane"></i> Publish Blog...';
+
+            resetTapBoldButton('editBlogContentEditor', 'editTapBoldToggleBtn');
+            setModalContentView('editor');
+            handleBlogSlugInput('editBlogSlug', 'editBlogSlugCounter', 'editBlogSlugError');
+            updateEditModalSeoAndPreview();
+
+            if (!editBlogModalInstance) {
+                editBlogModalInstance = new bootstrap.Modal(document.getElementById('editBlogModal'));
+            }
+            editBlogModalInstance.show();
+        }
+
+        function applyDraftModalToForm(andPublish = false) {
+            document.getElementById('blogTitleInput').value = document.getElementById('editBlogTitle').value;
+            document.getElementById('blogDescInput').value = document.getElementById('editBlogDesc').value;
+            document.getElementById('blogSlugInput').value = sanitizeSlugValue(document.getElementById('editBlogSlug').value);
+            document.getElementById('blogAltInput').value = document.getElementById('editBlogAlt').value;
+            document.getElementById('blogStatusInput').value = document.getElementById('editBlogStatus').value;
+            document.getElementById('blogContentEditor').innerHTML = sanitizeClientContentHtml(document.getElementById('editBlogContentEditor').innerHTML);
+
+            const modalImgFiles = document.getElementById('editBlogImage').files;
+            if (modalImgFiles && modalImgFiles[0]) {
+                try {
+                    const dt = new DataTransfer();
+                    dt.items.add(modalImgFiles[0]);
+                    document.getElementById('blogImageInput').files = dt.files;
+                } catch (e) { /* ignore */ }
+                if (editModalPreviewImgOverride) {
+                    draftBlogPreviewImg = editModalPreviewImgOverride;
+                    const prev = document.getElementById('blogImagePreview');
+                    prev.src = draftBlogPreviewImg;
+                    prev.style.display = 'block';
+                }
+            }
+
+            handleBlogSlugInput('blogSlugInput', 'blogSlugCounter', 'blogSlugError');
+            handleBlogFormFieldChange();
+
+            if (editBlogModalInstance) editBlogModalInstance.hide();
+            if (andPublish) {
+                setTimeout(() => requestPublishBlog(null), 220);
+            } else {
+                showNotice('Draft updated from popup editor.');
+            }
+        }
+
+        async function submitBlogPopupModal(e) {
             e.preventDefault();
+            const mode = document.getElementById('editBlogModalMode').value;
+            if (mode === 'draft') {
+                applyDraftModalToForm(true);
+                return;
+            }
+
             const btn = document.getElementById('saveEditBlogBtn');
+            const title = document.getElementById('editBlogTitle').value.trim();
+            const desc = document.getElementById('editBlogDesc').value.trim();
             const slug = sanitizeSlugValue(document.getElementById('editBlogSlug').value);
+            const contentHtml = sanitizeClientContentHtml(document.getElementById('editBlogContentEditor').innerHTML);
+
             document.getElementById('editBlogSlug').value = slug;
             const slugErr = validateSlugValue(slug);
             if (slugErr) {
@@ -1297,31 +2673,34 @@
                 showNotice(slugErr, true);
                 return;
             }
+            if (!title || !desc || !stripHtmlToText(contentHtml)) {
+                showNotice('Blog Title, Blog Description, and Blog Content are required.', true);
+                return;
+            }
 
             const fd = new FormData();
             fd.append('id', document.getElementById('editBlogId').value);
-            fd.append('title', document.getElementById('editBlogTitle').value.trim());
+            fd.append('title', title);
             fd.append('slug', slug);
             fd.append('imageAlt', document.getElementById('editBlogAlt').value.trim());
-            fd.append('description', document.getElementById('editBlogDesc').value.trim());
+            fd.append('description', desc);
+            fd.append('content', contentHtml);
             fd.append('status', document.getElementById('editBlogStatus').value);
             const imgFile = document.getElementById('editBlogImage').files[0];
             if (imgFile) fd.append('image', imgFile);
 
             btn.disabled = true;
-            btn.textContent = 'Saving...';
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Saving...';
             try {
-                const res = await fetch(BLOGS_API + '?action=edit', { method: 'POST', body: fd });
-                const data = await res.json();
-                if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to update blog.');
+                await blogApiRequest('edit', { method: 'POST', body: fd });
                 if (editBlogModalInstance) editBlogModalInstance.hide();
                 await loadBlogs();
-                showNotice('Blog updated at /blogs/' + slug + '.html');
+                showNotice('Blog updated at /' + slug + '.html');
             } catch (err) {
                 showNotice(err.message, true);
             } finally {
                 btn.disabled = false;
-                btn.textContent = 'Save Changes';
+                btn.innerHTML = '<i class="fa fa-save"></i> Save Changes';
             }
         }
 
@@ -1343,13 +2722,11 @@
             btn.disabled = true;
             btn.textContent = 'Deleting...';
             try {
-                const res = await fetch(BLOGS_API + '?action=delete', {
+                await blogApiRequest('delete', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ id: pendingDeleteBlogId })
                 });
-                const data = await res.json();
-                if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to delete blog.');
                 if (deleteBlogModalInstance) deleteBlogModalInstance.hide();
                 await loadBlogs();
                 showNotice('Blog deleted successfully.');

@@ -4316,7 +4316,7 @@ header-style-seven .nav-toggler:hover{
 .about-section .image-column .image-box{
 	position: relative;
 	z-index: 1;
-	padding-top: 110px;
+	padding-top: 50px;
 }
 
 .about-section .image-column .image-box .image{
@@ -4352,20 +4352,21 @@ header-style-seven .nav-toggler:hover{
 
 .about-section .content-column .inner-column{
 	position: relative;
-	padding-top: 170px;
+	padding-top: 50px;
+	padding-bottom: 50px;
 }
 
 .about-section .content-column .content-box{
 	position: relative;
-	padding: 70px 90px 74px;
+	padding: 44px 48px;
 	background-color: #ffffff;
-	border: 20px solid #f2f2f2;
+	border: 16px solid #f2f2f2;
 	border-left: 0;
 }
 
 .about-section .content-column .content-box .title{
 	position: relative;
-	margin-bottom: 35px;
+	margin-bottom: 22px;
 }
 
 .about-section .content-column .content-box .title h1,
@@ -4373,10 +4374,10 @@ header-style-seven .nav-toggler:hover{
 	position: relative;
 	display: block;
 	font-size: 30px;
-	line-height: 42px;
+	line-height: 40px;
 	color: #222222;
 	font-weight: 500;
-	padding-bottom: 35px;
+	padding-bottom: 18px;
 }
 
 .about-section .content-column .content-box .title h1:before,
@@ -4393,10 +4394,22 @@ header-style-seven .nav-toggler:hover{
 .about-section .content-column .content-box .text{
 	position: relative;
 	display: block;
-	font-size: 14px;
-	line-height: 28px;
-	color: #777777;
-	margin-bottom: 45px;
+	font-size: 14.5px;
+	line-height: 26px;
+	color: #666666;
+	margin-bottom: 28px;
+	text-align: left;
+}
+
+.about-section .content-column .content-box .text p{
+	font-size: inherit;
+	line-height: inherit;
+	color: inherit;
+	margin: 0 0 12px;
+}
+
+.about-section .content-column .content-box .text p:last-child{
+	margin-bottom: 0;
 }
 
 .about-section .content-column .content-box .link-box{
@@ -7729,8 +7742,31 @@ header-style-seven .nav-toggler:hover{
 .accordion-box .block .content .text{
 	display: block;
 	font-size: 14px;
-	line-height: 30px;
-	color: #777777;
+	line-height: 26px;
+	color: #666666;
+}
+
+.accordion-box .block .content .text p{
+	font-size: inherit;
+	line-height: inherit;
+	color: inherit;
+	margin: 0 0 10px;
+}
+
+.accordion-box .block .content .text p:last-child{
+	margin-bottom: 0;
+}
+
+.accordion-box .block .content .text ul{
+	list-style: disc;
+	margin: 6px 0 10px 20px;
+	padding-left: 4px;
+}
+
+.accordion-box .block .content .text ul li{
+	list-style: disc;
+	margin-bottom: 4px;
+	line-height: 24px;
 }
 
 /*** 

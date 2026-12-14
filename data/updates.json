@@ -1,22 +1,11 @@
 [
     {
-        "id": 8,
-        "image": "/images/updates/post_08.jpg",
-        "title": "Latest Travel Update #8",
-        "description": "Latest offer and travel package from Deepa Travels Pondicherry.",
-        "category": "Offers",
-        "date": "2026-11-28",
-        "status": "published",
-        "shareUrl": "/updates",
-        "expiryDate": ""
-    },
-    {
         "id": 7,
         "image": "/images/updates/post_07.jpg",
-        "title": "Latest Travel Update #7",
-        "description": "Latest offer and travel package from Deepa Travels Pondicherry.",
-        "category": "Offers",
-        "date": "2026-11-28",
+        "title": "Outstation Cab Service in Pondicherry – Travel Comfortably with Deepa Travels",
+        "description": "Looking for a reliable Outstation Cab Service in Pondicherry? Book comfortable and affordable outstation taxis with Deepa Travels. Available 24/7 for safe and hassle-free journeys.",
+        "category": "Outstation Trips",
+        "date": "2026-12-09",
         "status": "published",
         "shareUrl": "/updates",
         "expiryDate": ""

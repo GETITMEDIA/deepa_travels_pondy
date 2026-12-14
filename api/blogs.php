@@ -9,16 +9,17 @@ declare(strict_types=1);
 
 ini_set('display_errors', '0');
 
-session_start();
-
-header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-header('Pragma: no-cache');
+if (!defined('BLOGS_API_LIBRARY_ONLY')) {
+    session_start();
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+}
 
 define('ROOT_DIR', dirname(__DIR__));
 define('BLOGS_JSON_FILE', ROOT_DIR . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'blogs.json');
 define('BLOGS_UPLOAD_DIR', ROOT_DIR . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . 'blogs');
-define('BLOGS_PAGES_DIR', ROOT_DIR . DIRECTORY_SEPARATOR . 'blogs');
+define('BLOGS_PAGES_DIR', ROOT_DIR);
 define('BLOGS_UPLOAD_WEB_PREFIX', '/images/blogs/');
 define('BLOGS_MAX_FILE_SIZE', 10 * 1024 * 1024); // 10 MB
 define('BLOGS_MAX_TOTAL_SLUG_LEN', 35); // Including ".html" (5 chars) => max 30 chars for slug base
@@ -200,6 +201,161 @@ function escHtml(string $str): string
     return htmlspecialchars($str, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function normalizePlainDescription(string $raw): string
+{
+    $stripped = strip_tags($raw);
+    $clean = preg_replace('/\s+/u', ' ', trim($stripped));
+    return $clean ?? trim($stripped);
+}
+
+function sanitizeBlogContentHtml(string $raw): string
+{
+    $raw = trim($raw);
+    if ($raw === '') {
+        return '';
+    }
+
+    // If plain text (no HTML tags), convert double newlines to <p> blocks
+    if (!preg_match('/<\s*[a-zA-Z][^>]*>/', $raw)) {
+        $paragraphs = preg_split("/\r?\n\s*\r?\n/", $raw) ?: [];
+        $out = '';
+        foreach ($paragraphs as $para) {
+            $trimmed = trim($para);
+            if ($trimmed !== '') {
+                $out .= '<p>' . nl2br(escHtml($trimmed)) . "</p>\n";
+            }
+        }
+        return trim($out);
+    }
+
+    if (!class_exists('DOMDocument')) {
+        $allowed = '<p><br><strong><b><em><i><u><h2><h3><h4><ul><ol><li><blockquote>';
+        return trim(strip_tags($raw, $allowed));
+    }
+
+    $prevErrors = libxml_use_internal_errors(true);
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $wrapped = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>' . $raw . '</body></html>';
+    $dom->loadHTML($wrapped, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prevErrors);
+
+    $body = $dom->getElementsByTagName('body')->item(0);
+    if (!$body) {
+        return '';
+    }
+
+    $dropTags = ['script', 'style', 'iframe', 'object', 'embed', 'svg', 'form', 'input', 'textarea', 'select', 'button', 'noscript'];
+    $allowedTags = ['p', 'br', 'strong', 'em', 'u', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'blockquote'];
+    $blockTags = ['p', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'blockquote'];
+
+    $serializeChildren = static function (DOMNode $parent) use (&$serializeNode): string {
+        $buf = '';
+        foreach ($parent->childNodes as $child) {
+            $buf .= $serializeNode($child);
+        }
+        return $buf;
+    };
+
+    $serializeNode = static function (DOMNode $node) use (&$serializeChildren, $dropTags, $allowedTags, $blockTags): string {
+        if ($node->nodeType === XML_TEXT_NODE) {
+            return escHtml($node->nodeValue ?? '');
+        }
+        if ($node->nodeType !== XML_ELEMENT_NODE) {
+            return '';
+        }
+
+        $tag = strtolower($node->nodeName);
+        if (in_array($tag, $dropTags, true)) {
+            return '';
+        }
+
+        if ($tag === 'b') {
+            $tag = 'strong';
+        } elseif ($tag === 'i') {
+            $tag = 'em';
+        } elseif ($tag === 'h1') {
+            $tag = 'h2';
+        } elseif ($tag === 'div') {
+            $hasBlockChild = false;
+            foreach ($node->childNodes as $ch) {
+                if ($ch->nodeType === XML_ELEMENT_NODE && in_array(strtolower($ch->nodeName), array_merge($blockTags, ['div']), true)) {
+                    $hasBlockChild = true;
+                    break;
+                }
+            }
+            $tag = $hasBlockChild ? '' : 'p';
+        }
+
+        $inner = $serializeChildren($node);
+
+        if ($tag === 'br') {
+            return '<br>';
+        }
+        if ($tag === '' || !in_array($tag, $allowedTags, true)) {
+            return $inner;
+        }
+
+        // Skip completely empty formatting wrappers except empty paragraph breaks
+        $textOnly = trim(str_replace("\xc2\xa0", ' ', strip_tags($inner)));
+        if ($textOnly === '' && strpos($inner, '<br>') === false) {
+            return '';
+        }
+        if ($tag === 'p' && $textOnly === '' && preg_match('/^(?:<br>\s*)+$/i', trim($inner))) {
+            return '';
+        }
+
+        return '<' . $tag . '>' . $inner . '</' . $tag . '>';
+    };
+
+    $result = '';
+    $inlineBuffer = '';
+    $flushInline = static function () use (&$inlineBuffer, &$result): void {
+        $trimmed = trim(str_replace("\xc2\xa0", ' ', $inlineBuffer));
+        if ($trimmed !== '') {
+            $result .= '<p>' . trim($inlineBuffer) . "</p>\n";
+        }
+        $inlineBuffer = '';
+    };
+
+    foreach ($body->childNodes as $child) {
+        $rendered = $serializeNode($child);
+        if ($rendered === '') {
+            continue;
+        }
+        if (preg_match('/^<(?:p|h2|h3|h4|ul|ol|blockquote)>/i', $rendered)) {
+            $flushInline();
+            $result .= $rendered . "\n";
+        } else {
+            $inlineBuffer .= $rendered;
+        }
+    }
+    $flushInline();
+
+    return trim($result);
+}
+
+function formatArticleBodyHtml(string $contentHtml, string $fallbackDesc): string
+{
+    $cleanHtml = sanitizeBlogContentHtml($contentHtml);
+    if ($cleanHtml === '') {
+        $cleanHtml = sanitizeBlogContentHtml($fallbackDesc);
+    }
+    if ($cleanHtml === '') {
+        return '';
+    }
+
+    $lines = preg_split("/\r?\n/", $cleanHtml) ?: [];
+    $indented = '';
+    foreach ($lines as $line) {
+        $trimmed = trim($line);
+        if ($trimmed !== '') {
+            $indented .= '                            ' . $trimmed . "\n";
+        }
+    }
+    return $indented;
+}
+
 function generateBlogHtmlPage(array $blog): void
 {
     $slug = (string) ($blog['slug'] ?? '');
@@ -217,25 +373,55 @@ function generateBlogHtmlPage(array $blog): void
 
     $title = (string) ($blog['title'] ?? 'Deepa Travels Blog');
     $seoTitle = (string) ($blog['seoTitle'] ?? ($title . ' | Deepa Travels'));
-    $desc = (string) ($blog['description'] ?? '');
-    $metaDesc = mb_substr(preg_replace('/\s+/', ' ', trim($desc)), 0, 160);
+    $desc = normalizePlainDescription((string) ($blog['description'] ?? ''));
+    $metaDesc = mb_substr($desc, 0, 160, 'UTF-8');
+    $content = (string) ($blog['content'] ?? '');
     $image = (string) ($blog['image'] ?? '/images/blogs/one-way-drop-taxi-pondicherry.jpg');
     $imageAlt = (string) ($blog['imageAlt'] ?? $title);
-    $canonical = 'https://deepatravelspondy.com/blogs/' . $slug . '.html';
+    $canonical = 'https://deepatravelspondy.com/' . $slug . '.html';
     $absImage = (strpos($image, 'http') === 0) ? $image : ('https://deepatravelspondy.com' . $image);
     $waText = rawurlencode('Hello Deepa Travels, I would like to enquire about ' . $title . '.');
+    $createdDate = substr((string) ($blog['createdAt'] ?? date('Y-m-d')), 0, 10);
+    $updatedDate = substr((string) ($blog['updatedAt'] ?? $createdDate), 0, 10);
 
-    $paragraphs = preg_split("/\r?\n\s*\r?\n/", trim($desc)) ?: [];
-    $bodyHtml = '';
-    foreach ($paragraphs as $para) {
-        $trimmed = trim($para);
-        if ($trimmed !== '') {
-            $bodyHtml .= '                            <p>' . nl2br(escHtml($trimmed)) . "</p>\n";
-        }
-    }
-    if ($bodyHtml === '') {
-        $bodyHtml = '                            <p>' . escHtml($desc) . "</p>\n";
-    }
+    $bodyHtml = formatArticleBodyHtml($content, $desc);
+
+    $blogPostingJson = json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BlogPosting',
+        'headline' => $title,
+        'description' => $metaDesc,
+        'image' => $absImage,
+        'author' => [
+            '@type' => 'Organization',
+            'name' => 'Deepa Travels',
+            'url' => 'https://deepatravelspondy.com/',
+        ],
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => 'Deepa Travels',
+            'logo' => [
+                '@type' => 'ImageObject',
+                'url' => 'https://deepatravelspondy.com/images/3D%20PNG.avif',
+            ],
+        ],
+        'datePublished' => $createdDate,
+        'dateModified' => $updatedDate,
+        'mainEntityOfPage' => [
+            '@type' => 'WebPage',
+            '@id' => $canonical,
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+
+    $breadcrumbJson = json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://deepatravelspondy.com/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blogs', 'item' => 'https://deepatravelspondy.com/blogs.html'],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $title, 'item' => $canonical],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
 
     $html = '<!DOCTYPE html>
 <html lang="en">
@@ -243,7 +429,10 @@ function generateBlogHtmlPage(array $blog): void
     <meta charset="UTF-8">
     <title>' . escHtml($seoTitle) . '</title>
     <meta name="description" content="' . escHtml($metaDesc) . '"/>
-    <meta name="keywords" content="taxi service in pondicherry, taxi services in pondicherry, call taxi in pondicherry, cab service in pondicherry, best taxi service in pondicherry, best taxi in pondicherry, outstation taxi in pondicherry, one way drop taxi in pondicherry, airport taxi service in pondicherry, airport taxi in pondicherry, chennai airport taxi from pondicherry, pondicherry to chennai taxi service, local taxi service in pondicherry, local taxi in pondicherry, taxi booking in pondicherry, deepa travels in pondicherry, pondicherry to chennai airport taxi service, chennai airport pickup and drop taxi service from pondicherry, pondicherry airport taxi service, chennai airport call taxi service, local sightseeing taxi in pondicherry, one way taxi service in pondicherry, round trip taxi service in pondicherry, car rental with driver in pondicherry, 7 seater car rental in pondicherry, innova car rental in pondicherry, tempo traveller rental in pondicherry, reliable outstation cab service in pondicherry, bangalore to pondicherry taxi service, corporate cab service in pondicherry, 24 hour taxi service in pondicherry, emergency taxi service in pondicherry, affordable taxi service in pondicherry, affordable taxi fare in pondicherry, best taxi agencies in pondicherry, taxi service pondicherry, call taxi pondicherry, cab service pondicherry, outstation taxi pondicherry, one way taxi pondicherry, airport cab service pondicherry, local cab service pondicherry, DEEPA TRAVELS, TAXI SERVICE IN PONDICHERRY, TAXI SERVICES IN PONDICHERRY, CALL TAXI IN PONDICHERRY, CAB SERVICE IN PONDICHERRY, BEST TAXI SERVICE IN PONDICHERRY, BEST TAXI IN PONDICHERRY, OUTSTATION TAXI IN PONDICHERRY, ONE WAY DROP TAXI IN PONDICHERRY, AIRPORT TAXI SERVICE IN PONDICHERRY, AIRPORT TAXI IN PONDICHERRY, LOCAL TAXI SERVICE IN PONDICHERRY, TAXI BOOKING IN PONDICHERRY, CAR RENTAL IN PONDICHERRY, INNOVA RENTAL IN PONDICHERRY, TEMPO TRAVELLER RENTAL IN PONDICHERRY, CORPORATE CAB SERVICE IN PONDICHERRY, 24 HOUR TAXI SERVICE IN PONDICHERRY, AFFORDABLE TAXI SERVICE IN PONDICHERRY"/>
+    <!-- Primary Keywords -->
+    <meta name="keywords" content="taxi service in pondicherry, taxi services in pondicherry, call taxi in pondicherry, cab service in pondicherry, best taxi service in pondicherry, best taxi in pondicherry, outstation taxi in pondicherry, one way drop taxi in pondicherry, pondicherry to chennai taxi service, local taxi service in pondicherry, local taxi in pondicherry, taxi booking in pondicherry, deepa travels in pondicherry, local sightseeing taxi in pondicherry, one way taxi service in pondicherry, round trip taxi service in pondicherry, car rental with driver in pondicherry, 7 seater car rental in pondicherry, innova car rental in pondicherry, tempo traveller rental in pondicherry, reliable outstation cab service in pondicherry, bangalore to pondicherry taxi service, corporate cab service in pondicherry, 24 hour taxi service in pondicherry, emergency taxi service in pondicherry, affordable taxi service in pondicherry, affordable taxi fare in pondicherry, best taxi agencies in pondicherry, taxi service pondicherry, call taxi pondicherry, cab service pondicherry, outstation taxi pondicherry, one way taxi pondicherry, local cab service pondicherry, DEEPA TRAVELS, TAXI SERVICE IN PONDICHERRY, TAXI SERVICES IN PONDICHERRY, CALL TAXI IN PONDICHERRY, CAB SERVICE IN PONDICHERRY, BEST TAXI SERVICE IN PONDICHERRY, BEST TAXI IN PONDICHERRY, OUTSTATION TAXI IN PONDICHERRY, ONE WAY DROP TAXI IN PONDICHERRY, LOCAL TAXI SERVICE IN PONDICHERRY, TAXI BOOKING IN PONDICHERRY, CAR RENTAL IN PONDICHERRY, INNOVA RENTAL IN PONDICHERRY, TEMPO TRAVELLER RENTAL IN PONDICHERRY, CORPORATE CAB SERVICE IN PONDICHERRY, 24 HOUR TAXI SERVICE IN PONDICHERRY, AFFORDABLE TAXI SERVICE IN PONDICHERRY"/>
+    <!-- Secondary Keywords -->
+    <meta name="secondary-keywords" content="airport taxi service in pondicherry, airport taxi in pondicherry, chennai airport taxi from pondicherry, pondicherry to chennai airport taxi service, chennai airport pickup and drop taxi service from pondicherry, pondicherry airport taxi service, chennai airport call taxi service, airport cab service pondicherry, AIRPORT TAXI SERVICE IN PONDICHERRY, AIRPORT TAXI IN PONDICHERRY"/>
     <meta name="author" content="Deepa Travels - Premium Taxi Services"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -253,8 +442,19 @@ function generateBlogHtmlPage(array $blog): void
     <meta property="og:type" content="article" />
     <meta property="og:url" content="' . escHtml($canonical) . '" />
     <meta property="og:site_name" content="Deepa Travels" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content="' . escHtml($absImage) . '" />
     <meta property="og:image:alt" content="' . escHtml($imageAlt) . '" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="' . escHtml($seoTitle) . '">
+    <meta name="twitter:description" content="' . escHtml($metaDesc) . '">
+    <meta name="twitter:image" content="' . escHtml($absImage) . '">
+    <script type="application/ld+json">
+' . $blogPostingJson . '
+    </script>
+    <script type="application/ld+json">
+' . $breadcrumbJson . '
+    </script>
     <link href="/css/bootstrap.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -339,13 +539,6 @@ function generateBlogHtmlPage(array $blog): void
         <section class="dt-blog-article-section">
             <div class="auto-container">
                 <div class="dt-blog-article-wrap">
-                    <nav class="dt-updates-breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom: 18px;">
-                        <ul class="dt-updates-breadcrumb">
-                            <li><a href="/">Home</a></li>
-                            <li><a href="/blogs.html">Blogs</a></li>
-                            <li aria-current="page">' . escHtml($title) . '</li>
-                        </ul>
-                    </nav>
                     <article class="dt-blog-article-card">
                         <div class="dt-blog-article-hero">
                             <img src="' . escHtml($image) . '" alt="' . escHtml($imageAlt) . '">
@@ -377,7 +570,7 @@ function generateBlogHtmlPage(array $blog): void
                             <div class="footer-column col-xl-6 col-lg-6 col-md-6 col-sm-12">
                                 <div class="footer-widget about-widget">
                                     <div class="footer-logo"><figure><a href="/"><img src="/images/3D PNG.avif" alt="Deepa Travels Logo" width="246" height="61"></a></figure></div>
-                                    <div class="widget-content"><div class="text">Deepa Travels has been providing reliable and safe cab services to our customers since 2003. We offer a range of services including Taxi, Car hire, Call Taxi, and Taxi for Outstation, which are sure to meet all your transportation needs.</div></div>
+                                    <div class="widget-content"><div class="text">Deepa Travels is a trusted Puducherry taxi service since 2005, offering reliable 24/7 cabs for Pondicherry &amp; Chennai Airport transfers, local sightseeing, one-way drops, and outstation trips with clean sedans, Innova Crysta, and Tempo Travellers.</div></div>
                                 </div>
                             </div>
                             <div class="footer-column col-xl-6 col-lg-6 col-md-6 col-sm-12">
@@ -471,6 +664,10 @@ function deleteBlogHtmlPage(?string $slug): void
     }
 }
 
+if (defined('BLOGS_API_LIBRARY_ONLY')) {
+    return;
+}
+
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $action = $_GET['action'] ?? $_POST['action'] ?? '';
 
@@ -493,7 +690,9 @@ requireBlogAuth();
 
 if ($action === 'add') {
     $title = trim((string) ($_POST['title'] ?? ''));
-    $description = trim((string) ($_POST['description'] ?? ''));
+    $description = normalizePlainDescription((string) ($_POST['description'] ?? ''));
+    $rawContent = (string) ($_POST['content'] ?? '');
+    $content = sanitizeBlogContentHtml($rawContent);
     $slug = validateBlogSlug((string) ($_POST['slug'] ?? ''));
     $imageAlt = trim((string) ($_POST['imageAlt'] ?? '')) ?: $title;
     $status = strtolower(trim((string) ($_POST['status'] ?? 'published')));
@@ -501,8 +700,9 @@ if ($action === 'add') {
         $status = 'published';
     }
 
-    if ($title === '' || $description === '') {
-        sendBlogJson(['ok' => false, 'error' => 'Blog title and description are required.'], 400);
+    $contentPlain = trim(str_replace("\xc2\xa0", ' ', strip_tags($content)));
+    if ($title === '' || $description === '' || $contentPlain === '') {
+        sendBlogJson(['ok' => false, 'error' => 'Blog title, blog description, and blog content are required.'], 400);
     }
 
     $imagePath = '';
@@ -520,9 +720,10 @@ if ($action === 'add') {
     $newBlog = [
         'id' => 'blog_' . time() . '_' . bin2hex(random_bytes(3)),
         'slug' => $slug,
-        'url' => '/blogs/' . $slug . '.html',
+        'url' => '/' . $slug . '.html',
         'title' => $title,
         'description' => $description,
+        'content' => $content,
         'image' => $imagePath,
         'imageAlt' => $imageAlt,
         'status' => $status,
@@ -552,7 +753,9 @@ if ($action === 'add') {
 if ($action === 'edit') {
     $id = trim((string) ($_POST['id'] ?? ''));
     $title = trim((string) ($_POST['title'] ?? ''));
-    $description = trim((string) ($_POST['description'] ?? ''));
+    $description = normalizePlainDescription((string) ($_POST['description'] ?? ''));
+    $rawContent = (string) ($_POST['content'] ?? '');
+    $content = sanitizeBlogContentHtml($rawContent);
     $slug = validateBlogSlug((string) ($_POST['slug'] ?? ''));
     $imageAlt = trim((string) ($_POST['imageAlt'] ?? ''));
     $status = strtolower(trim((string) ($_POST['status'] ?? 'published')));
@@ -560,8 +763,9 @@ if ($action === 'edit') {
         $status = 'published';
     }
 
-    if ($id === '' || $title === '' || $description === '') {
-        sendBlogJson(['ok' => false, 'error' => 'Blog ID, title, and description are required.'], 400);
+    $contentPlain = trim(str_replace("\xc2\xa0", ' ', strip_tags($content)));
+    if ($id === '' || $title === '' || $description === '' || $contentPlain === '') {
+        sendBlogJson(['ok' => false, 'error' => 'Blog ID, title, blog description, and blog content are required.'], 400);
     }
 
     $newUploadedImage = null;
@@ -573,7 +777,7 @@ if ($action === 'edit') {
     $oldSlugToDelete = null;
     $updatedBlogRef = null;
 
-    $result = withBlogsLock(static function (array $items) use ($id, $slug, $title, $description, $imageAlt, $status, $newUploadedImage, &$oldImageToDelete, &$oldSlugToDelete, &$updatedBlogRef) {
+    $result = withBlogsLock(static function (array $items) use ($id, $slug, $title, $description, $content, $imageAlt, $status, $newUploadedImage, &$oldImageToDelete, &$oldSlugToDelete, &$updatedBlogRef) {
         foreach ($items as $existing) {
             if (($existing['slug'] ?? '') === $slug && ($existing['id'] ?? '') !== $id) {
                 return [$items, ['ok' => false, 'error' => 'Another blog already uses slug "' . $slug . '.html".'], false];
@@ -592,9 +796,10 @@ if ($action === 'edit') {
                     $oldSlugToDelete = (string) $item['slug'];
                 }
                 $item['slug'] = $slug;
-                $item['url'] = '/blogs/' . $slug . '.html';
+                $item['url'] = '/' . $slug . '.html';
                 $item['title'] = $title;
                 $item['description'] = $description;
+                $item['content'] = $content;
                 if ($imageAlt !== '') {
                     $item['imageAlt'] = $imageAlt;
                 }

@@ -13,6 +13,17 @@
             .replace(/'/g, "&#39;");
     }
 
+    function toPlainSummary(str) {
+        var cleaned = String(str || "")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        if (cleaned.length > 210) {
+            return cleaned.slice(0, 160).replace(/\s+\S*$/, "") + "...";
+        }
+        return cleaned;
+    }
+
     async function fetchBlogs() {
         try {
             var res = await fetch(API_URL + "?t=" + Date.now(), { cache: "no-store" });
@@ -48,7 +59,7 @@
         }
         if (blog.slug) {
             var cleanSlug = String(blog.slug).toLowerCase().replace(/\.html$/i, "");
-            return "/blogs/" + cleanSlug + ".html";
+            return "/" + cleanSlug + ".html";
         }
         return "/blogs.html";
     }
@@ -71,22 +82,22 @@
         grid.className = "dt-blogs-grid";
         grid.innerHTML = blogs.map(function (blog) {
             var imgSrc = blog.image || "/images/blogs/one-way-drop-taxi-pondicherry.jpg";
-            var imgAlt = escapeHtml(blog.imageAlt || blog.title || "One Way Drop Taxi Service in Pondicherry");
+            var imgAlt = escapeHtml(blog.imageAlt || blog.title || "Deepa Travels Blog");
             var title = escapeHtml(blog.title || "Deepa Travels Blog");
-            var desc = escapeHtml(blog.description || "");
+            var desc = escapeHtml(toPlainSummary(blog.description || ""));
             var href = escapeHtml(getBlogHref(blog));
 
             return (
-                '<a href="' + href + '" class="dt-blog-card">' +
-                '  <div class="dt-blog-media">' +
+                '<article class="dt-blog-card">' +
+                '  <a href="' + href + '" class="dt-blog-media">' +
                 '    <img src="' + escapeHtml(imgSrc) + '" alt="' + imgAlt + '" loading="lazy">' +
-                '  </div>' +
+                '  </a>' +
                 '  <div class="dt-blog-body">' +
-                '    <h2 class="dt-blog-title">' + title + '</h2>' +
+                '    <h2 class="dt-blog-title"><a href="' + href + '">' + title + '</a></h2>' +
                 '    <p class="dt-blog-desc">' + desc + '</p>' +
-                '    <span class="dt-blog-readmore">Read More <i class="fa fa-angle-right" aria-hidden="true"></i></span>' +
+                '    <a href="' + href + '" class="dt-blog-readmore">Read More <i class="fa fa-angle-right" aria-hidden="true"></i></a>' +
                 '  </div>' +
-                '</a>'
+                '</article>'
             );
         }).join("");
     }
