@@ -9770,6 +9770,13 @@ header-style-seven .nav-toggler:hover{
 	color: #ff8a00;
 }
 
+.social-icon-two li a svg{
+	display: inline-block;
+	vertical-align: middle;
+	margin-top: -3px;
+	fill: currentColor;
+}
+
 /***
 
 ==================================================================
